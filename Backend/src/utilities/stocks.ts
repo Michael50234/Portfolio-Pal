@@ -1,9 +1,10 @@
 import redisClient from "../redisClient";
 import type { AlpacaAsset } from "../types/alpacaApi";
-import type { StockListItem } from "../types/stocks";
+import type { MarketDay, StockAsset, TimePeriod } from "../types/stocks";
+import { getAlpacaStockAssets, getUSMarketDays } from "./alpaca";
 
 // Extract ticker and company name from stockList items
-export const createSlimList = (stockList: AlpacaAsset[]): StockListItem[] => {
+export const createSlimList = (stockList: AlpacaAsset[]): StockAsset[] => {
     const slimList = stockList.map((stock) => {
         return {
             ticker: stock.symbol,
@@ -15,7 +16,7 @@ export const createSlimList = (stockList: AlpacaAsset[]): StockListItem[] => {
 }
 
 // Score each stock based on search text
-export const scoreMatch = (stock: StockListItem, q: string) => {
+export const scoreMatch = (stock: StockAsset, q: string) => {
     const ticker = stock.ticker.toLowerCase();
     const name = stock.name.toLowerCase();
 
@@ -26,9 +27,9 @@ export const scoreMatch = (stock: StockListItem, q: string) => {
     return 0;    
 }
 
-// Get a list of list of stock list items (name and ticker)
-export const getStockList = async (): Promise<StockListItem[]> => {
-    // Get stockList JSON
+// Get a list of stock assets (name and ticker)
+export const getStockAssets = async (): Promise<StockAsset[]> => {
+    // Get data from redis cache
     let stockListJSON: string | null = null;
     try {
         stockListJSON = await redisClient.get("stockList");
@@ -36,20 +37,9 @@ export const getStockList = async (): Promise<StockListItem[]> => {
         console.log("Failed to read stockList from cache", err);
     }
 
+    // Fetch otherwise
     if(!stockListJSON) {
-        const response = await fetch("https://paper-api.alpaca.markets/v2/assets?status=active&asset_class=us_equity", {
-            method: "GET",
-            headers: {
-                "APCA-API-KEY-ID": process.env.ALPACA_API_KEY!,
-                "APCA-API-SECRET-KEY": process.env.ALPACA_API_SECRET_KEY!,
-            }
-        });
-
-        if(!response.ok) {
-            throw new Error(`Alpaca assets request failed: ${response.status}`);
-        }
-
-        const body: AlpacaAsset[] = await response.json();
+        const body = await getAlpacaStockAssets();
         const stockList = createSlimList(body);
 
         stockListJSON = JSON.stringify(stockList);
@@ -65,53 +55,34 @@ export const getStockList = async (): Promise<StockListItem[]> => {
     // Covert JSON to array
     return JSON.parse(stockListJSON);
 }
-
-type TimePeriod = "1D" | "5D" | "1M" | "6M" | "YTD" | "1Y" | "5Y" | "All"
-
 type GraphParams = { timeframe: string; start: string; end: string };
-
-type MarketDay = {
-    date: string
-}
 
 const TIMEFRAMES: Record<TimePeriod, string> = {
     "1D": "5Min", "5D": "15Min", "1M": "1Hour", "6M": "1Day",
     "YTD": "1Day", "1Y": "1Day", "5Y": "1Week", "All": "1Month",
 };
 
-// Get the last daysToGet days where the market was open
-const getUSMarketOpenDays = async (daysToGet: number) => {
+// Get the last n market open days
+const getLastNUSMarketOpenDays = async (n: number) => {
     const start = new Date();
     const end = new Date();
 
     start.setDate(start.getDate() - 14);
 
     try {
-        const response = await fetch(`https://paper-api.alpaca.markets/v2/calendar?date_type=TRADING&start=${start.toISOString()}&end=${end.toISOString()}`, {
-            method: 'GET',
-            headers: {
-                'APCA-API-KEY-ID': process.env.ALPACA_API_KEY!,
-                'APCA-API-SECRET-KEY': process.env.ALPACA_API_SECRET_KEY!,
-            }
-        });
+        const data = await getUSMarketDays(start, end);
 
-        if(!response.ok) {
-            throw new Error();
-        }
-
-        const data: MarketDay[] = await response.json();
-
-        return data.slice(-daysToGet)
+        return data.slice(-n)
     } catch {
         console.log("Failed to get market open days")
         throw new Error("Failed to get market open days")
     }
 }
 
-// Get the date of the earliest of the last daysToGet market open days
-const getOpenDayStart = async (daysToGet: number): Promise<string> => {
-    const openDays = await getUSMarketOpenDays(daysToGet);
-    const date = openDays[0]?.date;
+// Get the date of the market open day daysToGet market open days ago
+const getOpenDayStart = async (n: number): Promise<string> => {
+    const lastNOpenDays = await getLastNUSMarketOpenDays(n);
+    const date = lastNOpenDays[0]?.date;
 
     if (!date) {
         console.log("No market open days found")
@@ -128,6 +99,8 @@ const monthsAgo = (months: number): string => {
 }
 
 // Get the start date for getting stock graph data given the desired timePeriod
+// getOpenDayStart returns date string from alpaca while other cases return ISO format date
+// Alpaca accepts both formats for times so its fine here
 const getStartDate = async (timePeriod: TimePeriod): Promise<string> => {
     // Earliest date to request for the "All" time period
     const EARLIEST_START = new Date("2016-01-01T00:00:00Z").toISOString();

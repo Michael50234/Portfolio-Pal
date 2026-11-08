@@ -1,7 +1,13 @@
-export type StockListItem = {
+import type z from "zod";
+
+import { getStockGraphQuerySchema } from "../validation/stockSchemas";
+
+export type StockAsset = {
     name: string,
     ticker: string
 }
+
+export type TimePeriod = z.infer<typeof getStockGraphQuerySchema>["timePeriod"];
 
 export type StockSnapshot = {
     ticker: string;                 // from the request
@@ -42,4 +48,8 @@ export type HistoricalBar = {
     // In ISO string format
     time: string,
     price: number
+}
+
+export type MarketDay = {
+    date: string
 }

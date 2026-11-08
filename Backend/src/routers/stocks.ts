@@ -3,14 +3,15 @@ import express from "express"
 
 import redisClient from "../redisClient";
 import sendError from "../utilities/error";
-import type { HistoricalBar, StockListItem, StockSnapshot, TopMovers } from "../types/stocks";
+import type { HistoricalBar, StockAsset, StockSnapshot, TopMovers } from "../types/stocks";
 import { getStockGraphQuerySchema, getStockSnapshotsQuerySchema, searchStockQuerySchema, tickerSchema } from "../validation/stockSchemas";
-import { getStockGraphParams, getStockList, scoreMatch } from "../utilities/stocks";
+import { getStockAssets, getStockGraphParams, scoreMatch } from "../utilities/stocks";
 import type { AlpacaHistoricalBar, AlpacaSnapshot } from "../types/alpacaApi";
+import { getStockGraph, getStockSnapshots, getTopMovers } from "../utilities/alpaca";
 
 export const stocksRouter = express.Router();
 
-// Returns the name and ticker of matching stocks
+// Returns the name and ticker of matching stocks (stock assets)
 // Takes page, limit, and search text
 stocksRouter.get('/', async (req, res) => {
     const parsed = searchStockQuerySchema.safeParse(req.query);
@@ -24,9 +25,9 @@ stocksRouter.get('/', async (req, res) => {
     const offset = (page - 1) * limit;
 
     // Get stock list
-    let stockList: StockListItem[];
+    let stockList: StockAsset[];
     try {
-        stockList = await getStockList();
+        stockList = await getStockAssets();
     } catch (err) {
         console.log("Failed to fetch stock list", err);
         return sendError(500, "Internal server error", res);
@@ -64,7 +65,7 @@ stocksRouter.get('/snapshots', async (req, res) => {
 
     try {
         // Get stock list
-        const stockList = await getStockList();
+        const stockList = await getStockAssets();
 
         // Reject the request if any ticker isn't a known stock
         const knownTickers = new Set(stockList.map((stock) => stock.ticker));
@@ -74,7 +75,7 @@ stocksRouter.get('/snapshots', async (req, res) => {
             return sendError(400, `Unknown tickers: ${unknownTickers.join(", ")}`, res);
         }
 
-        // Take data from cache if available, otherwise fetch
+        // Take data from cache if available
         let cached: (string | null)[] = tickers.map(() => null);
         try {
             cached = await redisClient.mGet(tickers.map((ticker) => `snapshot:${ticker}`));
@@ -92,29 +93,12 @@ stocksRouter.get('/snapshots', async (req, res) => {
             }
         });
 
+        // If data not in cache, then fetch
         let data: Record<string, AlpacaSnapshot> = {};
         if(toFetch.length > 0) {
-            // Add searchParams to api address
-            const apiURL = new URL("https://data.alpaca.markets/v2/stocks/snapshots");
-            apiURL.searchParams.set("currency", "CAD");
-            apiURL.searchParams.set("symbols", toFetch.join(","));
+            data = await getStockSnapshots(toFetch);
 
-            // fetch snapshots for non-cached stocks
-            const response = await fetch(apiURL.toString(), {
-                method: "GET",
-                headers: {
-                    "APCA-API-KEY-ID": process.env.ALPACA_API_KEY!,
-                    "APCA-API-SECRET-KEY": process.env.ALPACA_API_SECRET_KEY!
-                }
-            });
-
-            if(!response.ok) {
-                throw new Error("Failed to fetch stock snapshots from Alpaca");
-            }
-
-            data = await response.json();
-
-            // Add snapshots to cache
+            // Add fetched snapshots to cache
             for (const key in data) {
                 try {
                     await redisClient.setEx(`snapshot:${key}`, 60 * 5, JSON.stringify(data[key]));
@@ -132,6 +116,7 @@ stocksRouter.get('/snapshots', async (req, res) => {
         const stockDetailsList: Record<string, StockSnapshot> = {}
         const namesByTicker = new Map(stockList.map((stock) => [stock.ticker, stock.name]));
 
+        // Convert alpacaSnapshots into desired object shape 
         for (const key in alpacaSnapshots) {
             const name = namesByTicker.get(key) ?? "";
 
@@ -172,13 +157,11 @@ stocksRouter.get('/snapshots', async (req, res) => {
 
 // Returns top 10 gainers and losers
 stocksRouter.get('/top-movers', async (req, res) => {
-    let alpacaTopMovers: TopMovers; 
-    let topMovers: TopMovers;
-    let cache = null;
-
     try {
-
-
+        let alpacaTopMovers: TopMovers; 
+        let topMovers: TopMovers;
+        let cache = null;
+        
         try {
             cache = await redisClient.get("top-movers");
         } catch(error) {
@@ -188,27 +171,13 @@ stocksRouter.get('/top-movers', async (req, res) => {
         if(cache) {
             alpacaTopMovers = JSON.parse(cache);
         } else {
-            const response = await fetch('https://data.alpaca.markets/v1beta1/screener/stocks/movers?top=10', {
-                method: "GET",
-                headers: {
-                    'APCA-API-KEY-ID': process.env.ALPACA_API_KEY!,
-                    'APCA-API-SECRET-KEY': process.env.ALPACA_API_SECRET_KEY!,
-                },
-            });
-
-            if(!response.ok) {
-                throw new Error("Failed to fetch top movers from Alpaca");
-            }
-
-            const data = await response.json();
+            alpacaTopMovers = await getTopMovers();
 
             try {
-                await redisClient.setEx("top-movers", 60 * 5, JSON.stringify(data));
+                await redisClient.setEx("top-movers", 60 * 5, JSON.stringify(alpacaTopMovers));
             } catch(error) {
                 console.log("Failed to cache top-movers")
             }
-
-            alpacaTopMovers = data;
         }
 
         topMovers = {
@@ -243,31 +212,7 @@ stocksRouter.get('/:ticker/graph', async (req, res) => {
     try {
         const { start, end, timeframe } = await getStockGraphParams(timePeriod);
 
-        const apiURL = new URL("https://data.alpaca.markets/v2/stocks/bars");
-        // Set query params
-        apiURL.searchParams.set("symbols", ticker);
-        apiURL.searchParams.set("timeframe", timeframe);
-        apiURL.searchParams.set("start", start);
-        apiURL.searchParams.set("end", end);
-        apiURL.searchParams.set("limit", "10000");
-        apiURL.searchParams.set("adjustment", "raw");
-        apiURL.searchParams.set("feed", "sip");
-        apiURL.searchParams.set("currency", "CAD");
-
-        const response = await fetch(apiURL.toString(), {
-            method: "GET",
-            headers: {
-                'APCA-API-KEY-ID': process.env.ALPACA_API_KEY!,
-                'APCA-API-SECRET-KEY': process.env.ALPACA_API_SECRET_KEY!,
-            },
-        });
-
-        if(!response.ok) {
-            throw new Error("Failed to fetch graph data");
-        }
-
-        const data = await response.json();
-        const alpacaBars: AlpacaHistoricalBar[] | undefined = data?.bars?.[ticker];
+        const alpacaBars: AlpacaHistoricalBar[] | undefined = await getStockGraph(ticker, start, end, timeframe)
 
         if(!alpacaBars) {
             return sendError(404, "No data found for ticker", res);
@@ -285,11 +230,6 @@ stocksRouter.get('/:ticker/graph', async (req, res) => {
         console.log("Failed to fetch graph data");
         return sendError(500, "Internal server error", res);
     }
-
-})
-
-// Get data on whether market is open or not
-stocksRouter.get('/market-status', (req, res) => {
 
 })
 
