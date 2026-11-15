@@ -22,3 +22,23 @@ export * from './enums';
  * 
  */
 export type User = Prisma.UserModel
+/**
+ * Model Trade
+ * 
+ */
+export type Trade = Prisma.TradeModel
+/**
+ * Model WatchListItem
+ * 
+ */
+export type WatchListItem = Prisma.WatchListItemModel
+/**
+ * Model Snapshot
+ * 
+ */
+export type Snapshot = Prisma.SnapshotModel
+/**
+ * Model CashTransfer
+ * 
+ */
+export type CashTransfer = Prisma.CashTransferModel

@@ -182,6 +182,10 @@ export type UserWhereInput = {
   password?: Prisma.StringFilter<"User"> | string
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
+  trades?: Prisma.TradeListRelationFilter
+  cashTransfers?: Prisma.CashTransferListRelationFilter
+  watchListItems?: Prisma.WatchListItemListRelationFilter
+  snapshots?: Prisma.SnapshotListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -190,6 +194,10 @@ export type UserOrderByWithRelationInput = {
   password?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  trades?: Prisma.TradeOrderByRelationAggregateInput
+  cashTransfers?: Prisma.CashTransferOrderByRelationAggregateInput
+  watchListItems?: Prisma.WatchListItemOrderByRelationAggregateInput
+  snapshots?: Prisma.SnapshotOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -201,6 +209,10 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   password?: Prisma.StringFilter<"User"> | string
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
+  trades?: Prisma.TradeListRelationFilter
+  cashTransfers?: Prisma.CashTransferListRelationFilter
+  watchListItems?: Prisma.WatchListItemListRelationFilter
+  snapshots?: Prisma.SnapshotListRelationFilter
 }, "id" | "username">
 
 export type UserOrderByWithAggregationInput = {
@@ -231,6 +243,10 @@ export type UserCreateInput = {
   password: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  trades?: Prisma.TradeCreateNestedManyWithoutUserInput
+  cashTransfers?: Prisma.CashTransferCreateNestedManyWithoutUserInput
+  watchListItems?: Prisma.WatchListItemCreateNestedManyWithoutUserInput
+  snapshots?: Prisma.SnapshotCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -239,6 +255,10 @@ export type UserUncheckedCreateInput = {
   password: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  trades?: Prisma.TradeUncheckedCreateNestedManyWithoutUserInput
+  cashTransfers?: Prisma.CashTransferUncheckedCreateNestedManyWithoutUserInput
+  watchListItems?: Prisma.WatchListItemUncheckedCreateNestedManyWithoutUserInput
+  snapshots?: Prisma.SnapshotUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -247,6 +267,10 @@ export type UserUpdateInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  trades?: Prisma.TradeUpdateManyWithoutUserNestedInput
+  cashTransfers?: Prisma.CashTransferUpdateManyWithoutUserNestedInput
+  watchListItems?: Prisma.WatchListItemUpdateManyWithoutUserNestedInput
+  snapshots?: Prisma.SnapshotUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -255,6 +279,10 @@ export type UserUncheckedUpdateInput = {
   password?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  trades?: Prisma.TradeUncheckedUpdateManyWithoutUserNestedInput
+  cashTransfers?: Prisma.CashTransferUncheckedUpdateManyWithoutUserNestedInput
+  watchListItems?: Prisma.WatchListItemUncheckedUpdateManyWithoutUserNestedInput
+  snapshots?: Prisma.SnapshotUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -305,6 +333,11 @@ export type UserMinOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
 }
 
+export type UserScalarRelationFilter = {
+  is?: Prisma.UserWhereInput
+  isNot?: Prisma.UserWhereInput
+}
+
 export type StringFieldUpdateOperationsInput = {
   set?: string
 }
@@ -313,6 +346,358 @@ export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
 }
 
+export type UserCreateNestedOneWithoutTradesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTradesInput, Prisma.UserUncheckedCreateWithoutTradesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTradesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutTradesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTradesInput, Prisma.UserUncheckedCreateWithoutTradesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTradesInput
+  upsert?: Prisma.UserUpsertWithoutTradesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTradesInput, Prisma.UserUpdateWithoutTradesInput>, Prisma.UserUncheckedUpdateWithoutTradesInput>
+}
+
+export type UserCreateNestedOneWithoutWatchListItemsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutWatchListItemsInput, Prisma.UserUncheckedCreateWithoutWatchListItemsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutWatchListItemsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutWatchListItemsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutWatchListItemsInput, Prisma.UserUncheckedCreateWithoutWatchListItemsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutWatchListItemsInput
+  upsert?: Prisma.UserUpsertWithoutWatchListItemsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutWatchListItemsInput, Prisma.UserUpdateWithoutWatchListItemsInput>, Prisma.UserUncheckedUpdateWithoutWatchListItemsInput>
+}
+
+export type UserCreateNestedOneWithoutSnapshotsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSnapshotsInput, Prisma.UserUncheckedCreateWithoutSnapshotsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSnapshotsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutSnapshotsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSnapshotsInput, Prisma.UserUncheckedCreateWithoutSnapshotsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSnapshotsInput
+  upsert?: Prisma.UserUpsertWithoutSnapshotsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSnapshotsInput, Prisma.UserUpdateWithoutSnapshotsInput>, Prisma.UserUncheckedUpdateWithoutSnapshotsInput>
+}
+
+export type UserCreateNestedOneWithoutCashTransfersInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCashTransfersInput, Prisma.UserUncheckedCreateWithoutCashTransfersInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCashTransfersInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCashTransfersNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCashTransfersInput, Prisma.UserUncheckedCreateWithoutCashTransfersInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCashTransfersInput
+  upsert?: Prisma.UserUpsertWithoutCashTransfersInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCashTransfersInput, Prisma.UserUpdateWithoutCashTransfersInput>, Prisma.UserUncheckedUpdateWithoutCashTransfersInput>
+}
+
+export type UserCreateWithoutTradesInput = {
+  id?: string
+  username: string
+  password: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  cashTransfers?: Prisma.CashTransferCreateNestedManyWithoutUserInput
+  watchListItems?: Prisma.WatchListItemCreateNestedManyWithoutUserInput
+  snapshots?: Prisma.SnapshotCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutTradesInput = {
+  id?: string
+  username: string
+  password: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  cashTransfers?: Prisma.CashTransferUncheckedCreateNestedManyWithoutUserInput
+  watchListItems?: Prisma.WatchListItemUncheckedCreateNestedManyWithoutUserInput
+  snapshots?: Prisma.SnapshotUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutTradesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutTradesInput, Prisma.UserUncheckedCreateWithoutTradesInput>
+}
+
+export type UserUpsertWithoutTradesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutTradesInput, Prisma.UserUncheckedUpdateWithoutTradesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutTradesInput, Prisma.UserUncheckedCreateWithoutTradesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutTradesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutTradesInput, Prisma.UserUncheckedUpdateWithoutTradesInput>
+}
+
+export type UserUpdateWithoutTradesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cashTransfers?: Prisma.CashTransferUpdateManyWithoutUserNestedInput
+  watchListItems?: Prisma.WatchListItemUpdateManyWithoutUserNestedInput
+  snapshots?: Prisma.SnapshotUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutTradesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cashTransfers?: Prisma.CashTransferUncheckedUpdateManyWithoutUserNestedInput
+  watchListItems?: Prisma.WatchListItemUncheckedUpdateManyWithoutUserNestedInput
+  snapshots?: Prisma.SnapshotUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutWatchListItemsInput = {
+  id?: string
+  username: string
+  password: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  trades?: Prisma.TradeCreateNestedManyWithoutUserInput
+  cashTransfers?: Prisma.CashTransferCreateNestedManyWithoutUserInput
+  snapshots?: Prisma.SnapshotCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutWatchListItemsInput = {
+  id?: string
+  username: string
+  password: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  trades?: Prisma.TradeUncheckedCreateNestedManyWithoutUserInput
+  cashTransfers?: Prisma.CashTransferUncheckedCreateNestedManyWithoutUserInput
+  snapshots?: Prisma.SnapshotUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutWatchListItemsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutWatchListItemsInput, Prisma.UserUncheckedCreateWithoutWatchListItemsInput>
+}
+
+export type UserUpsertWithoutWatchListItemsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutWatchListItemsInput, Prisma.UserUncheckedUpdateWithoutWatchListItemsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutWatchListItemsInput, Prisma.UserUncheckedCreateWithoutWatchListItemsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutWatchListItemsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutWatchListItemsInput, Prisma.UserUncheckedUpdateWithoutWatchListItemsInput>
+}
+
+export type UserUpdateWithoutWatchListItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  trades?: Prisma.TradeUpdateManyWithoutUserNestedInput
+  cashTransfers?: Prisma.CashTransferUpdateManyWithoutUserNestedInput
+  snapshots?: Prisma.SnapshotUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutWatchListItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  trades?: Prisma.TradeUncheckedUpdateManyWithoutUserNestedInput
+  cashTransfers?: Prisma.CashTransferUncheckedUpdateManyWithoutUserNestedInput
+  snapshots?: Prisma.SnapshotUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutSnapshotsInput = {
+  id?: string
+  username: string
+  password: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  trades?: Prisma.TradeCreateNestedManyWithoutUserInput
+  cashTransfers?: Prisma.CashTransferCreateNestedManyWithoutUserInput
+  watchListItems?: Prisma.WatchListItemCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutSnapshotsInput = {
+  id?: string
+  username: string
+  password: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  trades?: Prisma.TradeUncheckedCreateNestedManyWithoutUserInput
+  cashTransfers?: Prisma.CashTransferUncheckedCreateNestedManyWithoutUserInput
+  watchListItems?: Prisma.WatchListItemUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutSnapshotsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutSnapshotsInput, Prisma.UserUncheckedCreateWithoutSnapshotsInput>
+}
+
+export type UserUpsertWithoutSnapshotsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutSnapshotsInput, Prisma.UserUncheckedUpdateWithoutSnapshotsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutSnapshotsInput, Prisma.UserUncheckedCreateWithoutSnapshotsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutSnapshotsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutSnapshotsInput, Prisma.UserUncheckedUpdateWithoutSnapshotsInput>
+}
+
+export type UserUpdateWithoutSnapshotsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  trades?: Prisma.TradeUpdateManyWithoutUserNestedInput
+  cashTransfers?: Prisma.CashTransferUpdateManyWithoutUserNestedInput
+  watchListItems?: Prisma.WatchListItemUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutSnapshotsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  trades?: Prisma.TradeUncheckedUpdateManyWithoutUserNestedInput
+  cashTransfers?: Prisma.CashTransferUncheckedUpdateManyWithoutUserNestedInput
+  watchListItems?: Prisma.WatchListItemUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutCashTransfersInput = {
+  id?: string
+  username: string
+  password: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  trades?: Prisma.TradeCreateNestedManyWithoutUserInput
+  watchListItems?: Prisma.WatchListItemCreateNestedManyWithoutUserInput
+  snapshots?: Prisma.SnapshotCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutCashTransfersInput = {
+  id?: string
+  username: string
+  password: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  trades?: Prisma.TradeUncheckedCreateNestedManyWithoutUserInput
+  watchListItems?: Prisma.WatchListItemUncheckedCreateNestedManyWithoutUserInput
+  snapshots?: Prisma.SnapshotUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutCashTransfersInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCashTransfersInput, Prisma.UserUncheckedCreateWithoutCashTransfersInput>
+}
+
+export type UserUpsertWithoutCashTransfersInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCashTransfersInput, Prisma.UserUncheckedUpdateWithoutCashTransfersInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCashTransfersInput, Prisma.UserUncheckedCreateWithoutCashTransfersInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCashTransfersInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCashTransfersInput, Prisma.UserUncheckedUpdateWithoutCashTransfersInput>
+}
+
+export type UserUpdateWithoutCashTransfersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  trades?: Prisma.TradeUpdateManyWithoutUserNestedInput
+  watchListItems?: Prisma.WatchListItemUpdateManyWithoutUserNestedInput
+  snapshots?: Prisma.SnapshotUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCashTransfersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  trades?: Prisma.TradeUncheckedUpdateManyWithoutUserNestedInput
+  watchListItems?: Prisma.WatchListItemUncheckedUpdateManyWithoutUserNestedInput
+  snapshots?: Prisma.SnapshotUncheckedUpdateManyWithoutUserNestedInput
+}
+
+
+/**
+ * Count Type UserCountOutputType
+ */
+
+export type UserCountOutputType = {
+  trades: number
+  cashTransfers: number
+  watchListItems: number
+  snapshots: number
+}
+
+export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  trades?: boolean | UserCountOutputTypeCountTradesArgs
+  cashTransfers?: boolean | UserCountOutputTypeCountCashTransfersArgs
+  watchListItems?: boolean | UserCountOutputTypeCountWatchListItemsArgs
+  snapshots?: boolean | UserCountOutputTypeCountSnapshotsArgs
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserCountOutputType
+   */
+  select?: Prisma.UserCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountTradesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TradeWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCashTransfersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CashTransferWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountWatchListItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WatchListItemWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountSnapshotsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SnapshotWhereInput
+}
 
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -321,6 +706,11 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   password?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  trades?: boolean | Prisma.User$tradesArgs<ExtArgs>
+  cashTransfers?: boolean | Prisma.User$cashTransfersArgs<ExtArgs>
+  watchListItems?: boolean | Prisma.User$watchListItemsArgs<ExtArgs>
+  snapshots?: boolean | Prisma.User$snapshotsArgs<ExtArgs>
+  _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -348,10 +738,24 @@ export type UserSelectScalar = {
 }
 
 export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "username" | "password" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  trades?: boolean | Prisma.User$tradesArgs<ExtArgs>
+  cashTransfers?: boolean | Prisma.User$cashTransfersArgs<ExtArgs>
+  watchListItems?: boolean | Prisma.User$watchListItemsArgs<ExtArgs>
+  snapshots?: boolean | Prisma.User$snapshotsArgs<ExtArgs>
+  _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
+}
+export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type UserIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
 
 export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "User"
-  objects: {}
+  objects: {
+    trades: Prisma.$TradePayload<ExtArgs>[]
+    cashTransfers: Prisma.$CashTransferPayload<ExtArgs>[]
+    watchListItems: Prisma.$WatchListItemPayload<ExtArgs>[]
+    snapshots: Prisma.$SnapshotPayload<ExtArgs>[]
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     username: string
@@ -752,6 +1156,10 @@ readonly fields: UserFieldRefs;
  */
 export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  trades<T extends Prisma.User$tradesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$tradesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TradePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  cashTransfers<T extends Prisma.User$cashTransfersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$cashTransfersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CashTransferPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  watchListItems<T extends Prisma.User$watchListItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$watchListItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WatchListItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  snapshots<T extends Prisma.User$snapshotsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$snapshotsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SnapshotPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -803,6 +1211,10 @@ export type UserFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.Internal
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  /**
    * Filter, which User to fetch.
    */
   where: Prisma.UserWhereUniqueInput
@@ -821,6 +1233,10 @@ export type UserFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extensions.I
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  /**
    * Filter, which User to fetch.
    */
   where: Prisma.UserWhereUniqueInput
@@ -838,6 +1254,10 @@ export type UserFindFirstArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    * Omit specific fields from the User
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
   /**
    * Filter, which User to fetch.
    */
@@ -887,6 +1307,10 @@ export type UserFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensions.In
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  /**
    * Filter, which User to fetch.
    */
   where?: Prisma.UserWhereInput
@@ -934,6 +1358,10 @@ export type UserFindManyArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
    * Omit specific fields from the User
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
   /**
    * Filter, which Users to fetch.
    */
@@ -983,6 +1411,10 @@ export type UserCreateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  /**
    * The data needed to create a User.
    */
   data: Prisma.XOR<Prisma.UserCreateInput, Prisma.UserUncheckedCreateInput>
@@ -1030,6 +1462,10 @@ export type UserUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
    * Omit specific fields from the User
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
   /**
    * The data needed to update a User.
    */
@@ -1097,6 +1533,10 @@ export type UserUpsertArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  /**
    * The filter to search for the User to update in case it exists.
    */
   where: Prisma.UserWhereUniqueInput
@@ -1123,6 +1563,10 @@ export type UserDeleteArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  /**
    * Filter which User to delete.
    */
   where: Prisma.UserWhereUniqueInput
@@ -1143,6 +1587,102 @@ export type UserDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
 }
 
 /**
+ * User.trades
+ */
+export type User$tradesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Trade
+   */
+  select?: Prisma.TradeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Trade
+   */
+  omit?: Prisma.TradeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TradeInclude<ExtArgs> | null
+  where?: Prisma.TradeWhereInput
+  orderBy?: Prisma.TradeOrderByWithRelationInput | Prisma.TradeOrderByWithRelationInput[]
+  cursor?: Prisma.TradeWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TradeScalarFieldEnum | Prisma.TradeScalarFieldEnum[]
+}
+
+/**
+ * User.cashTransfers
+ */
+export type User$cashTransfersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CashTransfer
+   */
+  select?: Prisma.CashTransferSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CashTransfer
+   */
+  omit?: Prisma.CashTransferOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CashTransferInclude<ExtArgs> | null
+  where?: Prisma.CashTransferWhereInput
+  orderBy?: Prisma.CashTransferOrderByWithRelationInput | Prisma.CashTransferOrderByWithRelationInput[]
+  cursor?: Prisma.CashTransferWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CashTransferScalarFieldEnum | Prisma.CashTransferScalarFieldEnum[]
+}
+
+/**
+ * User.watchListItems
+ */
+export type User$watchListItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WatchListItem
+   */
+  select?: Prisma.WatchListItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WatchListItem
+   */
+  omit?: Prisma.WatchListItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WatchListItemInclude<ExtArgs> | null
+  where?: Prisma.WatchListItemWhereInput
+  orderBy?: Prisma.WatchListItemOrderByWithRelationInput | Prisma.WatchListItemOrderByWithRelationInput[]
+  cursor?: Prisma.WatchListItemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WatchListItemScalarFieldEnum | Prisma.WatchListItemScalarFieldEnum[]
+}
+
+/**
+ * User.snapshots
+ */
+export type User$snapshotsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Snapshot
+   */
+  select?: Prisma.SnapshotSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Snapshot
+   */
+  omit?: Prisma.SnapshotOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SnapshotInclude<ExtArgs> | null
+  where?: Prisma.SnapshotWhereInput
+  orderBy?: Prisma.SnapshotOrderByWithRelationInput | Prisma.SnapshotOrderByWithRelationInput[]
+  cursor?: Prisma.SnapshotWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SnapshotScalarFieldEnum | Prisma.SnapshotScalarFieldEnum[]
+}
+
+/**
  * User without action
  */
 export type UserDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1154,4 +1694,8 @@ export type UserDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
    * Omit specific fields from the User
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
 }

@@ -101,7 +101,7 @@ stocksRouter.get('/snapshots', async (req, res) => {
             // Add fetched snapshots to cache
             for (const key in data) {
                 try {
-                    await redisClient.setEx(`snapshot:${key}`, 60 * 5, JSON.stringify(data[key]));
+                    await redisClient.setEx(`snapshot:${key}`, 60, JSON.stringify(data[key]));
                 } catch (err) {
                     console.log(`Failed to write snapshot:${key} to cache`, err);
                 }
@@ -174,7 +174,7 @@ stocksRouter.get('/top-movers', async (req, res) => {
             alpacaTopMovers = await getTopMovers();
 
             try {
-                await redisClient.setEx("top-movers", 60 * 5, JSON.stringify(alpacaTopMovers));
+                await redisClient.setEx("top-movers", 60, JSON.stringify(alpacaTopMovers));
             } catch(error) {
                 console.log("Failed to cache top-movers")
             }
@@ -232,7 +232,3 @@ stocksRouter.get('/:ticker/graph', async (req, res) => {
     }
 
 })
-
-
-
-

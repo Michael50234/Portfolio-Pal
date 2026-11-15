@@ -9,7 +9,9 @@
 * 🟢 You can import this file directly.
 */
 
+export const TradeType = {
+  BUY: 'BUY',
+  SELL: 'SELL'
+} as const
 
-
-// This file is empty because there are no enums in the schema.
-export {}
+export type TradeType = (typeof TradeType)[keyof typeof TradeType]

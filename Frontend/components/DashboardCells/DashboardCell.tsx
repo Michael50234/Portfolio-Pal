@@ -18,7 +18,7 @@ type DashBoardCell = {
     } 
     empty: {
         message: string,
-        action: {
+        action?: {
             actionMessage: string,
             action: () => void
         }
@@ -27,14 +27,14 @@ type DashBoardCell = {
 }
 
 const DashboardCell = ({isError, isLoading, isEmpty, error, empty, children}: DashBoardCell) => {
-    if(isError) {
-        return <ErrorDashboardCell message={error.message} action={error.action}/>
-    } else if (isLoading) {
+    if(isLoading) {
         return <LoadingSpinner2 />
+    } else if (isError) {
+        return <ErrorDashboardCell message={error.message} action={error.action}/>
     } else if (isEmpty) {
         return <EmptyDashboardCell message={empty.message} />
     } else {
-        <React.Fragment>{children}</React.Fragment>
+        return <React.Fragment>{children}</React.Fragment>
     }
 }
 

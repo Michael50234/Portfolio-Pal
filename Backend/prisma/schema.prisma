@@ -35,6 +35,7 @@ model Trade {
   userId    String
   user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
   tradeType TradeType
+  // price of the stock at the time
   price     Decimal   @db.Decimal(14, 4)
   shares    Decimal   @db.Decimal(18, 6)
   ticker    String
@@ -45,6 +46,7 @@ model Trade {
   createdAt DateTime  @default(now())
 
   @@index([userId, date])
+  @@index([userId, ticker])
 }
 
 // A stock being watched by a user

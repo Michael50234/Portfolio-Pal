@@ -5,6 +5,8 @@ import React, { useState } from 'react'
 import { useQuery } from "@tanstack/react-query"
 
 import LoadingSpinner from '@/components/Spinners/LoadingSpinner';
+import DashboardCell from '@/components/DashboardCells/DashboardCell';
+import PortfolioCell from '@/components/DashboardCells/PortfolioCell';
 
 const page = () => {
 
@@ -24,7 +26,7 @@ const page = () => {
             borderRadius: "10px",
             p: "20px",
             gap: 2,
-            backgroundColor: "var(--surface )",
+            backgroundColor: "var(--surface)",
             display: "grid",
             width: "100%",
             gridAutoRows: "minmax(200px, max-content)",
@@ -38,40 +40,12 @@ const page = () => {
             justifyItems: "center"
           }}
         >
-          <Box sx={{ gridArea: "chart", backgroundColor: "var(--surface-sunken)", height: "100%", width: "100%"}}>
-            <Stack
-              sx={{
-                justifyContent: "center",
-                alignItems: "center",
-                
-              }}
-            >
-              <Typography>Portfolio Value: ${500}</Typography>
-              <Typography>+{"$100 All Time"}</Typography>
-              <Box 
-                component={"img"} 
-                src="https://fastpng.com/images/file/minion-4s-5s-cartoon-plus-iphone-transparent-clipart-minion-cartoon-png-png-download-v8mnybbrnsgtuhq9.png"
-                sx={{
-                  height: "350px",
-                  width: "600px", 
-                  objectFit: "cover"
-                }}
-              />
-              <ButtonGroup variant="text">
-                <Button>1D</Button>
-                <Button>5D</Button>
-                <Button>1M</Button>
-                <Button>6M</Button>
-                <Button>YTD</Button>
-                <Button>1Y</Button>
-                <Button>5Y</Button>
-                <Button>All</Button>
-              </ButtonGroup>
-            </Stack>
+          <PortfolioCell />
+          <Box sx={{ gridArea: "watchlist", backgroundColor: "var(--surface-sunken)", height: "100%", width: "100%"}}>
+            WatchList
           </Box>
-          <Box sx={{ gridArea: "watchlist", backgroundColor: "var(--surface-sunken)", height: "100%", width: "100%"}}>Watchlist</Box>
           <Box sx={{ gridArea: "movers", backgroundColor: "var(--surface-sunken)", height: "100%", width: "100%"}}>Movers</Box>
-          <Box sx={{ gridArea: "stats", backgroundColor: "var(--surface-sunken)", height: "100%", width: "100%"}}>Stats</Box>
+          <Box sx={{ gridArea: "stats", backgroundColor: "var(--surface-sunken)", height: "100%", width: "100%"}}>Daily Stats</Box>
           <Box sx={{ gridArea: "cash", backgroundColor: "var(--surface-sunken)", height: "100%", width: "100%"  }}>Cash</Box>
         </Box>
       </Box>
