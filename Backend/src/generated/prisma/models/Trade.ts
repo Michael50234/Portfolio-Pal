@@ -27,12 +27,12 @@ export type AggregateTrade = {
 }
 
 export type TradeAvgAggregateOutputType = {
-  price: runtime.Decimal | null
+  unitPrice: runtime.Decimal | null
   shares: runtime.Decimal | null
 }
 
 export type TradeSumAggregateOutputType = {
-  price: runtime.Decimal | null
+  unitPrice: runtime.Decimal | null
   shares: runtime.Decimal | null
 }
 
@@ -40,7 +40,7 @@ export type TradeMinAggregateOutputType = {
   id: string | null
   userId: string | null
   tradeType: $Enums.TradeType | null
-  price: runtime.Decimal | null
+  unitPrice: runtime.Decimal | null
   shares: runtime.Decimal | null
   ticker: string | null
   date: Date | null
@@ -51,7 +51,7 @@ export type TradeMaxAggregateOutputType = {
   id: string | null
   userId: string | null
   tradeType: $Enums.TradeType | null
-  price: runtime.Decimal | null
+  unitPrice: runtime.Decimal | null
   shares: runtime.Decimal | null
   ticker: string | null
   date: Date | null
@@ -62,7 +62,7 @@ export type TradeCountAggregateOutputType = {
   id: number
   userId: number
   tradeType: number
-  price: number
+  unitPrice: number
   shares: number
   ticker: number
   date: number
@@ -72,12 +72,12 @@ export type TradeCountAggregateOutputType = {
 
 
 export type TradeAvgAggregateInputType = {
-  price?: true
+  unitPrice?: true
   shares?: true
 }
 
 export type TradeSumAggregateInputType = {
-  price?: true
+  unitPrice?: true
   shares?: true
 }
 
@@ -85,7 +85,7 @@ export type TradeMinAggregateInputType = {
   id?: true
   userId?: true
   tradeType?: true
-  price?: true
+  unitPrice?: true
   shares?: true
   ticker?: true
   date?: true
@@ -96,7 +96,7 @@ export type TradeMaxAggregateInputType = {
   id?: true
   userId?: true
   tradeType?: true
-  price?: true
+  unitPrice?: true
   shares?: true
   ticker?: true
   date?: true
@@ -107,7 +107,7 @@ export type TradeCountAggregateInputType = {
   id?: true
   userId?: true
   tradeType?: true
-  price?: true
+  unitPrice?: true
   shares?: true
   ticker?: true
   date?: true
@@ -205,7 +205,7 @@ export type TradeGroupByOutputType = {
   id: string
   userId: string
   tradeType: $Enums.TradeType
-  price: runtime.Decimal
+  unitPrice: runtime.Decimal
   shares: runtime.Decimal
   ticker: string
   date: Date
@@ -239,7 +239,7 @@ export type TradeWhereInput = {
   id?: Prisma.StringFilter<"Trade"> | string
   userId?: Prisma.StringFilter<"Trade"> | string
   tradeType?: Prisma.EnumTradeTypeFilter<"Trade"> | $Enums.TradeType
-  price?: Prisma.DecimalFilter<"Trade"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitPrice?: Prisma.DecimalFilter<"Trade"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   shares?: Prisma.DecimalFilter<"Trade"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   ticker?: Prisma.StringFilter<"Trade"> | string
   date?: Prisma.DateTimeFilter<"Trade"> | Date | string
@@ -251,7 +251,7 @@ export type TradeOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   tradeType?: Prisma.SortOrder
-  price?: Prisma.SortOrder
+  unitPrice?: Prisma.SortOrder
   shares?: Prisma.SortOrder
   ticker?: Prisma.SortOrder
   date?: Prisma.SortOrder
@@ -266,7 +266,7 @@ export type TradeWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.TradeWhereInput | Prisma.TradeWhereInput[]
   userId?: Prisma.StringFilter<"Trade"> | string
   tradeType?: Prisma.EnumTradeTypeFilter<"Trade"> | $Enums.TradeType
-  price?: Prisma.DecimalFilter<"Trade"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitPrice?: Prisma.DecimalFilter<"Trade"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   shares?: Prisma.DecimalFilter<"Trade"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   ticker?: Prisma.StringFilter<"Trade"> | string
   date?: Prisma.DateTimeFilter<"Trade"> | Date | string
@@ -278,7 +278,7 @@ export type TradeOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   tradeType?: Prisma.SortOrder
-  price?: Prisma.SortOrder
+  unitPrice?: Prisma.SortOrder
   shares?: Prisma.SortOrder
   ticker?: Prisma.SortOrder
   date?: Prisma.SortOrder
@@ -297,7 +297,7 @@ export type TradeScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"Trade"> | string
   userId?: Prisma.StringWithAggregatesFilter<"Trade"> | string
   tradeType?: Prisma.EnumTradeTypeWithAggregatesFilter<"Trade"> | $Enums.TradeType
-  price?: Prisma.DecimalWithAggregatesFilter<"Trade"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitPrice?: Prisma.DecimalWithAggregatesFilter<"Trade"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   shares?: Prisma.DecimalWithAggregatesFilter<"Trade"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   ticker?: Prisma.StringWithAggregatesFilter<"Trade"> | string
   date?: Prisma.DateTimeWithAggregatesFilter<"Trade"> | Date | string
@@ -307,7 +307,7 @@ export type TradeScalarWhereWithAggregatesInput = {
 export type TradeCreateInput = {
   id?: string
   tradeType: $Enums.TradeType
-  price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   shares: runtime.Decimal | runtime.DecimalJsLike | number | string
   ticker: string
   date: Date | string
@@ -319,7 +319,7 @@ export type TradeUncheckedCreateInput = {
   id?: string
   userId: string
   tradeType: $Enums.TradeType
-  price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   shares: runtime.Decimal | runtime.DecimalJsLike | number | string
   ticker: string
   date: Date | string
@@ -329,7 +329,7 @@ export type TradeUncheckedCreateInput = {
 export type TradeUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tradeType?: Prisma.EnumTradeTypeFieldUpdateOperationsInput | $Enums.TradeType
-  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   shares?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   ticker?: Prisma.StringFieldUpdateOperationsInput | string
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -341,7 +341,7 @@ export type TradeUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   tradeType?: Prisma.EnumTradeTypeFieldUpdateOperationsInput | $Enums.TradeType
-  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   shares?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   ticker?: Prisma.StringFieldUpdateOperationsInput | string
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -352,7 +352,7 @@ export type TradeCreateManyInput = {
   id?: string
   userId: string
   tradeType: $Enums.TradeType
-  price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   shares: runtime.Decimal | runtime.DecimalJsLike | number | string
   ticker: string
   date: Date | string
@@ -362,7 +362,7 @@ export type TradeCreateManyInput = {
 export type TradeUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tradeType?: Prisma.EnumTradeTypeFieldUpdateOperationsInput | $Enums.TradeType
-  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   shares?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   ticker?: Prisma.StringFieldUpdateOperationsInput | string
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -373,7 +373,7 @@ export type TradeUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   tradeType?: Prisma.EnumTradeTypeFieldUpdateOperationsInput | $Enums.TradeType
-  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   shares?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   ticker?: Prisma.StringFieldUpdateOperationsInput | string
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -394,7 +394,7 @@ export type TradeCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   tradeType?: Prisma.SortOrder
-  price?: Prisma.SortOrder
+  unitPrice?: Prisma.SortOrder
   shares?: Prisma.SortOrder
   ticker?: Prisma.SortOrder
   date?: Prisma.SortOrder
@@ -402,7 +402,7 @@ export type TradeCountOrderByAggregateInput = {
 }
 
 export type TradeAvgOrderByAggregateInput = {
-  price?: Prisma.SortOrder
+  unitPrice?: Prisma.SortOrder
   shares?: Prisma.SortOrder
 }
 
@@ -410,7 +410,7 @@ export type TradeMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   tradeType?: Prisma.SortOrder
-  price?: Prisma.SortOrder
+  unitPrice?: Prisma.SortOrder
   shares?: Prisma.SortOrder
   ticker?: Prisma.SortOrder
   date?: Prisma.SortOrder
@@ -421,7 +421,7 @@ export type TradeMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   tradeType?: Prisma.SortOrder
-  price?: Prisma.SortOrder
+  unitPrice?: Prisma.SortOrder
   shares?: Prisma.SortOrder
   ticker?: Prisma.SortOrder
   date?: Prisma.SortOrder
@@ -429,7 +429,7 @@ export type TradeMinOrderByAggregateInput = {
 }
 
 export type TradeSumOrderByAggregateInput = {
-  price?: Prisma.SortOrder
+  unitPrice?: Prisma.SortOrder
   shares?: Prisma.SortOrder
 }
 
@@ -490,7 +490,7 @@ export type DecimalFieldUpdateOperationsInput = {
 export type TradeCreateWithoutUserInput = {
   id?: string
   tradeType: $Enums.TradeType
-  price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   shares: runtime.Decimal | runtime.DecimalJsLike | number | string
   ticker: string
   date: Date | string
@@ -500,7 +500,7 @@ export type TradeCreateWithoutUserInput = {
 export type TradeUncheckedCreateWithoutUserInput = {
   id?: string
   tradeType: $Enums.TradeType
-  price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   shares: runtime.Decimal | runtime.DecimalJsLike | number | string
   ticker: string
   date: Date | string
@@ -540,7 +540,7 @@ export type TradeScalarWhereInput = {
   id?: Prisma.StringFilter<"Trade"> | string
   userId?: Prisma.StringFilter<"Trade"> | string
   tradeType?: Prisma.EnumTradeTypeFilter<"Trade"> | $Enums.TradeType
-  price?: Prisma.DecimalFilter<"Trade"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitPrice?: Prisma.DecimalFilter<"Trade"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   shares?: Prisma.DecimalFilter<"Trade"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   ticker?: Prisma.StringFilter<"Trade"> | string
   date?: Prisma.DateTimeFilter<"Trade"> | Date | string
@@ -550,7 +550,7 @@ export type TradeScalarWhereInput = {
 export type TradeCreateManyUserInput = {
   id?: string
   tradeType: $Enums.TradeType
-  price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   shares: runtime.Decimal | runtime.DecimalJsLike | number | string
   ticker: string
   date: Date | string
@@ -560,7 +560,7 @@ export type TradeCreateManyUserInput = {
 export type TradeUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tradeType?: Prisma.EnumTradeTypeFieldUpdateOperationsInput | $Enums.TradeType
-  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   shares?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   ticker?: Prisma.StringFieldUpdateOperationsInput | string
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -570,7 +570,7 @@ export type TradeUpdateWithoutUserInput = {
 export type TradeUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tradeType?: Prisma.EnumTradeTypeFieldUpdateOperationsInput | $Enums.TradeType
-  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   shares?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   ticker?: Prisma.StringFieldUpdateOperationsInput | string
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -580,7 +580,7 @@ export type TradeUncheckedUpdateWithoutUserInput = {
 export type TradeUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tradeType?: Prisma.EnumTradeTypeFieldUpdateOperationsInput | $Enums.TradeType
-  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   shares?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   ticker?: Prisma.StringFieldUpdateOperationsInput | string
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -593,7 +593,7 @@ export type TradeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   id?: boolean
   userId?: boolean
   tradeType?: boolean
-  price?: boolean
+  unitPrice?: boolean
   shares?: boolean
   ticker?: boolean
   date?: boolean
@@ -605,7 +605,7 @@ export type TradeSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   id?: boolean
   userId?: boolean
   tradeType?: boolean
-  price?: boolean
+  unitPrice?: boolean
   shares?: boolean
   ticker?: boolean
   date?: boolean
@@ -617,7 +617,7 @@ export type TradeSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   id?: boolean
   userId?: boolean
   tradeType?: boolean
-  price?: boolean
+  unitPrice?: boolean
   shares?: boolean
   ticker?: boolean
   date?: boolean
@@ -629,14 +629,14 @@ export type TradeSelectScalar = {
   id?: boolean
   userId?: boolean
   tradeType?: boolean
-  price?: boolean
+  unitPrice?: boolean
   shares?: boolean
   ticker?: boolean
   date?: boolean
   createdAt?: boolean
 }
 
-export type TradeOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "tradeType" | "price" | "shares" | "ticker" | "date" | "createdAt", ExtArgs["result"]["trade"]>
+export type TradeOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "tradeType" | "unitPrice" | "shares" | "ticker" | "date" | "createdAt", ExtArgs["result"]["trade"]>
 export type TradeInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
@@ -656,7 +656,7 @@ export type $TradePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     id: string
     userId: string
     tradeType: $Enums.TradeType
-    price: runtime.Decimal
+    unitPrice: runtime.Decimal
     shares: runtime.Decimal
     ticker: string
     date: Date
@@ -1088,7 +1088,7 @@ export interface TradeFieldRefs {
   readonly id: Prisma.FieldRef<"Trade", 'String'>
   readonly userId: Prisma.FieldRef<"Trade", 'String'>
   readonly tradeType: Prisma.FieldRef<"Trade", 'TradeType'>
-  readonly price: Prisma.FieldRef<"Trade", 'Decimal'>
+  readonly unitPrice: Prisma.FieldRef<"Trade", 'Decimal'>
   readonly shares: Prisma.FieldRef<"Trade", 'Decimal'>
   readonly ticker: Prisma.FieldRef<"Trade", 'String'>
   readonly date: Prisma.FieldRef<"Trade", 'DateTime'>

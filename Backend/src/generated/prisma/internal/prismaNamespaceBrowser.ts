@@ -89,7 +89,7 @@ export const TradeScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
   tradeType: 'tradeType',
-  price: 'price',
+  unitPrice: 'unitPrice',
   shares: 'shares',
   ticker: 'ticker',
   date: 'date',
@@ -120,6 +120,7 @@ export type SnapshotScalarFieldEnum = (typeof SnapshotScalarFieldEnum)[keyof typ
 
 export const CashTransferScalarFieldEnum = {
   id: 'id',
+  transferType: 'transferType',
   amount: 'amount',
   userId: 'userId',
   date: 'date',

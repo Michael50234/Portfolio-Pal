@@ -17,7 +17,7 @@ tradesRouter.post('/buy', async (req, res) => {
         return sendError(400, "Invalid trade data", res);
     }
 
-    const {ticker, price, shares, date} = parsed.data;
+    const {ticker, unitPrice, shares, date} = parsed.data;
 
     try {
         await prisma.trade.create({
@@ -25,7 +25,7 @@ tradesRouter.post('/buy', async (req, res) => {
                 userId: user.userId,
                 tradeType: "BUY",
                 ticker: ticker, 
-                price: price,
+                unitPrice: unitPrice,
                 shares: shares,
                 date: new Date(date)
             }
@@ -48,7 +48,7 @@ tradesRouter.post('/sell', async (req, res) => {
         return sendError(400, "Trade data is invalid", res);
     }
 
-    const {ticker, price, shares, date} = parsed.data;
+    const {ticker, unitPrice, shares, date} = parsed.data;
 
     try {
         await prisma.trade.create({
@@ -56,7 +56,7 @@ tradesRouter.post('/sell', async (req, res) => {
                 userId: userId,
                 tradeType: "SELL",
                 ticker: ticker, 
-                price: price,
+                unitPrice: unitPrice,
                 shares: shares,
                 date: new Date(date)
             }
@@ -73,6 +73,7 @@ tradesRouter.post('/sell', async (req, res) => {
 // Search trades by ticker and date
 tradesRouter.get('/', async (req, res) => {
     const parsed = getTradeParamsSchema.safeParse(req.query);
+    const userId = req.user!.userId;
 
     if(!parsed.success) {
         return sendError(400, "Invalid query params", res);
@@ -81,12 +82,23 @@ tradesRouter.get('/', async (req, res) => {
     const {date, ticker, order, page, limit: take} = parsed.data;
     const skip = (page - 1) * take;
 
+    const where: {
+        userId: string,
+        date?: string,
+        ticker?: string,
+    } = { userId: userId };
+
+    if(date) {
+        where.date = date
+    }
+
+    if(ticker) {
+        where.ticker = ticker
+    }
+
     try {
         const trades = await prisma.trade.findMany({
-            where: {
-                date: new Date(date),
-                ticker: ticker
-            },
+            where: where,
             orderBy: {
                 date: order
             },
@@ -122,6 +134,10 @@ tradesRouter.delete('/:tradeId', async (req, res) => {
                 id: tradeId,
             }
         });
+
+        return res.status(200).json({
+            message: "Successfully deleted trade"
+        })
     } catch {
         return sendError(500, "Couldnt delete trade", res);
     }
