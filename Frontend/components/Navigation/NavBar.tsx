@@ -4,7 +4,7 @@ import { AppBar, Avatar, Box, Button, IconButton, Menu, MenuItem, Stack, Toolbar
 import React, { useState } from 'react'
 
 import SearchBar from './SearchBar';
-import MarketStatusBadge from './MarketStatusBadge';
+import MarketStatusBadge from '../MarketStatusBadge';
 import { useRouter } from 'next/navigation';
 
 const NavBar = () => {

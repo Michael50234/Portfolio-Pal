@@ -1,5 +1,5 @@
 
-import NavBar from '@/components/NavBar'
+import NavBar from '@/components/Navigation/NavBar'
 import { AppBar, Toolbar } from '@mui/material'
 import React from 'react'
 

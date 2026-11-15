@@ -5,7 +5,7 @@ import '@fontsource-variable/dm-sans';
 
 import "./globals.css";
 import Provider from "@/components/Provider";
-import SearchBar from "@/components/NavBar";
+import SearchBar from "@/components/Navigation/NavBar";
 import { Toolbar } from "@mui/material";
 
 const geistSans = Geist({

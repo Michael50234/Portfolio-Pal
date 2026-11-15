@@ -13,14 +13,15 @@ datasource db {
 }
 
 model User {
-  id        String   @id @default(uuid())
-  username  String   @unique
-  password  String
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  trades Trade[]
-  watchListItems  WatchListItem[]
-  snapshots Snapshot[]
+  id             String          @id @default(uuid())
+  username       String          @unique
+  password       String
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  trades         Trade[]
+  cashTransfers  CashTransfer[]
+  watchListItems WatchListItem[]
+  snapshots      Snapshot[]
 }
 
 enum TradeType {
@@ -30,27 +31,27 @@ enum TradeType {
 
 // A record for a purchase/sale of a stock
 model Trade {
-  id String @id @default(uuid())
-  userId String
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id        String    @id @default(uuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
   tradeType TradeType
-  price  Decimal @db.Decimal(14, 4)
-  shares Decimal @db.Decimal(18, 6)
-  ticker String
+  price     Decimal   @db.Decimal(14, 4)
+  shares    Decimal   @db.Decimal(18, 6)
+  ticker    String
   // This is the date where the user made the transaction
-  date DateTime @db.Date
+  date      DateTime  @db.Date
   // This is the time the user created the record
   // When displaying trades, sort by createdAt to display trades on the same day in order
-  createdAt DateTime @default(now())
+  createdAt DateTime  @default(now())
 
   @@index([userId, date])
 }
 
 // A stock being watched by a user
 model WatchListItem {
-  userId  String
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
-  ticker String 
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  ticker    String
   createdAt DateTime @default(now())
 
   @@id([userId, ticker])
@@ -65,4 +66,16 @@ model Snapshot {
   createdAt  DateTime @default(now())
 
   @@id([userId, date])
+}
+
+model CashTransfer {
+  id     String  @id @default(uuid())
+  amount Decimal @db.Decimal(14, 2)
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    String
+  date      DateTime @db.Date
+  createdAt DateTime @default(now())
+
+  @@index([userId, date])
 }
