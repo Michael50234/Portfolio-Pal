@@ -69,14 +69,8 @@ const getLastNUSMarketOpenDays = async (n: number) => {
 
     start.setDate(start.getDate() - 14);
 
-    try {
-        const data = await getUSMarketDays(start, end);
-
-        return data.slice(-n)
-    } catch {
-        console.log("Failed to get market open days")
-        throw new Error("Failed to get market open days")
-    }
+    const data = await getUSMarketDays(start, end);
+    return data.slice(-n)
 }
 
 // Get the date of the market open day daysToGet market open days ago

@@ -31,7 +31,8 @@ authRouter.post('/login', async (req, res) => {
         if(!user) {
             return sendError(404, "User does not exist", res)
         }
-    } catch {
+    } catch (err) {
+        console.error("POST /auth/login failed:", err);
         return sendError(500, "Internal server error", res)
     }
 
@@ -95,7 +96,8 @@ authRouter.post('/signup', async (req, res) => {
         });
 
         return res.sendStatus(204);
-    } catch {
+    } catch (err) {
+        console.error("POST /auth/signup failed:", err);
         return sendError(500,  "Internal server error", res)
     }  
 })

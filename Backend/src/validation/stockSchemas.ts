@@ -22,4 +22,5 @@ export const getStockGraphQuerySchema = z.object({
     timePeriod: z.enum(["1D", "5D", "1M", "6M", "YTD", "1Y", "5Y", "All"])
 })
 
-export const tickerSchema = z.string().transform((t) => t.trim().toUpperCase())
+// Single source of truth for what a ticker looks like (format only, not whether it exists)
+export const tickerSchema = z.string().trim().toUpperCase().min(1).max(10);

@@ -48,6 +48,11 @@ export const verifyJWT = async (req: Request, res: Response, next: NextFunction)
             message = "Invalid token"
         }
 
+        // Expired/invalid tokens are expected, only log unexpected failures
+        if(status === 500) {
+            console.error("Failed to verify JWT", error);
+        }
+
         return sendError(status, message, res)
     }
 }

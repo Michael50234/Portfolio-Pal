@@ -29,7 +29,7 @@ stocksRouter.get('/', async (req, res) => {
     try {
         stockList = await getStockAssets();
     } catch (err) {
-        console.log("Failed to fetch stock list", err);
+        console.error("Failed to fetch stock list", err);
         return sendError(500, "Internal server error", res);
     }
 
@@ -47,7 +47,9 @@ stocksRouter.get('/', async (req, res) => {
     const result = sortedStockList.slice(offset, offset + limit);
     
     return res.status(200).json({
-        stocks: result
+        stocks: result,
+        // Total matches before paging, so the client knows how many pages exist
+        total: sortedStockList.length,
     });
 })
 
@@ -148,8 +150,8 @@ stocksRouter.get('/snapshots', async (req, res) => {
         return res.status(200).json({
             stockDetails: stockDetailsList
         });
-    } catch {
-        console.log("Failed to fetch stock snapshots")
+    } catch (err) {
+        console.error("Failed to fetch stock snapshots", err);
         return sendError(500, "Internal server error", res)
     }
 
@@ -164,8 +166,8 @@ stocksRouter.get('/top-movers', async (req, res) => {
         
         try {
             cache = await redisClient.get("top-movers");
-        } catch(error) {
-            console.log("Failed to read cache");
+        } catch(err) {
+            console.error("Failed to read top-movers from cache", err);
         }
 
         if(cache) {
@@ -175,8 +177,8 @@ stocksRouter.get('/top-movers', async (req, res) => {
 
             try {
                 await redisClient.setEx("top-movers", 60, JSON.stringify(alpacaTopMovers));
-            } catch(error) {
-                console.log("Failed to cache top-movers")
+            } catch(err) {
+                console.error("Failed to cache top-movers", err);
             }
         }
 
@@ -186,8 +188,8 @@ stocksRouter.get('/top-movers', async (req, res) => {
         };
 
         return res.status(200).json(topMovers);
-    } catch(error) {
-        console.log("Failed to fetch top movers");
+    } catch(err) {
+        console.error("Failed to fetch top movers", err);
         return sendError(500, "Internal server error", res);
     }
 })
@@ -226,8 +228,8 @@ stocksRouter.get('/:ticker/graph', async (req, res) => {
         })
 
         return res.status(200).json(bars)
-    } catch {
-        console.log("Failed to fetch graph data");
+    } catch (err) {
+        console.error("Failed to fetch graph data", err);
         return sendError(500, "Internal server error", res);
     }
 
