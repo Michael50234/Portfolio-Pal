@@ -4,6 +4,8 @@ import { Prisma } from "../generated/prisma/client";
 type DecimalInput = Prisma.Decimal | number | string;
 
 // Locks the user's row until the transaction ends, so concurrent trades for the same user run one at a time.
+// FOR UPDATE makes Postgres hold the row for this transaction and make other transactions wait until it commits or rolls back.
+// After it commits or rolls back, the transaction will release all its locks
 export async function lockUser(tx: Prisma.TransactionClient, userId: string) {
     await tx.$queryRaw`SELECT id FROM "User" WHERE id = ${userId} FOR UPDATE`;
 }
