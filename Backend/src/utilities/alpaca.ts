@@ -1,6 +1,7 @@
 import type { AlpacaAsset, AlpacaHistoricalBar, AlpacaSnapshot } from "../types/alpacaApi";
 import type { MarketDay, StockSnapshot, TimePeriod, TopMovers } from "../types/stocks";
 import type z from "zod";
+import { AppError } from "./error";
 
 
 // return a list of stock ticker and name objects
@@ -14,7 +15,7 @@ export const getAlpacaStockAssets = async (): Promise<AlpacaAsset[]> => {
     });
 
     if(!response.ok) {
-        throw new Error(`Alpaca assets request failed: ${response.status}`);
+        throw new AppError(500, `Alpaca assets request failed: ${response.status}`);
     }
 
     const body: AlpacaAsset[] = await response.json();
@@ -32,7 +33,7 @@ export const getUSMarketDays = async (start: Date, end: Date): Promise<MarketDay
     });
 
     if(!response.ok) {
-        throw new Error();
+        throw new AppError(500, "Failed to fetch market open days")
     }
 
     const data: MarketDay[] = await response.json();
@@ -40,7 +41,7 @@ export const getUSMarketDays = async (start: Date, end: Date): Promise<MarketDay
 }
 
 // Return a list of stock snapshots
-export const getStockSnapshots = async (toFetch: string[]): Promise<Record<string, AlpacaSnapshot>> => {
+export const getAlpacaStockSnapshots = async (toFetch: string[]): Promise<Record<string, AlpacaSnapshot>> => {
     // Add searchParams to api address
     const apiURL = new URL("https://data.alpaca.markets/v2/stocks/snapshots");
     apiURL.searchParams.set("currency", "CAD");
@@ -56,7 +57,7 @@ export const getStockSnapshots = async (toFetch: string[]): Promise<Record<strin
     });
 
     if(!response.ok) {
-        throw new Error("Failed to fetch stock snapshots from Alpaca");
+        throw new AppError(500, "Failed to fetch stock snapshots from Alpaca");
     }
 
     const data = await response.json();
@@ -73,14 +74,14 @@ export const getTopMovers = async (): Promise<TopMovers> => {
     });
 
     if(!response.ok) {
-        throw new Error("Failed to fetch top movers from Alpaca");
+        throw new AppError(500, "Failed to fetch top movers from Alpaca");
     }
 
     const data = await response.json();
     return data
 }
 
-export const getStockGraph = async (ticker: string, start: string, end: string, timeframe: string): Promise<AlpacaHistoricalBar[] | undefined> => {
+export const getAlpacaStockGraph = async (ticker: string, start: string, end: string, timeframe: string): Promise<AlpacaHistoricalBar[] | undefined> => {
     const apiURL = new URL("https://data.alpaca.markets/v2/stocks/bars");
     // Set query params
     apiURL.searchParams.set("symbols", ticker);
@@ -101,7 +102,7 @@ export const getStockGraph = async (ticker: string, start: string, end: string, 
     });
 
     if(!response.ok) {
-        throw new Error("Failed to fetch graph data");
+        throw new AppError(500, "Failed to fetch graph data");
     }
 
     const data = await response.json();

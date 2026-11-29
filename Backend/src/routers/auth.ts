@@ -1,6 +1,6 @@
 import express from "express";
 
-import { prisma } from "../prismaClient";
+import prisma from "../prismaClient";
 import { checkPassword, createJWT, hashPassword } from "../utilities/auth";
 import sendError from "../utilities/error";
 import { loginSchema, registerSchema } from "../validation/authSchemas";
@@ -36,23 +36,28 @@ authRouter.post('/login', async (req, res) => {
         return sendError(500, "Internal server error", res)
     }
 
-    const isValid = await checkPassword(password, user.password)
-
-    if(!isValid) {
-        return sendError(401, "Username or password incorrect", res)
+    try {
+        const isValid = await checkPassword(password, user.password)
+    
+        if(!isValid) {
+            return sendError(401, "Username or password incorrect", res)
+        }
+    
+        // Issue JWT token
+        const token = await createJWT(user.id)
+        res.cookie('access_token', token, {
+            httpOnly: true,
+            secure: true,
+            sameSite: 'lax',
+            maxAge: 60 * 1000 * 30,
+            path: '/'
+        });
+    
+        return res.sendStatus(204);
+    } catch(error) {
+        console.log("Internal server error", error);
+        sendError(500, "Internal server error", res);
     }
-
-    // Issue JWT token
-    const token = await createJWT(user.id)
-    res.cookie('access_token', token, {
-        httpOnly: true,
-        secure: true,
-        sameSite: 'lax',
-        maxAge: 60 * 1000 * 30,
-        path: '/'
-    });
-
-    return res.sendStatus(204);
 })
 
 authRouter.post('/signup', async (req, res) => {
@@ -66,9 +71,10 @@ authRouter.post('/signup', async (req, res) => {
     }
 
     const { username, password } = parsed.data;
-    const hashedPassword = await hashPassword(password);
 
     try {
+        const hashedPassword = await hashPassword(password);
+
         const existingUser = await prisma.user.findUnique({
             where: {
                 username: username
@@ -97,7 +103,7 @@ authRouter.post('/signup', async (req, res) => {
 
         return res.sendStatus(204);
     } catch (err) {
-        console.error("POST /auth/signup failed:", err);
+        console.error("Internal server error", err);
         return sendError(500,  "Internal server error", res)
     }  
 })

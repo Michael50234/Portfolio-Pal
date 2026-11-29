@@ -1,7 +1,8 @@
 import redisClient from "../redisClient";
-import type { AlpacaAsset } from "../types/alpacaApi";
-import type { MarketDay, StockAsset, TimePeriod } from "../types/stocks";
-import { getAlpacaStockAssets, getUSMarketDays } from "./alpaca";
+import type { AlpacaAsset, AlpacaSnapshot } from "../types/alpacaApi";
+import type { MarketDay, StockAsset, StockSnapshot, TimePeriod } from "../types/stocks";
+import { getAlpacaStockAssets, getAlpacaStockSnapshots, getUSMarketDays } from "./alpaca";
+import { AppError } from "./error";
 
 // Extract ticker and company name from stockList items
 export const createSlimList = (stockList: AlpacaAsset[]): StockAsset[] => {
@@ -25,6 +26,21 @@ export const scoreMatch = (stock: StockAsset, q: string) => {
     if (name.startsWith(q)) return 2;      // name starts with
     if (name.includes(q)) return 1;        // name contains
     return 0;    
+}
+
+// Sort stocks ASC by score
+export const orderStockAscByScore = (stockList: StockAsset[], searchText: string) => {
+    const sortedStockList = stockList
+        .map((stock) => { return {score: scoreMatch(stock, searchText), ...stock} })
+        .filter((stock) => stock.score != 0 )
+        .sort((a, b) =>
+            b.score - a.score ||
+            a.ticker.length - b.ticker.length ||
+            a.ticker.localeCompare(b.ticker)
+        )
+        .map((stock) => { return { ticker: stock.ticker, name: stock.name } })
+
+    return sortedStockList;
 }
 
 // Get a list of stock assets (name and ticker)
@@ -55,6 +71,95 @@ export const getStockAssets = async (): Promise<StockAsset[]> => {
     // Covert JSON to array
     return JSON.parse(stockListJSON);
 }
+
+export const getStockSnapshots = async (tickers: string[], ) => {
+    const toFetch: string[] = [];
+    let alpacaSnapshots: Record<string, AlpacaSnapshot> = {};
+
+    // Get stock list
+    const stockList = await getStockAssets();
+
+    // Reject the request if any ticker isn't a known stock
+    const knownTickers = new Set(stockList.map((stock) => stock.ticker));
+    const unknownTickers = tickers.filter((ticker) => !knownTickers.has(ticker));
+
+    if(unknownTickers.length > 0) {
+        throw new AppError(400, `Unknown tickers: ${unknownTickers.join(", ")}`)
+    }
+
+    // Take data from cache if available
+    let cached: (string | null)[] = [];
+    try {
+        cached = await redisClient.mGet(tickers.map((ticker) => `snapshot:${ticker}`));
+    } catch (err) {
+        console.log("Failed to read snapshots from cache", err);
+    }
+
+    tickers.forEach((ticker, i) => {
+        const stock = cached[i];
+
+        if(!stock) {
+            toFetch.push(ticker);
+        } else {
+            alpacaSnapshots[ticker] = JSON.parse(stock);
+        }
+    });
+
+    // If data not in cache, then fetch
+    let data: Record<string, AlpacaSnapshot> = {};
+    if(toFetch.length > 0) {
+        data = await getAlpacaStockSnapshots(toFetch);
+
+        // Add fetched snapshots to cache
+        for (const key in data) {
+            try {
+                await redisClient.setEx(`snapshot:${key}`, 60, JSON.stringify(data[key]));
+            } catch (err) {
+                console.log(`Failed to write snapshot:${key} to cache`, err);
+            }
+        }
+    }
+
+    alpacaSnapshots = {
+        ...alpacaSnapshots,
+        ...data
+    }
+
+    const stockSnapshots: Record<string, StockSnapshot> = {}
+    const namesByTicker = new Map(stockList.map((stock) => [stock.ticker, stock.name]));
+
+    // Convert alpacaSnapshots into desired object shape 
+    for (const key in alpacaSnapshots) {
+        const name = namesByTicker.get(key) ?? "";
+
+        let change = null;
+        let changePct = null;
+        if (alpacaSnapshots[key]?.prevDailyBar?.c && alpacaSnapshots[key]?.latestTrade?.p) {
+            const rawChange = alpacaSnapshots[key].latestTrade.p - alpacaSnapshots[key].prevDailyBar.c;
+            change = Math.round(rawChange * 100) / 100;
+            changePct = Math.round(rawChange / alpacaSnapshots[key].prevDailyBar.c * 10000) / 100;
+        }
+
+        stockSnapshots[key] = {
+            ticker: key,
+            name: name,
+            price: alpacaSnapshots[key]?.latestTrade?.p ?? null,
+            priceTime: alpacaSnapshots[key]?.latestTrade?.t ?? null,
+            open: alpacaSnapshots[key]?.dailyBar?.o ?? null,
+            dayHigh: alpacaSnapshots[key]?.dailyBar?.h ?? null,
+            dayLow: alpacaSnapshots[key]?.dailyBar?.l ?? null,
+            volume: alpacaSnapshots[key]?.dailyBar?.v ?? null,
+            bid: alpacaSnapshots[key]?.latestQuote?.bp ?? null,
+            ask: alpacaSnapshots[key]?.latestQuote?.ap ?? null,
+            previousClose: alpacaSnapshots[key]?.prevDailyBar?.c ?? null,
+            change: change,
+            changePct: changePct,
+        };
+    }
+
+    return stockSnapshots;
+}
+
 type GraphParams = { timeframe: string; start: string; end: string };
 
 const TIMEFRAMES: Record<TimePeriod, string> = {
@@ -80,7 +185,7 @@ const getOpenDayStart = async (n: number): Promise<string> => {
 
     if (!date) {
         console.log("No market open days found")
-        throw new Error("No market open days found");
+        throw new AppError(500, "No market open days found");
     }
     return date;
 }

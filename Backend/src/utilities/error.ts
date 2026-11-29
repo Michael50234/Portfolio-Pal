@@ -7,4 +7,14 @@ const sendError = (status: number, message: string, res: Response) => {
     })
 }
 
+export class AppError extends Error {
+    status: number;
+
+    constructor(status: number, message: string) {
+        super(message);
+        this.status = status
+        this.name = "AppError"
+    }
+}
+
 export default sendError;

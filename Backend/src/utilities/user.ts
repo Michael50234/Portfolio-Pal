@@ -1,4 +1,4 @@
-import { prisma } from "../prismaClient";
+import prisma from "../prismaClient";
 
 
 export function getUserById(id: string) {

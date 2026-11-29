@@ -27,7 +27,7 @@ app.use(verifyJWT);
 app.use("/stocks", stocksRouter);
 app.use("/trades", tradesRouter);
 app.use("/user", userRouter);
-app.use("/watchList", watchListRouter)
+app.use("/watch-list", watchListRouter)
 
 // Connect redis client to redis database
 await redisClient.connect();

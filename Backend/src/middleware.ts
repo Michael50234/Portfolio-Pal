@@ -2,7 +2,7 @@ import type { NextFunction, Request, Response } from "express";
 import { errors, jwtVerify } from "jose";
 
 import sendError from "./utilities/error";
-import { prisma } from "./prismaClient";
+import prisma from "./prismaClient";
 
 const secret = new TextEncoder().encode(process.env.SECRET_KEY);
 

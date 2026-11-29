@@ -1,7 +1,7 @@
 import bcrypt from "bcrypt";
 import express from "express"
 
-import { prisma } from "../prismaClient";
+import  prisma  from "../prismaClient";
 import { deleteAccountSchema, updatePasswordSchema } from "../validation/userSchemas";
 import sendError from "../utilities/error";
 import { getUserById } from "../utilities/user";
