@@ -117,7 +117,7 @@ export const getStockSnapshots = async (tickers: string[], ) => {
             } catch (err) {
                 console.log(`Failed to write snapshot:${key} to cache`, err);
             }
-        }
+       }
     }
 
     alpacaSnapshots = {

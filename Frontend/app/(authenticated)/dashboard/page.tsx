@@ -33,19 +33,19 @@ const page = () => {
             alignSelf: "start",
             gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
             gridTemplateAreas: `
-              "chart chart watchlist"
-              "movers stats cash"
+              "chart chart holdings"
+              "watchlist movers  cash"
             `,
             alignItems: "center",
             justifyItems: "center"
           }}
         >
           <PortfolioCell />
-          <Box sx={{ gridArea: "watchlist", backgroundColor: "var(--surface-sunken)", height: "100%", width: "100%"}}>
-            WatchList
+          <Box sx={{ gridArea: "holdings", backgroundColor: "var(--surface-sunken)", height: "100%", width: "100%"}}>
+            Holdings
           </Box>
+          <Box sx={{ gridArea: "watchlist", backgroundColor: "var(--surface-sunken)", height: "100%", width: "100%"}}>Watchlist</Box>
           <Box sx={{ gridArea: "movers", backgroundColor: "var(--surface-sunken)", height: "100%", width: "100%"}}>Movers</Box>
-          <Box sx={{ gridArea: "stats", backgroundColor: "var(--surface-sunken)", height: "100%", width: "100%"}}>Daily Stats</Box>
           <Box sx={{ gridArea: "cash", backgroundColor: "var(--surface-sunken)", height: "100%", width: "100%"  }}>Cash</Box>
         </Box>
       </Box>

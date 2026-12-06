@@ -8,14 +8,14 @@ import { Prisma } from "../generated/prisma/client";
 
 
 export const tradesRouter = express.Router();
-
-// NOTE: This app is a portfolio TRACKER, not a brokerage or simulator.
-// Users record trades that already happened, and their broker has already
-// validated them. Balances and holdings are therefore expected to make sense,
-// so we only do a simple check looking BACKWARDS: is there enough cash/shares
-// up to the trade's own date? We do NOT validate FORWARDS: later trades that
-// a backdated trade or a delete might affect are not re-checked.
-
+/*
+    NOTE: This app is a portfolio TRACKER, not a brokerage or simulator.
+    Users record trades that already happened, and their broker has already
+    validated them. Balances and holdings are therefore expected to make sense,
+    so we only do a simple check looking BACKWARDS: is there enough cash/shares
+    up to the trade's own date? We do NOT validate FORWARDS: later trades that
+    a backdated trade or a delete might affect are not re-checked.
+*/
 // Shared handler for buy and sell trades
 const createTradeHandler = (tradeType: "BUY" | "SELL") => async (req: Request, res: Response) => {
     const parsed = tradeSchema.safeParse(req.body);

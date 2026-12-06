@@ -7,4 +7,6 @@ export const createCashTransferSchema = z.object({
         .string()
         .regex(/^\d{4}-\d{2}-\d{2}$/)
         .refine((date) => new Date(date) <= new Date(), "Date cannot be in the future")
-})
+});
+
+export const cashTransferId = z.uuid();

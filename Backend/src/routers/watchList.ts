@@ -47,7 +47,7 @@ watchListRouter.get('', async (req, res) => {
         // Get snapshots
         const stockSnapshots = await getStockSnapshots(paginatedStockList.map((asset) => asset.ticker));
 
-        // We do this since getStockSnapshots(...) doesn't guarantee short
+        // We do this since getStockSnapshots(...) doesn't guarantee sorted
         const sortedStockSnapshots = paginatedStockList.map((asset) => stockSnapshots[asset.ticker]);
 
         res.status(200).json({

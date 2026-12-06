@@ -10,6 +10,8 @@ import { tradesRouter } from "./routers/trades";
 import { userRouter } from "./routers/user";
 import { watchListRouter } from "./routers/watchList";
 import redisClient from "./redisClient";
+import { cashRouter } from "./routers/cash";
+import { portfolioRouter } from "./routers/portfolio";
 
 const app = express();
 
@@ -27,7 +29,9 @@ app.use(verifyJWT);
 app.use("/stocks", stocksRouter);
 app.use("/trades", tradesRouter);
 app.use("/user", userRouter);
-app.use("/watch-list", watchListRouter)
+app.use("/watch-list", watchListRouter);
+app.use("/cash", cashRouter);
+app.use("/portfolio", portfolioRouter);
 
 // Connect redis client to redis database
 await redisClient.connect();
