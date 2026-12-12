@@ -4,12 +4,12 @@ import { getStockSnapshots } from "./stocks";
 import { getCashBalance } from "./cash";
 import { number } from "zod";
 
-// Returns the shares of all stocks the user owns
-export const getStockShares = async (userId: string) => {
+// Returns the shares of all stocks the profile holds
+export const getStockShares = async (profileId: string) => {
     try {
         const trades = await prisma.trade.findMany({
             where: {
-                userId: userId
+                profileId: profileId
             }
         });
     
@@ -48,9 +48,9 @@ export const getStockShares = async (userId: string) => {
     }
 }
 
-// current portfolio value = (stock value + cash on hand) - (cash deposited - cash withdrawn)
-export const getPortfolioValue = async (userId: string) => {
-    const shares = await getStockShares(userId);
+// current portfolio value = stock value + cash on hand
+export const getPortfolioValue = async (profileId: string) => {
+    const shares = await getStockShares(profileId);
     const tickers = Object.keys(shares);
     const snapshots = await getStockSnapshots(tickers);
 
@@ -66,13 +66,13 @@ export const getPortfolioValue = async (userId: string) => {
         currentStockValue += stockShares * snapshot?.price;
     }
 
-    let cashBalance = await getCashBalance(userId)
+    const cashBalance = await getCashBalance(profileId);
 
-    return currentStockValue + cashBalance;
+    return currentStockValue + Number(cashBalance);
 }
 
-export const getDailyPortfolioGainLoss = async (userId: string) => {
-    const portfolioValue = await getPortfolioValue(userId);
+export const getDailyPortfolioGainLoss = async (profileId: string) => {
+    const portfolioValue = await getPortfolioValue(profileId);
 
     const yesterday = new Date();
     yesterday.setDate(yesterday.getDate() - 1);
@@ -84,36 +84,28 @@ export const getDailyPortfolioGainLoss = async (userId: string) => {
     try {
         const prevDaySnapshot = await prisma.snapshot.findFirst({
             where: {
-                userId,
+                profileId,
                 date: yesterday
             },
         });
     
-        // 0 is for new user
+        // 0 is for new profile
         const prevDayBalance = prevDaySnapshot ? Number(prevDaySnapshot.totalValue) : 0;
 
         const cashTransfersToday = await prisma.cashTransfer.findMany({
             where: {
-                userId,
-                date: today
+                profileId,
+                createdAt: { gte: today }
             }
         })
         
-        let netCashTransfersToday = 0;
+        let depositsToday = 0;
 
         for(const cashTransfer of cashTransfersToday) {
-            const amount = Number(cashTransfer.amount);
-            switch(cashTransfer.transferType) {
-                case "DEPOSIT":
-                    netCashTransfersToday += amount;
-                    break;
-                case "WITHDRAWAL":
-                    netCashTransfersToday -= amount;
-                    break;
-            }
+            depositsToday += Number(cashTransfer.amount);
         }
 
-        const dailyGainLoss = portfolioValue - prevDayBalance - netCashTransfersToday;
+        const dailyGainLoss = portfolioValue - prevDayBalance - depositsToday;
         const dailyGainLossPct = dailyGainLoss / prevDayBalance;
 
         return {

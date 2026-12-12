@@ -1,46 +1,41 @@
 import prisma from "../prismaClient"
+import { Prisma } from "../generated/prisma/client";
 import { AppError } from "./error";
 
-// Returns cash balance of user
-export const getCashBalance = async (userId: string) => {
-    let cashBalance = 0;
+// Returns cash balance of a profile: deposits - buys + sells
+// Uses Decimal arithmetic so money doesn't pick up floating point error
+// Pass tx to read inside a transaction
+export const getCashBalance = async (profileId: string, db: Prisma.TransactionClient = prisma) => {
+    let cashBalance = new Prisma.Decimal(0);
+
     try {
-        const trades = await prisma.trade.findMany({
+        const trades = await db.trade.findMany({
             where: {
-                userId
+                profileId
             }
         });
 
-        const cashTransfers = await prisma.cashTransfer.findMany({
+        const cashTransfers = await db.cashTransfer.findMany({
             where: {
-                userId
+                profileId
             }
         });
 
         for(const trade of trades) {
-            const tradeValue = Number(trade.unitPrice) * Number(trade.shares);
+            const tradeValue = trade.unitPrice.times(trade.shares);
 
             switch(trade.tradeType) {
                 case "BUY":
-                    cashBalance -= tradeValue;
+                    cashBalance = cashBalance.minus(tradeValue);
                     break;
                 case "SELL":
-                    cashBalance += tradeValue;
+                    cashBalance = cashBalance.plus(tradeValue);
                     break;
             }
         }
 
         for(const cashTransfer of cashTransfers) {
-            const amount = Number(cashTransfer.amount);
-
-            switch(cashTransfer.transferType) {
-                case "DEPOSIT":
-                    cashBalance += amount;
-                    break;
-                case "WITHDRAWAL":
-                    cashBalance -= amount;
-                    break;
-            }
+            cashBalance = cashBalance.plus(cashTransfer.amount);
         }
 
         return cashBalance;

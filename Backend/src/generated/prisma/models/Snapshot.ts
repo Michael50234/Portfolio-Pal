@@ -35,21 +35,21 @@ export type SnapshotSumAggregateOutputType = {
 }
 
 export type SnapshotMinAggregateOutputType = {
-  userId: string | null
+  profileId: string | null
   date: Date | null
   totalValue: runtime.Decimal | null
   createdAt: Date | null
 }
 
 export type SnapshotMaxAggregateOutputType = {
-  userId: string | null
+  profileId: string | null
   date: Date | null
   totalValue: runtime.Decimal | null
   createdAt: Date | null
 }
 
 export type SnapshotCountAggregateOutputType = {
-  userId: number
+  profileId: number
   date: number
   totalValue: number
   createdAt: number
@@ -66,21 +66,21 @@ export type SnapshotSumAggregateInputType = {
 }
 
 export type SnapshotMinAggregateInputType = {
-  userId?: true
+  profileId?: true
   date?: true
   totalValue?: true
   createdAt?: true
 }
 
 export type SnapshotMaxAggregateInputType = {
-  userId?: true
+  profileId?: true
   date?: true
   totalValue?: true
   createdAt?: true
 }
 
 export type SnapshotCountAggregateInputType = {
-  userId?: true
+  profileId?: true
   date?: true
   totalValue?: true
   createdAt?: true
@@ -174,7 +174,7 @@ export type SnapshotGroupByArgs<ExtArgs extends runtime.Types.Extensions.Interna
 }
 
 export type SnapshotGroupByOutputType = {
-  userId: string
+  profileId: string
   date: Date
   totalValue: runtime.Decimal
   createdAt: Date
@@ -204,35 +204,35 @@ export type SnapshotWhereInput = {
   AND?: Prisma.SnapshotWhereInput | Prisma.SnapshotWhereInput[]
   OR?: Prisma.SnapshotWhereInput[]
   NOT?: Prisma.SnapshotWhereInput | Prisma.SnapshotWhereInput[]
-  userId?: Prisma.StringFilter<"Snapshot"> | string
+  profileId?: Prisma.StringFilter<"Snapshot"> | string
   date?: Prisma.DateTimeFilter<"Snapshot"> | Date | string
   totalValue?: Prisma.DecimalFilter<"Snapshot"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFilter<"Snapshot"> | Date | string
-  user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  profile?: Prisma.XOR<Prisma.ProfileScalarRelationFilter, Prisma.ProfileWhereInput>
 }
 
 export type SnapshotOrderByWithRelationInput = {
-  userId?: Prisma.SortOrder
+  profileId?: Prisma.SortOrder
   date?: Prisma.SortOrder
   totalValue?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  user?: Prisma.UserOrderByWithRelationInput
+  profile?: Prisma.ProfileOrderByWithRelationInput
 }
 
 export type SnapshotWhereUniqueInput = Prisma.AtLeast<{
-  userId_date?: Prisma.SnapshotUserIdDateCompoundUniqueInput
+  profileId_date?: Prisma.SnapshotProfileIdDateCompoundUniqueInput
   AND?: Prisma.SnapshotWhereInput | Prisma.SnapshotWhereInput[]
   OR?: Prisma.SnapshotWhereInput[]
   NOT?: Prisma.SnapshotWhereInput | Prisma.SnapshotWhereInput[]
-  userId?: Prisma.StringFilter<"Snapshot"> | string
+  profileId?: Prisma.StringFilter<"Snapshot"> | string
   date?: Prisma.DateTimeFilter<"Snapshot"> | Date | string
   totalValue?: Prisma.DecimalFilter<"Snapshot"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFilter<"Snapshot"> | Date | string
-  user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
-}, "userId_date">
+  profile?: Prisma.XOR<Prisma.ProfileScalarRelationFilter, Prisma.ProfileWhereInput>
+}, "profileId_date">
 
 export type SnapshotOrderByWithAggregationInput = {
-  userId?: Prisma.SortOrder
+  profileId?: Prisma.SortOrder
   date?: Prisma.SortOrder
   totalValue?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -247,7 +247,7 @@ export type SnapshotScalarWhereWithAggregatesInput = {
   AND?: Prisma.SnapshotScalarWhereWithAggregatesInput | Prisma.SnapshotScalarWhereWithAggregatesInput[]
   OR?: Prisma.SnapshotScalarWhereWithAggregatesInput[]
   NOT?: Prisma.SnapshotScalarWhereWithAggregatesInput | Prisma.SnapshotScalarWhereWithAggregatesInput[]
-  userId?: Prisma.StringWithAggregatesFilter<"Snapshot"> | string
+  profileId?: Prisma.StringWithAggregatesFilter<"Snapshot"> | string
   date?: Prisma.DateTimeWithAggregatesFilter<"Snapshot"> | Date | string
   totalValue?: Prisma.DecimalWithAggregatesFilter<"Snapshot"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Snapshot"> | Date | string
@@ -257,11 +257,11 @@ export type SnapshotCreateInput = {
   date: Date | string
   totalValue: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
-  user: Prisma.UserCreateNestedOneWithoutSnapshotsInput
+  profile: Prisma.ProfileCreateNestedOneWithoutSnapshotsInput
 }
 
 export type SnapshotUncheckedCreateInput = {
-  userId: string
+  profileId: string
   date: Date | string
   totalValue: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
@@ -271,18 +271,18 @@ export type SnapshotUpdateInput = {
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   totalValue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  user?: Prisma.UserUpdateOneRequiredWithoutSnapshotsNestedInput
+  profile?: Prisma.ProfileUpdateOneRequiredWithoutSnapshotsNestedInput
 }
 
 export type SnapshotUncheckedUpdateInput = {
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  profileId?: Prisma.StringFieldUpdateOperationsInput | string
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   totalValue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type SnapshotCreateManyInput = {
-  userId: string
+  profileId: string
   date: Date | string
   totalValue: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
@@ -295,7 +295,7 @@ export type SnapshotUpdateManyMutationInput = {
 }
 
 export type SnapshotUncheckedUpdateManyInput = {
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  profileId?: Prisma.StringFieldUpdateOperationsInput | string
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   totalValue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -311,13 +311,13 @@ export type SnapshotOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
-export type SnapshotUserIdDateCompoundUniqueInput = {
-  userId: string
+export type SnapshotProfileIdDateCompoundUniqueInput = {
+  profileId: string
   date: Date | string
 }
 
 export type SnapshotCountOrderByAggregateInput = {
-  userId?: Prisma.SortOrder
+  profileId?: Prisma.SortOrder
   date?: Prisma.SortOrder
   totalValue?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -328,14 +328,14 @@ export type SnapshotAvgOrderByAggregateInput = {
 }
 
 export type SnapshotMaxOrderByAggregateInput = {
-  userId?: Prisma.SortOrder
+  profileId?: Prisma.SortOrder
   date?: Prisma.SortOrder
   totalValue?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
 export type SnapshotMinOrderByAggregateInput = {
-  userId?: Prisma.SortOrder
+  profileId?: Prisma.SortOrder
   date?: Prisma.SortOrder
   totalValue?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -345,115 +345,115 @@ export type SnapshotSumOrderByAggregateInput = {
   totalValue?: Prisma.SortOrder
 }
 
-export type SnapshotCreateNestedManyWithoutUserInput = {
-  create?: Prisma.XOR<Prisma.SnapshotCreateWithoutUserInput, Prisma.SnapshotUncheckedCreateWithoutUserInput> | Prisma.SnapshotCreateWithoutUserInput[] | Prisma.SnapshotUncheckedCreateWithoutUserInput[]
-  connectOrCreate?: Prisma.SnapshotCreateOrConnectWithoutUserInput | Prisma.SnapshotCreateOrConnectWithoutUserInput[]
-  createMany?: Prisma.SnapshotCreateManyUserInputEnvelope
+export type SnapshotCreateNestedManyWithoutProfileInput = {
+  create?: Prisma.XOR<Prisma.SnapshotCreateWithoutProfileInput, Prisma.SnapshotUncheckedCreateWithoutProfileInput> | Prisma.SnapshotCreateWithoutProfileInput[] | Prisma.SnapshotUncheckedCreateWithoutProfileInput[]
+  connectOrCreate?: Prisma.SnapshotCreateOrConnectWithoutProfileInput | Prisma.SnapshotCreateOrConnectWithoutProfileInput[]
+  createMany?: Prisma.SnapshotCreateManyProfileInputEnvelope
   connect?: Prisma.SnapshotWhereUniqueInput | Prisma.SnapshotWhereUniqueInput[]
 }
 
-export type SnapshotUncheckedCreateNestedManyWithoutUserInput = {
-  create?: Prisma.XOR<Prisma.SnapshotCreateWithoutUserInput, Prisma.SnapshotUncheckedCreateWithoutUserInput> | Prisma.SnapshotCreateWithoutUserInput[] | Prisma.SnapshotUncheckedCreateWithoutUserInput[]
-  connectOrCreate?: Prisma.SnapshotCreateOrConnectWithoutUserInput | Prisma.SnapshotCreateOrConnectWithoutUserInput[]
-  createMany?: Prisma.SnapshotCreateManyUserInputEnvelope
+export type SnapshotUncheckedCreateNestedManyWithoutProfileInput = {
+  create?: Prisma.XOR<Prisma.SnapshotCreateWithoutProfileInput, Prisma.SnapshotUncheckedCreateWithoutProfileInput> | Prisma.SnapshotCreateWithoutProfileInput[] | Prisma.SnapshotUncheckedCreateWithoutProfileInput[]
+  connectOrCreate?: Prisma.SnapshotCreateOrConnectWithoutProfileInput | Prisma.SnapshotCreateOrConnectWithoutProfileInput[]
+  createMany?: Prisma.SnapshotCreateManyProfileInputEnvelope
   connect?: Prisma.SnapshotWhereUniqueInput | Prisma.SnapshotWhereUniqueInput[]
 }
 
-export type SnapshotUpdateManyWithoutUserNestedInput = {
-  create?: Prisma.XOR<Prisma.SnapshotCreateWithoutUserInput, Prisma.SnapshotUncheckedCreateWithoutUserInput> | Prisma.SnapshotCreateWithoutUserInput[] | Prisma.SnapshotUncheckedCreateWithoutUserInput[]
-  connectOrCreate?: Prisma.SnapshotCreateOrConnectWithoutUserInput | Prisma.SnapshotCreateOrConnectWithoutUserInput[]
-  upsert?: Prisma.SnapshotUpsertWithWhereUniqueWithoutUserInput | Prisma.SnapshotUpsertWithWhereUniqueWithoutUserInput[]
-  createMany?: Prisma.SnapshotCreateManyUserInputEnvelope
+export type SnapshotUpdateManyWithoutProfileNestedInput = {
+  create?: Prisma.XOR<Prisma.SnapshotCreateWithoutProfileInput, Prisma.SnapshotUncheckedCreateWithoutProfileInput> | Prisma.SnapshotCreateWithoutProfileInput[] | Prisma.SnapshotUncheckedCreateWithoutProfileInput[]
+  connectOrCreate?: Prisma.SnapshotCreateOrConnectWithoutProfileInput | Prisma.SnapshotCreateOrConnectWithoutProfileInput[]
+  upsert?: Prisma.SnapshotUpsertWithWhereUniqueWithoutProfileInput | Prisma.SnapshotUpsertWithWhereUniqueWithoutProfileInput[]
+  createMany?: Prisma.SnapshotCreateManyProfileInputEnvelope
   set?: Prisma.SnapshotWhereUniqueInput | Prisma.SnapshotWhereUniqueInput[]
   disconnect?: Prisma.SnapshotWhereUniqueInput | Prisma.SnapshotWhereUniqueInput[]
   delete?: Prisma.SnapshotWhereUniqueInput | Prisma.SnapshotWhereUniqueInput[]
   connect?: Prisma.SnapshotWhereUniqueInput | Prisma.SnapshotWhereUniqueInput[]
-  update?: Prisma.SnapshotUpdateWithWhereUniqueWithoutUserInput | Prisma.SnapshotUpdateWithWhereUniqueWithoutUserInput[]
-  updateMany?: Prisma.SnapshotUpdateManyWithWhereWithoutUserInput | Prisma.SnapshotUpdateManyWithWhereWithoutUserInput[]
+  update?: Prisma.SnapshotUpdateWithWhereUniqueWithoutProfileInput | Prisma.SnapshotUpdateWithWhereUniqueWithoutProfileInput[]
+  updateMany?: Prisma.SnapshotUpdateManyWithWhereWithoutProfileInput | Prisma.SnapshotUpdateManyWithWhereWithoutProfileInput[]
   deleteMany?: Prisma.SnapshotScalarWhereInput | Prisma.SnapshotScalarWhereInput[]
 }
 
-export type SnapshotUncheckedUpdateManyWithoutUserNestedInput = {
-  create?: Prisma.XOR<Prisma.SnapshotCreateWithoutUserInput, Prisma.SnapshotUncheckedCreateWithoutUserInput> | Prisma.SnapshotCreateWithoutUserInput[] | Prisma.SnapshotUncheckedCreateWithoutUserInput[]
-  connectOrCreate?: Prisma.SnapshotCreateOrConnectWithoutUserInput | Prisma.SnapshotCreateOrConnectWithoutUserInput[]
-  upsert?: Prisma.SnapshotUpsertWithWhereUniqueWithoutUserInput | Prisma.SnapshotUpsertWithWhereUniqueWithoutUserInput[]
-  createMany?: Prisma.SnapshotCreateManyUserInputEnvelope
+export type SnapshotUncheckedUpdateManyWithoutProfileNestedInput = {
+  create?: Prisma.XOR<Prisma.SnapshotCreateWithoutProfileInput, Prisma.SnapshotUncheckedCreateWithoutProfileInput> | Prisma.SnapshotCreateWithoutProfileInput[] | Prisma.SnapshotUncheckedCreateWithoutProfileInput[]
+  connectOrCreate?: Prisma.SnapshotCreateOrConnectWithoutProfileInput | Prisma.SnapshotCreateOrConnectWithoutProfileInput[]
+  upsert?: Prisma.SnapshotUpsertWithWhereUniqueWithoutProfileInput | Prisma.SnapshotUpsertWithWhereUniqueWithoutProfileInput[]
+  createMany?: Prisma.SnapshotCreateManyProfileInputEnvelope
   set?: Prisma.SnapshotWhereUniqueInput | Prisma.SnapshotWhereUniqueInput[]
   disconnect?: Prisma.SnapshotWhereUniqueInput | Prisma.SnapshotWhereUniqueInput[]
   delete?: Prisma.SnapshotWhereUniqueInput | Prisma.SnapshotWhereUniqueInput[]
   connect?: Prisma.SnapshotWhereUniqueInput | Prisma.SnapshotWhereUniqueInput[]
-  update?: Prisma.SnapshotUpdateWithWhereUniqueWithoutUserInput | Prisma.SnapshotUpdateWithWhereUniqueWithoutUserInput[]
-  updateMany?: Prisma.SnapshotUpdateManyWithWhereWithoutUserInput | Prisma.SnapshotUpdateManyWithWhereWithoutUserInput[]
+  update?: Prisma.SnapshotUpdateWithWhereUniqueWithoutProfileInput | Prisma.SnapshotUpdateWithWhereUniqueWithoutProfileInput[]
+  updateMany?: Prisma.SnapshotUpdateManyWithWhereWithoutProfileInput | Prisma.SnapshotUpdateManyWithWhereWithoutProfileInput[]
   deleteMany?: Prisma.SnapshotScalarWhereInput | Prisma.SnapshotScalarWhereInput[]
 }
 
-export type SnapshotCreateWithoutUserInput = {
+export type SnapshotCreateWithoutProfileInput = {
   date: Date | string
   totalValue: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
 }
 
-export type SnapshotUncheckedCreateWithoutUserInput = {
+export type SnapshotUncheckedCreateWithoutProfileInput = {
   date: Date | string
   totalValue: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
 }
 
-export type SnapshotCreateOrConnectWithoutUserInput = {
+export type SnapshotCreateOrConnectWithoutProfileInput = {
   where: Prisma.SnapshotWhereUniqueInput
-  create: Prisma.XOR<Prisma.SnapshotCreateWithoutUserInput, Prisma.SnapshotUncheckedCreateWithoutUserInput>
+  create: Prisma.XOR<Prisma.SnapshotCreateWithoutProfileInput, Prisma.SnapshotUncheckedCreateWithoutProfileInput>
 }
 
-export type SnapshotCreateManyUserInputEnvelope = {
-  data: Prisma.SnapshotCreateManyUserInput | Prisma.SnapshotCreateManyUserInput[]
+export type SnapshotCreateManyProfileInputEnvelope = {
+  data: Prisma.SnapshotCreateManyProfileInput | Prisma.SnapshotCreateManyProfileInput[]
   skipDuplicates?: boolean
 }
 
-export type SnapshotUpsertWithWhereUniqueWithoutUserInput = {
+export type SnapshotUpsertWithWhereUniqueWithoutProfileInput = {
   where: Prisma.SnapshotWhereUniqueInput
-  update: Prisma.XOR<Prisma.SnapshotUpdateWithoutUserInput, Prisma.SnapshotUncheckedUpdateWithoutUserInput>
-  create: Prisma.XOR<Prisma.SnapshotCreateWithoutUserInput, Prisma.SnapshotUncheckedCreateWithoutUserInput>
+  update: Prisma.XOR<Prisma.SnapshotUpdateWithoutProfileInput, Prisma.SnapshotUncheckedUpdateWithoutProfileInput>
+  create: Prisma.XOR<Prisma.SnapshotCreateWithoutProfileInput, Prisma.SnapshotUncheckedCreateWithoutProfileInput>
 }
 
-export type SnapshotUpdateWithWhereUniqueWithoutUserInput = {
+export type SnapshotUpdateWithWhereUniqueWithoutProfileInput = {
   where: Prisma.SnapshotWhereUniqueInput
-  data: Prisma.XOR<Prisma.SnapshotUpdateWithoutUserInput, Prisma.SnapshotUncheckedUpdateWithoutUserInput>
+  data: Prisma.XOR<Prisma.SnapshotUpdateWithoutProfileInput, Prisma.SnapshotUncheckedUpdateWithoutProfileInput>
 }
 
-export type SnapshotUpdateManyWithWhereWithoutUserInput = {
+export type SnapshotUpdateManyWithWhereWithoutProfileInput = {
   where: Prisma.SnapshotScalarWhereInput
-  data: Prisma.XOR<Prisma.SnapshotUpdateManyMutationInput, Prisma.SnapshotUncheckedUpdateManyWithoutUserInput>
+  data: Prisma.XOR<Prisma.SnapshotUpdateManyMutationInput, Prisma.SnapshotUncheckedUpdateManyWithoutProfileInput>
 }
 
 export type SnapshotScalarWhereInput = {
   AND?: Prisma.SnapshotScalarWhereInput | Prisma.SnapshotScalarWhereInput[]
   OR?: Prisma.SnapshotScalarWhereInput[]
   NOT?: Prisma.SnapshotScalarWhereInput | Prisma.SnapshotScalarWhereInput[]
-  userId?: Prisma.StringFilter<"Snapshot"> | string
+  profileId?: Prisma.StringFilter<"Snapshot"> | string
   date?: Prisma.DateTimeFilter<"Snapshot"> | Date | string
   totalValue?: Prisma.DecimalFilter<"Snapshot"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFilter<"Snapshot"> | Date | string
 }
 
-export type SnapshotCreateManyUserInput = {
+export type SnapshotCreateManyProfileInput = {
   date: Date | string
   totalValue: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
 }
 
-export type SnapshotUpdateWithoutUserInput = {
+export type SnapshotUpdateWithoutProfileInput = {
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   totalValue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type SnapshotUncheckedUpdateWithoutUserInput = {
+export type SnapshotUncheckedUpdateWithoutProfileInput = {
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   totalValue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type SnapshotUncheckedUpdateManyWithoutUserInput = {
+export type SnapshotUncheckedUpdateManyWithoutProfileInput = {
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   totalValue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -462,54 +462,54 @@ export type SnapshotUncheckedUpdateManyWithoutUserInput = {
 
 
 export type SnapshotSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  userId?: boolean
+  profileId?: boolean
   date?: boolean
   totalValue?: boolean
   createdAt?: boolean
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  profile?: boolean | Prisma.ProfileDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["snapshot"]>
 
 export type SnapshotSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  userId?: boolean
+  profileId?: boolean
   date?: boolean
   totalValue?: boolean
   createdAt?: boolean
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  profile?: boolean | Prisma.ProfileDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["snapshot"]>
 
 export type SnapshotSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  userId?: boolean
+  profileId?: boolean
   date?: boolean
   totalValue?: boolean
   createdAt?: boolean
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  profile?: boolean | Prisma.ProfileDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["snapshot"]>
 
 export type SnapshotSelectScalar = {
-  userId?: boolean
+  profileId?: boolean
   date?: boolean
   totalValue?: boolean
   createdAt?: boolean
 }
 
-export type SnapshotOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"userId" | "date" | "totalValue" | "createdAt", ExtArgs["result"]["snapshot"]>
+export type SnapshotOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"profileId" | "date" | "totalValue" | "createdAt", ExtArgs["result"]["snapshot"]>
 export type SnapshotInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  profile?: boolean | Prisma.ProfileDefaultArgs<ExtArgs>
 }
 export type SnapshotIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  profile?: boolean | Prisma.ProfileDefaultArgs<ExtArgs>
 }
 export type SnapshotIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  profile?: boolean | Prisma.ProfileDefaultArgs<ExtArgs>
 }
 
 export type $SnapshotPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Snapshot"
   objects: {
-    user: Prisma.$UserPayload<ExtArgs>
+    profile: Prisma.$ProfilePayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
-    userId: string
+    profileId: string
     date: Date
     totalValue: runtime.Decimal
     createdAt: Date
@@ -596,8 +596,8 @@ export interface SnapshotDelegate<ExtArgs extends runtime.Types.Extensions.Inter
    * // Get first 10 Snapshots
    * const snapshots = await prisma.snapshot.findMany({ take: 10 })
    * 
-   * // Only select the `userId`
-   * const snapshotWithUserIdOnly = await prisma.snapshot.findMany({ select: { userId: true } })
+   * // Only select the `profileId`
+   * const snapshotWithProfileIdOnly = await prisma.snapshot.findMany({ select: { profileId: true } })
    * 
    */
   findMany<T extends SnapshotFindManyArgs>(args?: Prisma.SelectSubset<T, SnapshotFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SnapshotPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -641,9 +641,9 @@ export interface SnapshotDelegate<ExtArgs extends runtime.Types.Extensions.Inter
    *   ]
    * })
    * 
-   * // Create many Snapshots and only return the `userId`
-   * const snapshotWithUserIdOnly = await prisma.snapshot.createManyAndReturn({
-   *   select: { userId: true },
+   * // Create many Snapshots and only return the `profileId`
+   * const snapshotWithProfileIdOnly = await prisma.snapshot.createManyAndReturn({
+   *   select: { profileId: true },
    *   data: [
    *     // ... provide data here
    *   ]
@@ -732,9 +732,9 @@ export interface SnapshotDelegate<ExtArgs extends runtime.Types.Extensions.Inter
    *   ]
    * })
    * 
-   * // Update zero or more Snapshots and only return the `userId`
-   * const snapshotWithUserIdOnly = await prisma.snapshot.updateManyAndReturn({
-   *   select: { userId: true },
+   * // Update zero or more Snapshots and only return the `profileId`
+   * const snapshotWithProfileIdOnly = await prisma.snapshot.updateManyAndReturn({
+   *   select: { profileId: true },
    *   where: {
    *     // ... provide filter here
    *   },
@@ -907,7 +907,7 @@ readonly fields: SnapshotFieldRefs;
  */
 export interface Prisma__SnapshotClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  profile<T extends Prisma.ProfileDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProfileDefaultArgs<ExtArgs>>): Prisma.Prisma__ProfileClient<runtime.Types.Result.GetResult<Prisma.$ProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -937,7 +937,7 @@ export interface Prisma__SnapshotClient<T, Null = never, ExtArgs extends runtime
  * Fields of the Snapshot model
  */
 export interface SnapshotFieldRefs {
-  readonly userId: Prisma.FieldRef<"Snapshot", 'String'>
+  readonly profileId: Prisma.FieldRef<"Snapshot", 'String'>
   readonly date: Prisma.FieldRef<"Snapshot", 'DateTime'>
   readonly totalValue: Prisma.FieldRef<"Snapshot", 'Decimal'>
   readonly createdAt: Prisma.FieldRef<"Snapshot", 'DateTime'>

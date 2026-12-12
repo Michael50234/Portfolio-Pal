@@ -1,17 +1,11 @@
 import z from "zod"
 import { tickerSchema } from "./stockSchemas";
 
-export const tradeIdSchema = z.uuid();
-
 // Used for both buy and sell bodies
 export const tradeSchema = z.object({
     ticker: tickerSchema,
     unitPrice: z.number().positive(),
-    shares: z.number().positive(),
-    date: z
-        .string()
-        .regex(/^\d{4}-\d{2}-\d{2}$/)
-        .refine((d) => new Date(d) <= new Date(), "Date can't be in the future")
+    shares: z.number().positive()
 });
 
 export const getTradeParamsSchema = z.object({

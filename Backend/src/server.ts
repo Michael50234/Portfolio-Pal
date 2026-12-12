@@ -4,7 +4,7 @@ import cors from "cors";
 import cookieParser from "cookie-parser"
 
 import authRouter from "./routers/auth";
-import { verifyJWT } from "./middleware";
+import { verifyJWT, verifyProfile } from "./middleware";
 import { stocksRouter } from "./routers/stocks";
 import { tradesRouter } from "./routers/trades";
 import { userRouter } from "./routers/user";
@@ -27,11 +27,15 @@ app.use("/auth", authRouter);
 app.use(verifyJWT);
 
 app.use("/stocks", stocksRouter);
-app.use("/trades", tradesRouter);
 app.use("/user", userRouter);
-app.use("/watch-list", watchListRouter);
-app.use("/cash", cashRouter);
-app.use("/portfolio", portfolioRouter);
+
+// Everything below belongs to a single profile, so check it's the user's first
+app.use("/profiles/:profileId", verifyProfile);
+
+app.use("/profiles/:profileId/trades", tradesRouter);
+app.use("/profiles/:profileId/watch-list", watchListRouter);
+app.use("/profiles/:profileId/cash", cashRouter);
+app.use("/profiles/:profileId/portfolio", portfolioRouter);
 
 // Connect redis client to redis database
 await redisClient.connect();

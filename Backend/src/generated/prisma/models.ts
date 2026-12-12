@@ -9,6 +9,7 @@
  * 🟢 You can import this file directly.
  */
 export type * from './models/User'
+export type * from './models/Profile'
 export type * from './models/Trade'
 export type * from './models/WatchListItem'
 export type * from './models/Snapshot'

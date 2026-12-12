@@ -25,19 +25,19 @@ export type AggregateWatchListItem = {
 }
 
 export type WatchListItemMinAggregateOutputType = {
-  userId: string | null
+  profileId: string | null
   ticker: string | null
   createdAt: Date | null
 }
 
 export type WatchListItemMaxAggregateOutputType = {
-  userId: string | null
+  profileId: string | null
   ticker: string | null
   createdAt: Date | null
 }
 
 export type WatchListItemCountAggregateOutputType = {
-  userId: number
+  profileId: number
   ticker: number
   createdAt: number
   _all: number
@@ -45,19 +45,19 @@ export type WatchListItemCountAggregateOutputType = {
 
 
 export type WatchListItemMinAggregateInputType = {
-  userId?: true
+  profileId?: true
   ticker?: true
   createdAt?: true
 }
 
 export type WatchListItemMaxAggregateInputType = {
-  userId?: true
+  profileId?: true
   ticker?: true
   createdAt?: true
 }
 
 export type WatchListItemCountAggregateInputType = {
-  userId?: true
+  profileId?: true
   ticker?: true
   createdAt?: true
   _all?: true
@@ -136,7 +136,7 @@ export type WatchListItemGroupByArgs<ExtArgs extends runtime.Types.Extensions.In
 }
 
 export type WatchListItemGroupByOutputType = {
-  userId: string
+  profileId: string
   ticker: string
   createdAt: Date
   _count: WatchListItemCountAggregateOutputType | null
@@ -163,32 +163,32 @@ export type WatchListItemWhereInput = {
   AND?: Prisma.WatchListItemWhereInput | Prisma.WatchListItemWhereInput[]
   OR?: Prisma.WatchListItemWhereInput[]
   NOT?: Prisma.WatchListItemWhereInput | Prisma.WatchListItemWhereInput[]
-  userId?: Prisma.StringFilter<"WatchListItem"> | string
+  profileId?: Prisma.StringFilter<"WatchListItem"> | string
   ticker?: Prisma.StringFilter<"WatchListItem"> | string
   createdAt?: Prisma.DateTimeFilter<"WatchListItem"> | Date | string
-  user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  profile?: Prisma.XOR<Prisma.ProfileScalarRelationFilter, Prisma.ProfileWhereInput>
 }
 
 export type WatchListItemOrderByWithRelationInput = {
-  userId?: Prisma.SortOrder
+  profileId?: Prisma.SortOrder
   ticker?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  user?: Prisma.UserOrderByWithRelationInput
+  profile?: Prisma.ProfileOrderByWithRelationInput
 }
 
 export type WatchListItemWhereUniqueInput = Prisma.AtLeast<{
-  userId_ticker?: Prisma.WatchListItemUserIdTickerCompoundUniqueInput
+  profileId_ticker?: Prisma.WatchListItemProfileIdTickerCompoundUniqueInput
   AND?: Prisma.WatchListItemWhereInput | Prisma.WatchListItemWhereInput[]
   OR?: Prisma.WatchListItemWhereInput[]
   NOT?: Prisma.WatchListItemWhereInput | Prisma.WatchListItemWhereInput[]
-  userId?: Prisma.StringFilter<"WatchListItem"> | string
+  profileId?: Prisma.StringFilter<"WatchListItem"> | string
   ticker?: Prisma.StringFilter<"WatchListItem"> | string
   createdAt?: Prisma.DateTimeFilter<"WatchListItem"> | Date | string
-  user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
-}, "userId_ticker">
+  profile?: Prisma.XOR<Prisma.ProfileScalarRelationFilter, Prisma.ProfileWhereInput>
+}, "profileId_ticker">
 
 export type WatchListItemOrderByWithAggregationInput = {
-  userId?: Prisma.SortOrder
+  profileId?: Prisma.SortOrder
   ticker?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.WatchListItemCountOrderByAggregateInput
@@ -200,7 +200,7 @@ export type WatchListItemScalarWhereWithAggregatesInput = {
   AND?: Prisma.WatchListItemScalarWhereWithAggregatesInput | Prisma.WatchListItemScalarWhereWithAggregatesInput[]
   OR?: Prisma.WatchListItemScalarWhereWithAggregatesInput[]
   NOT?: Prisma.WatchListItemScalarWhereWithAggregatesInput | Prisma.WatchListItemScalarWhereWithAggregatesInput[]
-  userId?: Prisma.StringWithAggregatesFilter<"WatchListItem"> | string
+  profileId?: Prisma.StringWithAggregatesFilter<"WatchListItem"> | string
   ticker?: Prisma.StringWithAggregatesFilter<"WatchListItem"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"WatchListItem"> | Date | string
 }
@@ -208,11 +208,11 @@ export type WatchListItemScalarWhereWithAggregatesInput = {
 export type WatchListItemCreateInput = {
   ticker: string
   createdAt?: Date | string
-  user: Prisma.UserCreateNestedOneWithoutWatchListItemsInput
+  profile: Prisma.ProfileCreateNestedOneWithoutWatchListItemsInput
 }
 
 export type WatchListItemUncheckedCreateInput = {
-  userId: string
+  profileId: string
   ticker: string
   createdAt?: Date | string
 }
@@ -220,17 +220,17 @@ export type WatchListItemUncheckedCreateInput = {
 export type WatchListItemUpdateInput = {
   ticker?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  user?: Prisma.UserUpdateOneRequiredWithoutWatchListItemsNestedInput
+  profile?: Prisma.ProfileUpdateOneRequiredWithoutWatchListItemsNestedInput
 }
 
 export type WatchListItemUncheckedUpdateInput = {
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  profileId?: Prisma.StringFieldUpdateOperationsInput | string
   ticker?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type WatchListItemCreateManyInput = {
-  userId: string
+  profileId: string
   ticker: string
   createdAt?: Date | string
 }
@@ -241,7 +241,7 @@ export type WatchListItemUpdateManyMutationInput = {
 }
 
 export type WatchListItemUncheckedUpdateManyInput = {
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  profileId?: Prisma.StringFieldUpdateOperationsInput | string
   ticker?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -256,132 +256,132 @@ export type WatchListItemOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
-export type WatchListItemUserIdTickerCompoundUniqueInput = {
-  userId: string
+export type WatchListItemProfileIdTickerCompoundUniqueInput = {
+  profileId: string
   ticker: string
 }
 
 export type WatchListItemCountOrderByAggregateInput = {
-  userId?: Prisma.SortOrder
+  profileId?: Prisma.SortOrder
   ticker?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
 export type WatchListItemMaxOrderByAggregateInput = {
-  userId?: Prisma.SortOrder
+  profileId?: Prisma.SortOrder
   ticker?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
 export type WatchListItemMinOrderByAggregateInput = {
-  userId?: Prisma.SortOrder
+  profileId?: Prisma.SortOrder
   ticker?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
-export type WatchListItemCreateNestedManyWithoutUserInput = {
-  create?: Prisma.XOR<Prisma.WatchListItemCreateWithoutUserInput, Prisma.WatchListItemUncheckedCreateWithoutUserInput> | Prisma.WatchListItemCreateWithoutUserInput[] | Prisma.WatchListItemUncheckedCreateWithoutUserInput[]
-  connectOrCreate?: Prisma.WatchListItemCreateOrConnectWithoutUserInput | Prisma.WatchListItemCreateOrConnectWithoutUserInput[]
-  createMany?: Prisma.WatchListItemCreateManyUserInputEnvelope
+export type WatchListItemCreateNestedManyWithoutProfileInput = {
+  create?: Prisma.XOR<Prisma.WatchListItemCreateWithoutProfileInput, Prisma.WatchListItemUncheckedCreateWithoutProfileInput> | Prisma.WatchListItemCreateWithoutProfileInput[] | Prisma.WatchListItemUncheckedCreateWithoutProfileInput[]
+  connectOrCreate?: Prisma.WatchListItemCreateOrConnectWithoutProfileInput | Prisma.WatchListItemCreateOrConnectWithoutProfileInput[]
+  createMany?: Prisma.WatchListItemCreateManyProfileInputEnvelope
   connect?: Prisma.WatchListItemWhereUniqueInput | Prisma.WatchListItemWhereUniqueInput[]
 }
 
-export type WatchListItemUncheckedCreateNestedManyWithoutUserInput = {
-  create?: Prisma.XOR<Prisma.WatchListItemCreateWithoutUserInput, Prisma.WatchListItemUncheckedCreateWithoutUserInput> | Prisma.WatchListItemCreateWithoutUserInput[] | Prisma.WatchListItemUncheckedCreateWithoutUserInput[]
-  connectOrCreate?: Prisma.WatchListItemCreateOrConnectWithoutUserInput | Prisma.WatchListItemCreateOrConnectWithoutUserInput[]
-  createMany?: Prisma.WatchListItemCreateManyUserInputEnvelope
+export type WatchListItemUncheckedCreateNestedManyWithoutProfileInput = {
+  create?: Prisma.XOR<Prisma.WatchListItemCreateWithoutProfileInput, Prisma.WatchListItemUncheckedCreateWithoutProfileInput> | Prisma.WatchListItemCreateWithoutProfileInput[] | Prisma.WatchListItemUncheckedCreateWithoutProfileInput[]
+  connectOrCreate?: Prisma.WatchListItemCreateOrConnectWithoutProfileInput | Prisma.WatchListItemCreateOrConnectWithoutProfileInput[]
+  createMany?: Prisma.WatchListItemCreateManyProfileInputEnvelope
   connect?: Prisma.WatchListItemWhereUniqueInput | Prisma.WatchListItemWhereUniqueInput[]
 }
 
-export type WatchListItemUpdateManyWithoutUserNestedInput = {
-  create?: Prisma.XOR<Prisma.WatchListItemCreateWithoutUserInput, Prisma.WatchListItemUncheckedCreateWithoutUserInput> | Prisma.WatchListItemCreateWithoutUserInput[] | Prisma.WatchListItemUncheckedCreateWithoutUserInput[]
-  connectOrCreate?: Prisma.WatchListItemCreateOrConnectWithoutUserInput | Prisma.WatchListItemCreateOrConnectWithoutUserInput[]
-  upsert?: Prisma.WatchListItemUpsertWithWhereUniqueWithoutUserInput | Prisma.WatchListItemUpsertWithWhereUniqueWithoutUserInput[]
-  createMany?: Prisma.WatchListItemCreateManyUserInputEnvelope
+export type WatchListItemUpdateManyWithoutProfileNestedInput = {
+  create?: Prisma.XOR<Prisma.WatchListItemCreateWithoutProfileInput, Prisma.WatchListItemUncheckedCreateWithoutProfileInput> | Prisma.WatchListItemCreateWithoutProfileInput[] | Prisma.WatchListItemUncheckedCreateWithoutProfileInput[]
+  connectOrCreate?: Prisma.WatchListItemCreateOrConnectWithoutProfileInput | Prisma.WatchListItemCreateOrConnectWithoutProfileInput[]
+  upsert?: Prisma.WatchListItemUpsertWithWhereUniqueWithoutProfileInput | Prisma.WatchListItemUpsertWithWhereUniqueWithoutProfileInput[]
+  createMany?: Prisma.WatchListItemCreateManyProfileInputEnvelope
   set?: Prisma.WatchListItemWhereUniqueInput | Prisma.WatchListItemWhereUniqueInput[]
   disconnect?: Prisma.WatchListItemWhereUniqueInput | Prisma.WatchListItemWhereUniqueInput[]
   delete?: Prisma.WatchListItemWhereUniqueInput | Prisma.WatchListItemWhereUniqueInput[]
   connect?: Prisma.WatchListItemWhereUniqueInput | Prisma.WatchListItemWhereUniqueInput[]
-  update?: Prisma.WatchListItemUpdateWithWhereUniqueWithoutUserInput | Prisma.WatchListItemUpdateWithWhereUniqueWithoutUserInput[]
-  updateMany?: Prisma.WatchListItemUpdateManyWithWhereWithoutUserInput | Prisma.WatchListItemUpdateManyWithWhereWithoutUserInput[]
+  update?: Prisma.WatchListItemUpdateWithWhereUniqueWithoutProfileInput | Prisma.WatchListItemUpdateWithWhereUniqueWithoutProfileInput[]
+  updateMany?: Prisma.WatchListItemUpdateManyWithWhereWithoutProfileInput | Prisma.WatchListItemUpdateManyWithWhereWithoutProfileInput[]
   deleteMany?: Prisma.WatchListItemScalarWhereInput | Prisma.WatchListItemScalarWhereInput[]
 }
 
-export type WatchListItemUncheckedUpdateManyWithoutUserNestedInput = {
-  create?: Prisma.XOR<Prisma.WatchListItemCreateWithoutUserInput, Prisma.WatchListItemUncheckedCreateWithoutUserInput> | Prisma.WatchListItemCreateWithoutUserInput[] | Prisma.WatchListItemUncheckedCreateWithoutUserInput[]
-  connectOrCreate?: Prisma.WatchListItemCreateOrConnectWithoutUserInput | Prisma.WatchListItemCreateOrConnectWithoutUserInput[]
-  upsert?: Prisma.WatchListItemUpsertWithWhereUniqueWithoutUserInput | Prisma.WatchListItemUpsertWithWhereUniqueWithoutUserInput[]
-  createMany?: Prisma.WatchListItemCreateManyUserInputEnvelope
+export type WatchListItemUncheckedUpdateManyWithoutProfileNestedInput = {
+  create?: Prisma.XOR<Prisma.WatchListItemCreateWithoutProfileInput, Prisma.WatchListItemUncheckedCreateWithoutProfileInput> | Prisma.WatchListItemCreateWithoutProfileInput[] | Prisma.WatchListItemUncheckedCreateWithoutProfileInput[]
+  connectOrCreate?: Prisma.WatchListItemCreateOrConnectWithoutProfileInput | Prisma.WatchListItemCreateOrConnectWithoutProfileInput[]
+  upsert?: Prisma.WatchListItemUpsertWithWhereUniqueWithoutProfileInput | Prisma.WatchListItemUpsertWithWhereUniqueWithoutProfileInput[]
+  createMany?: Prisma.WatchListItemCreateManyProfileInputEnvelope
   set?: Prisma.WatchListItemWhereUniqueInput | Prisma.WatchListItemWhereUniqueInput[]
   disconnect?: Prisma.WatchListItemWhereUniqueInput | Prisma.WatchListItemWhereUniqueInput[]
   delete?: Prisma.WatchListItemWhereUniqueInput | Prisma.WatchListItemWhereUniqueInput[]
   connect?: Prisma.WatchListItemWhereUniqueInput | Prisma.WatchListItemWhereUniqueInput[]
-  update?: Prisma.WatchListItemUpdateWithWhereUniqueWithoutUserInput | Prisma.WatchListItemUpdateWithWhereUniqueWithoutUserInput[]
-  updateMany?: Prisma.WatchListItemUpdateManyWithWhereWithoutUserInput | Prisma.WatchListItemUpdateManyWithWhereWithoutUserInput[]
+  update?: Prisma.WatchListItemUpdateWithWhereUniqueWithoutProfileInput | Prisma.WatchListItemUpdateWithWhereUniqueWithoutProfileInput[]
+  updateMany?: Prisma.WatchListItemUpdateManyWithWhereWithoutProfileInput | Prisma.WatchListItemUpdateManyWithWhereWithoutProfileInput[]
   deleteMany?: Prisma.WatchListItemScalarWhereInput | Prisma.WatchListItemScalarWhereInput[]
 }
 
-export type WatchListItemCreateWithoutUserInput = {
+export type WatchListItemCreateWithoutProfileInput = {
   ticker: string
   createdAt?: Date | string
 }
 
-export type WatchListItemUncheckedCreateWithoutUserInput = {
+export type WatchListItemUncheckedCreateWithoutProfileInput = {
   ticker: string
   createdAt?: Date | string
 }
 
-export type WatchListItemCreateOrConnectWithoutUserInput = {
+export type WatchListItemCreateOrConnectWithoutProfileInput = {
   where: Prisma.WatchListItemWhereUniqueInput
-  create: Prisma.XOR<Prisma.WatchListItemCreateWithoutUserInput, Prisma.WatchListItemUncheckedCreateWithoutUserInput>
+  create: Prisma.XOR<Prisma.WatchListItemCreateWithoutProfileInput, Prisma.WatchListItemUncheckedCreateWithoutProfileInput>
 }
 
-export type WatchListItemCreateManyUserInputEnvelope = {
-  data: Prisma.WatchListItemCreateManyUserInput | Prisma.WatchListItemCreateManyUserInput[]
+export type WatchListItemCreateManyProfileInputEnvelope = {
+  data: Prisma.WatchListItemCreateManyProfileInput | Prisma.WatchListItemCreateManyProfileInput[]
   skipDuplicates?: boolean
 }
 
-export type WatchListItemUpsertWithWhereUniqueWithoutUserInput = {
+export type WatchListItemUpsertWithWhereUniqueWithoutProfileInput = {
   where: Prisma.WatchListItemWhereUniqueInput
-  update: Prisma.XOR<Prisma.WatchListItemUpdateWithoutUserInput, Prisma.WatchListItemUncheckedUpdateWithoutUserInput>
-  create: Prisma.XOR<Prisma.WatchListItemCreateWithoutUserInput, Prisma.WatchListItemUncheckedCreateWithoutUserInput>
+  update: Prisma.XOR<Prisma.WatchListItemUpdateWithoutProfileInput, Prisma.WatchListItemUncheckedUpdateWithoutProfileInput>
+  create: Prisma.XOR<Prisma.WatchListItemCreateWithoutProfileInput, Prisma.WatchListItemUncheckedCreateWithoutProfileInput>
 }
 
-export type WatchListItemUpdateWithWhereUniqueWithoutUserInput = {
+export type WatchListItemUpdateWithWhereUniqueWithoutProfileInput = {
   where: Prisma.WatchListItemWhereUniqueInput
-  data: Prisma.XOR<Prisma.WatchListItemUpdateWithoutUserInput, Prisma.WatchListItemUncheckedUpdateWithoutUserInput>
+  data: Prisma.XOR<Prisma.WatchListItemUpdateWithoutProfileInput, Prisma.WatchListItemUncheckedUpdateWithoutProfileInput>
 }
 
-export type WatchListItemUpdateManyWithWhereWithoutUserInput = {
+export type WatchListItemUpdateManyWithWhereWithoutProfileInput = {
   where: Prisma.WatchListItemScalarWhereInput
-  data: Prisma.XOR<Prisma.WatchListItemUpdateManyMutationInput, Prisma.WatchListItemUncheckedUpdateManyWithoutUserInput>
+  data: Prisma.XOR<Prisma.WatchListItemUpdateManyMutationInput, Prisma.WatchListItemUncheckedUpdateManyWithoutProfileInput>
 }
 
 export type WatchListItemScalarWhereInput = {
   AND?: Prisma.WatchListItemScalarWhereInput | Prisma.WatchListItemScalarWhereInput[]
   OR?: Prisma.WatchListItemScalarWhereInput[]
   NOT?: Prisma.WatchListItemScalarWhereInput | Prisma.WatchListItemScalarWhereInput[]
-  userId?: Prisma.StringFilter<"WatchListItem"> | string
+  profileId?: Prisma.StringFilter<"WatchListItem"> | string
   ticker?: Prisma.StringFilter<"WatchListItem"> | string
   createdAt?: Prisma.DateTimeFilter<"WatchListItem"> | Date | string
 }
 
-export type WatchListItemCreateManyUserInput = {
+export type WatchListItemCreateManyProfileInput = {
   ticker: string
   createdAt?: Date | string
 }
 
-export type WatchListItemUpdateWithoutUserInput = {
+export type WatchListItemUpdateWithoutProfileInput = {
   ticker?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type WatchListItemUncheckedUpdateWithoutUserInput = {
+export type WatchListItemUncheckedUpdateWithoutProfileInput = {
   ticker?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type WatchListItemUncheckedUpdateManyWithoutUserInput = {
+export type WatchListItemUncheckedUpdateManyWithoutProfileInput = {
   ticker?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -389,50 +389,50 @@ export type WatchListItemUncheckedUpdateManyWithoutUserInput = {
 
 
 export type WatchListItemSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  userId?: boolean
+  profileId?: boolean
   ticker?: boolean
   createdAt?: boolean
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  profile?: boolean | Prisma.ProfileDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["watchListItem"]>
 
 export type WatchListItemSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  userId?: boolean
+  profileId?: boolean
   ticker?: boolean
   createdAt?: boolean
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  profile?: boolean | Prisma.ProfileDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["watchListItem"]>
 
 export type WatchListItemSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  userId?: boolean
+  profileId?: boolean
   ticker?: boolean
   createdAt?: boolean
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  profile?: boolean | Prisma.ProfileDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["watchListItem"]>
 
 export type WatchListItemSelectScalar = {
-  userId?: boolean
+  profileId?: boolean
   ticker?: boolean
   createdAt?: boolean
 }
 
-export type WatchListItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"userId" | "ticker" | "createdAt", ExtArgs["result"]["watchListItem"]>
+export type WatchListItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"profileId" | "ticker" | "createdAt", ExtArgs["result"]["watchListItem"]>
 export type WatchListItemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  profile?: boolean | Prisma.ProfileDefaultArgs<ExtArgs>
 }
 export type WatchListItemIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  profile?: boolean | Prisma.ProfileDefaultArgs<ExtArgs>
 }
 export type WatchListItemIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  profile?: boolean | Prisma.ProfileDefaultArgs<ExtArgs>
 }
 
 export type $WatchListItemPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "WatchListItem"
   objects: {
-    user: Prisma.$UserPayload<ExtArgs>
+    profile: Prisma.$ProfilePayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
-    userId: string
+    profileId: string
     ticker: string
     createdAt: Date
   }, ExtArgs["result"]["watchListItem"]>
@@ -518,8 +518,8 @@ export interface WatchListItemDelegate<ExtArgs extends runtime.Types.Extensions.
    * // Get first 10 WatchListItems
    * const watchListItems = await prisma.watchListItem.findMany({ take: 10 })
    * 
-   * // Only select the `userId`
-   * const watchListItemWithUserIdOnly = await prisma.watchListItem.findMany({ select: { userId: true } })
+   * // Only select the `profileId`
+   * const watchListItemWithProfileIdOnly = await prisma.watchListItem.findMany({ select: { profileId: true } })
    * 
    */
   findMany<T extends WatchListItemFindManyArgs>(args?: Prisma.SelectSubset<T, WatchListItemFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WatchListItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -563,9 +563,9 @@ export interface WatchListItemDelegate<ExtArgs extends runtime.Types.Extensions.
    *   ]
    * })
    * 
-   * // Create many WatchListItems and only return the `userId`
-   * const watchListItemWithUserIdOnly = await prisma.watchListItem.createManyAndReturn({
-   *   select: { userId: true },
+   * // Create many WatchListItems and only return the `profileId`
+   * const watchListItemWithProfileIdOnly = await prisma.watchListItem.createManyAndReturn({
+   *   select: { profileId: true },
    *   data: [
    *     // ... provide data here
    *   ]
@@ -654,9 +654,9 @@ export interface WatchListItemDelegate<ExtArgs extends runtime.Types.Extensions.
    *   ]
    * })
    * 
-   * // Update zero or more WatchListItems and only return the `userId`
-   * const watchListItemWithUserIdOnly = await prisma.watchListItem.updateManyAndReturn({
-   *   select: { userId: true },
+   * // Update zero or more WatchListItems and only return the `profileId`
+   * const watchListItemWithProfileIdOnly = await prisma.watchListItem.updateManyAndReturn({
+   *   select: { profileId: true },
    *   where: {
    *     // ... provide filter here
    *   },
@@ -829,7 +829,7 @@ readonly fields: WatchListItemFieldRefs;
  */
 export interface Prisma__WatchListItemClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  profile<T extends Prisma.ProfileDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProfileDefaultArgs<ExtArgs>>): Prisma.Prisma__ProfileClient<runtime.Types.Result.GetResult<Prisma.$ProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -859,7 +859,7 @@ export interface Prisma__WatchListItemClient<T, Null = never, ExtArgs extends ru
  * Fields of the WatchListItem model
  */
 export interface WatchListItemFieldRefs {
-  readonly userId: Prisma.FieldRef<"WatchListItem", 'String'>
+  readonly profileId: Prisma.FieldRef<"WatchListItem", 'String'>
   readonly ticker: Prisma.FieldRef<"WatchListItem", 'String'>
   readonly createdAt: Prisma.FieldRef<"WatchListItem", 'DateTime'>
 }

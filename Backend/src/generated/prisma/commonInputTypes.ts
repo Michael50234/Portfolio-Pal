@@ -116,23 +116,6 @@ export type DecimalWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedDecimalFilter<$PrismaModel>
 }
 
-export type EnumCashTransferTypeFilter<$PrismaModel = never> = {
-  equals?: $Enums.CashTransferType | Prisma.EnumCashTransferTypeFieldRefInput<$PrismaModel>
-  in?: $Enums.CashTransferType[] | Prisma.ListEnumCashTransferTypeFieldRefInput<$PrismaModel>
-  notIn?: $Enums.CashTransferType[] | Prisma.ListEnumCashTransferTypeFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumCashTransferTypeFilter<$PrismaModel> | $Enums.CashTransferType
-}
-
-export type EnumCashTransferTypeWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.CashTransferType | Prisma.EnumCashTransferTypeFieldRefInput<$PrismaModel>
-  in?: $Enums.CashTransferType[] | Prisma.ListEnumCashTransferTypeFieldRefInput<$PrismaModel>
-  notIn?: $Enums.CashTransferType[] | Prisma.ListEnumCashTransferTypeFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumCashTransferTypeWithAggregatesFilter<$PrismaModel> | $Enums.CashTransferType
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumCashTransferTypeFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumCashTransferTypeFilter<$PrismaModel>
-}
-
 export type NestedStringFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel>
   in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
@@ -242,23 +225,6 @@ export type NestedDecimalWithAggregatesFilter<$PrismaModel = never> = {
   _sum?: Prisma.NestedDecimalFilter<$PrismaModel>
   _min?: Prisma.NestedDecimalFilter<$PrismaModel>
   _max?: Prisma.NestedDecimalFilter<$PrismaModel>
-}
-
-export type NestedEnumCashTransferTypeFilter<$PrismaModel = never> = {
-  equals?: $Enums.CashTransferType | Prisma.EnumCashTransferTypeFieldRefInput<$PrismaModel>
-  in?: $Enums.CashTransferType[] | Prisma.ListEnumCashTransferTypeFieldRefInput<$PrismaModel>
-  notIn?: $Enums.CashTransferType[] | Prisma.ListEnumCashTransferTypeFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumCashTransferTypeFilter<$PrismaModel> | $Enums.CashTransferType
-}
-
-export type NestedEnumCashTransferTypeWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.CashTransferType | Prisma.EnumCashTransferTypeFieldRefInput<$PrismaModel>
-  in?: $Enums.CashTransferType[] | Prisma.ListEnumCashTransferTypeFieldRefInput<$PrismaModel>
-  notIn?: $Enums.CashTransferType[] | Prisma.ListEnumCashTransferTypeFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumCashTransferTypeWithAggregatesFilter<$PrismaModel> | $Enums.CashTransferType
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumCashTransferTypeFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumCashTransferTypeFilter<$PrismaModel>
 }
 
 

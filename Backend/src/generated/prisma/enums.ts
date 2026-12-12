@@ -15,11 +15,3 @@ export const TradeType = {
 } as const
 
 export type TradeType = (typeof TradeType)[keyof typeof TradeType]
-
-
-export const CashTransferType = {
-  DEPOSIT: 'DEPOSIT',
-  WITHDRAWAL: 'WITHDRAWAL'
-} as const
-
-export type CashTransferType = (typeof CashTransferType)[keyof typeof CashTransferType]

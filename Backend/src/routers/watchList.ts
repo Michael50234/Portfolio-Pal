@@ -10,7 +10,7 @@ export const watchListRouter = express.Router();
 
 // Search Watchlist Stocks
 watchListRouter.get('', async (req, res) => {
-    const userId = req.user!.userId;
+    const profileId = req.profile!.id;
 
     const parsed = getWatchListSchema.safeParse(req.query);
 
@@ -28,7 +28,7 @@ watchListRouter.get('', async (req, res) => {
         // Create list of assets for watched stocks
         const watchList = await prisma.watchListItem.findMany({
             where: {
-                userId: userId
+                profileId: profileId
             }
         })
 
@@ -68,7 +68,7 @@ watchListRouter.get('', async (req, res) => {
 watchListRouter.route('/:ticker')
     // Create watchListItem
     .post(async (req, res) => {
-        const userId = req.user!.userId;
+        const profileId = req.profile!.id;
         const parsed = tickerSchema.safeParse(req.params.ticker);
 
         if(!parsed.success) {
@@ -80,7 +80,7 @@ watchListRouter.route('/:ticker')
         try {
             await prisma.watchListItem.create({
                 data: {
-                    userId: userId,
+                    profileId: profileId,
                     ticker: ticker,
                 }
             });
@@ -95,7 +95,7 @@ watchListRouter.route('/:ticker')
     })
     // Delete watchListItem
     .delete(async (req, res) => {
-        const userId = req.user!.userId;
+        const profileId = req.profile!.id;
         const parsed = tickerSchema.safeParse(req.params.ticker);
         
         if(!parsed.success) {
@@ -107,8 +107,8 @@ watchListRouter.route('/:ticker')
         try {
             await prisma.watchListItem.delete({
                 where: {
-                    userId_ticker: {
-                        userId, ticker
+                    profileId_ticker: {
+                        profileId, ticker
                     }
                 }
             });

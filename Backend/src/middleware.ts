@@ -56,3 +56,34 @@ export const verifyJWT = async (req: Request, res: Response, next: NextFunction)
         return sendError(status, message, res)
     }
 }
+
+// Checks that the profile in the URL belongs to the logged in user, then attaches it to the request.
+// Must run after verifyJWT, on a path that contains :profileId
+export const verifyProfile = async (req: Request, res: Response, next: NextFunction) => {
+    const userId = req.user!.userId;
+    const profileId = String(req.params.profileId);
+
+    try {
+        const profile = await prisma.profile.findFirst({
+            where: {
+                id: profileId,
+                userId: userId
+            },
+            select: {
+                id: true,
+                name: true
+            }
+        });
+
+        // Same response whether the profile doesn't exist or belongs to someone else
+        if(!profile) {
+            return sendError(404, "Profile not found", res);
+        }
+
+        req.profile = profile;
+        next();
+    } catch(error) {
+        console.error("Failed to verify profile", error);
+        return sendError(500, "Internal server error", res);
+    }
+}

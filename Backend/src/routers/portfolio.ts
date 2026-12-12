@@ -10,10 +10,10 @@ export const portfolioRouter = express.Router();
 
 
 portfolioRouter.get("/holdings", async (req, res) => {
-    const userId = req.user!.userId;
+    const profileId = req.profile!.id;
 
     try {
-        const shares = await getStockShares(userId);
+        const shares = await getStockShares(profileId);
 
         const result: Holding[]  = [];
         const tickers = Object.keys(shares);
@@ -48,9 +48,9 @@ portfolioRouter.get("/holdings", async (req, res) => {
 });
 
 // current portfolio value = (stock value + cash on hand)
-// Return list of user portfolio snapshots, portfolio value, all time gain/loss (val and pct), daily gain/loss (val and pct)
+// Return list of profile snapshots, portfolio value, all time gain/loss (val and pct), daily gain/loss (val and pct)
 portfolioRouter.get("/summary", async (req, res) => {
-    const userId = req.user!.userId;
+    const profileId = req.profile!.id;
     const parsed = summaryQuerySchema.safeParse({
         timePeriod: req.query.timePeriod,
     })
@@ -63,38 +63,29 @@ portfolioRouter.get("/summary", async (req, res) => {
 
 
     try {
-        const portfolioValue = await getPortfolioValue(userId);
+        const portfolioValue = await getPortfolioValue(profileId);
         const portfolioSnapshots = await prisma.snapshot.findMany({
             where: {
-                userId
+                profileId
             }
         });
 
-        let depositLessWithdrawals = 0;
+        let totalDeposits = 0;
 
         const cashTransfers = await prisma.cashTransfer.findMany({
             where: {
-                userId,
+                profileId,
             }
         })
 
         for(const cashTransfer of cashTransfers) {
-            const amount = Number(cashTransfer.amount);
-            
-            switch(cashTransfer.transferType) {
-                case "DEPOSIT": 
-                    depositLessWithdrawals += amount;
-                    break;
-                case "WITHDRAWAL":
-                    depositLessWithdrawals -= amount;
-                    break;
-            }
+            totalDeposits += Number(cashTransfer.amount);
         }
 
-        const allTimeGainLoss = portfolioValue - depositLessWithdrawals
-        const allTimeGainLossPct = (allTimeGainLoss / depositLessWithdrawals) * 100
+        const allTimeGainLoss = portfolioValue - totalDeposits
+        const allTimeGainLossPct = totalDeposits > 0 ? (allTimeGainLoss / totalDeposits) * 100 : null
 
-        const dailyGainLoss = await getDailyPortfolioGainLoss(userId);
+        const dailyGainLoss = await getDailyPortfolioGainLoss(profileId);
 
         return res.status(200).json({
             snapshots: portfolioSnapshots,

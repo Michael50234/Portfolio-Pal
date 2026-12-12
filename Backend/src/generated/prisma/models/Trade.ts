@@ -38,34 +38,31 @@ export type TradeSumAggregateOutputType = {
 
 export type TradeMinAggregateOutputType = {
   id: string | null
-  userId: string | null
+  profileId: string | null
   tradeType: $Enums.TradeType | null
   unitPrice: runtime.Decimal | null
   shares: runtime.Decimal | null
   ticker: string | null
-  date: Date | null
   createdAt: Date | null
 }
 
 export type TradeMaxAggregateOutputType = {
   id: string | null
-  userId: string | null
+  profileId: string | null
   tradeType: $Enums.TradeType | null
   unitPrice: runtime.Decimal | null
   shares: runtime.Decimal | null
   ticker: string | null
-  date: Date | null
   createdAt: Date | null
 }
 
 export type TradeCountAggregateOutputType = {
   id: number
-  userId: number
+  profileId: number
   tradeType: number
   unitPrice: number
   shares: number
   ticker: number
-  date: number
   createdAt: number
   _all: number
 }
@@ -83,34 +80,31 @@ export type TradeSumAggregateInputType = {
 
 export type TradeMinAggregateInputType = {
   id?: true
-  userId?: true
+  profileId?: true
   tradeType?: true
   unitPrice?: true
   shares?: true
   ticker?: true
-  date?: true
   createdAt?: true
 }
 
 export type TradeMaxAggregateInputType = {
   id?: true
-  userId?: true
+  profileId?: true
   tradeType?: true
   unitPrice?: true
   shares?: true
   ticker?: true
-  date?: true
   createdAt?: true
 }
 
 export type TradeCountAggregateInputType = {
   id?: true
-  userId?: true
+  profileId?: true
   tradeType?: true
   unitPrice?: true
   shares?: true
   ticker?: true
-  date?: true
   createdAt?: true
   _all?: true
 }
@@ -203,12 +197,11 @@ export type TradeGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
 
 export type TradeGroupByOutputType = {
   id: string
-  userId: string
+  profileId: string
   tradeType: $Enums.TradeType
   unitPrice: runtime.Decimal
   shares: runtime.Decimal
   ticker: string
-  date: Date
   createdAt: Date
   _count: TradeCountAggregateOutputType | null
   _avg: TradeAvgAggregateOutputType | null
@@ -237,26 +230,24 @@ export type TradeWhereInput = {
   OR?: Prisma.TradeWhereInput[]
   NOT?: Prisma.TradeWhereInput | Prisma.TradeWhereInput[]
   id?: Prisma.StringFilter<"Trade"> | string
-  userId?: Prisma.StringFilter<"Trade"> | string
+  profileId?: Prisma.StringFilter<"Trade"> | string
   tradeType?: Prisma.EnumTradeTypeFilter<"Trade"> | $Enums.TradeType
   unitPrice?: Prisma.DecimalFilter<"Trade"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   shares?: Prisma.DecimalFilter<"Trade"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   ticker?: Prisma.StringFilter<"Trade"> | string
-  date?: Prisma.DateTimeFilter<"Trade"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"Trade"> | Date | string
-  user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  profile?: Prisma.XOR<Prisma.ProfileScalarRelationFilter, Prisma.ProfileWhereInput>
 }
 
 export type TradeOrderByWithRelationInput = {
   id?: Prisma.SortOrder
-  userId?: Prisma.SortOrder
+  profileId?: Prisma.SortOrder
   tradeType?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
   shares?: Prisma.SortOrder
   ticker?: Prisma.SortOrder
-  date?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  user?: Prisma.UserOrderByWithRelationInput
+  profile?: Prisma.ProfileOrderByWithRelationInput
 }
 
 export type TradeWhereUniqueInput = Prisma.AtLeast<{
@@ -264,24 +255,22 @@ export type TradeWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.TradeWhereInput | Prisma.TradeWhereInput[]
   OR?: Prisma.TradeWhereInput[]
   NOT?: Prisma.TradeWhereInput | Prisma.TradeWhereInput[]
-  userId?: Prisma.StringFilter<"Trade"> | string
+  profileId?: Prisma.StringFilter<"Trade"> | string
   tradeType?: Prisma.EnumTradeTypeFilter<"Trade"> | $Enums.TradeType
   unitPrice?: Prisma.DecimalFilter<"Trade"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   shares?: Prisma.DecimalFilter<"Trade"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   ticker?: Prisma.StringFilter<"Trade"> | string
-  date?: Prisma.DateTimeFilter<"Trade"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"Trade"> | Date | string
-  user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  profile?: Prisma.XOR<Prisma.ProfileScalarRelationFilter, Prisma.ProfileWhereInput>
 }, "id">
 
 export type TradeOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
-  userId?: Prisma.SortOrder
+  profileId?: Prisma.SortOrder
   tradeType?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
   shares?: Prisma.SortOrder
   ticker?: Prisma.SortOrder
-  date?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.TradeCountOrderByAggregateInput
   _avg?: Prisma.TradeAvgOrderByAggregateInput
@@ -295,12 +284,11 @@ export type TradeScalarWhereWithAggregatesInput = {
   OR?: Prisma.TradeScalarWhereWithAggregatesInput[]
   NOT?: Prisma.TradeScalarWhereWithAggregatesInput | Prisma.TradeScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Trade"> | string
-  userId?: Prisma.StringWithAggregatesFilter<"Trade"> | string
+  profileId?: Prisma.StringWithAggregatesFilter<"Trade"> | string
   tradeType?: Prisma.EnumTradeTypeWithAggregatesFilter<"Trade"> | $Enums.TradeType
   unitPrice?: Prisma.DecimalWithAggregatesFilter<"Trade"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   shares?: Prisma.DecimalWithAggregatesFilter<"Trade"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   ticker?: Prisma.StringWithAggregatesFilter<"Trade"> | string
-  date?: Prisma.DateTimeWithAggregatesFilter<"Trade"> | Date | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Trade"> | Date | string
 }
 
@@ -310,19 +298,17 @@ export type TradeCreateInput = {
   unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   shares: runtime.Decimal | runtime.DecimalJsLike | number | string
   ticker: string
-  date: Date | string
   createdAt?: Date | string
-  user: Prisma.UserCreateNestedOneWithoutTradesInput
+  profile: Prisma.ProfileCreateNestedOneWithoutTradesInput
 }
 
 export type TradeUncheckedCreateInput = {
   id?: string
-  userId: string
+  profileId: string
   tradeType: $Enums.TradeType
   unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   shares: runtime.Decimal | runtime.DecimalJsLike | number | string
   ticker: string
-  date: Date | string
   createdAt?: Date | string
 }
 
@@ -332,30 +318,27 @@ export type TradeUpdateInput = {
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   shares?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   ticker?: Prisma.StringFieldUpdateOperationsInput | string
-  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  user?: Prisma.UserUpdateOneRequiredWithoutTradesNestedInput
+  profile?: Prisma.ProfileUpdateOneRequiredWithoutTradesNestedInput
 }
 
 export type TradeUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  profileId?: Prisma.StringFieldUpdateOperationsInput | string
   tradeType?: Prisma.EnumTradeTypeFieldUpdateOperationsInput | $Enums.TradeType
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   shares?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   ticker?: Prisma.StringFieldUpdateOperationsInput | string
-  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type TradeCreateManyInput = {
   id?: string
-  userId: string
+  profileId: string
   tradeType: $Enums.TradeType
   unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   shares: runtime.Decimal | runtime.DecimalJsLike | number | string
   ticker: string
-  date: Date | string
   createdAt?: Date | string
 }
 
@@ -365,18 +348,16 @@ export type TradeUpdateManyMutationInput = {
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   shares?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   ticker?: Prisma.StringFieldUpdateOperationsInput | string
-  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type TradeUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  profileId?: Prisma.StringFieldUpdateOperationsInput | string
   tradeType?: Prisma.EnumTradeTypeFieldUpdateOperationsInput | $Enums.TradeType
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   shares?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   ticker?: Prisma.StringFieldUpdateOperationsInput | string
-  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -392,12 +373,11 @@ export type TradeOrderByRelationAggregateInput = {
 
 export type TradeCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  userId?: Prisma.SortOrder
+  profileId?: Prisma.SortOrder
   tradeType?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
   shares?: Prisma.SortOrder
   ticker?: Prisma.SortOrder
-  date?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -408,23 +388,21 @@ export type TradeAvgOrderByAggregateInput = {
 
 export type TradeMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  userId?: Prisma.SortOrder
+  profileId?: Prisma.SortOrder
   tradeType?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
   shares?: Prisma.SortOrder
   ticker?: Prisma.SortOrder
-  date?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
 export type TradeMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  userId?: Prisma.SortOrder
+  profileId?: Prisma.SortOrder
   tradeType?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
   shares?: Prisma.SortOrder
   ticker?: Prisma.SortOrder
-  date?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -433,45 +411,45 @@ export type TradeSumOrderByAggregateInput = {
   shares?: Prisma.SortOrder
 }
 
-export type TradeCreateNestedManyWithoutUserInput = {
-  create?: Prisma.XOR<Prisma.TradeCreateWithoutUserInput, Prisma.TradeUncheckedCreateWithoutUserInput> | Prisma.TradeCreateWithoutUserInput[] | Prisma.TradeUncheckedCreateWithoutUserInput[]
-  connectOrCreate?: Prisma.TradeCreateOrConnectWithoutUserInput | Prisma.TradeCreateOrConnectWithoutUserInput[]
-  createMany?: Prisma.TradeCreateManyUserInputEnvelope
+export type TradeCreateNestedManyWithoutProfileInput = {
+  create?: Prisma.XOR<Prisma.TradeCreateWithoutProfileInput, Prisma.TradeUncheckedCreateWithoutProfileInput> | Prisma.TradeCreateWithoutProfileInput[] | Prisma.TradeUncheckedCreateWithoutProfileInput[]
+  connectOrCreate?: Prisma.TradeCreateOrConnectWithoutProfileInput | Prisma.TradeCreateOrConnectWithoutProfileInput[]
+  createMany?: Prisma.TradeCreateManyProfileInputEnvelope
   connect?: Prisma.TradeWhereUniqueInput | Prisma.TradeWhereUniqueInput[]
 }
 
-export type TradeUncheckedCreateNestedManyWithoutUserInput = {
-  create?: Prisma.XOR<Prisma.TradeCreateWithoutUserInput, Prisma.TradeUncheckedCreateWithoutUserInput> | Prisma.TradeCreateWithoutUserInput[] | Prisma.TradeUncheckedCreateWithoutUserInput[]
-  connectOrCreate?: Prisma.TradeCreateOrConnectWithoutUserInput | Prisma.TradeCreateOrConnectWithoutUserInput[]
-  createMany?: Prisma.TradeCreateManyUserInputEnvelope
+export type TradeUncheckedCreateNestedManyWithoutProfileInput = {
+  create?: Prisma.XOR<Prisma.TradeCreateWithoutProfileInput, Prisma.TradeUncheckedCreateWithoutProfileInput> | Prisma.TradeCreateWithoutProfileInput[] | Prisma.TradeUncheckedCreateWithoutProfileInput[]
+  connectOrCreate?: Prisma.TradeCreateOrConnectWithoutProfileInput | Prisma.TradeCreateOrConnectWithoutProfileInput[]
+  createMany?: Prisma.TradeCreateManyProfileInputEnvelope
   connect?: Prisma.TradeWhereUniqueInput | Prisma.TradeWhereUniqueInput[]
 }
 
-export type TradeUpdateManyWithoutUserNestedInput = {
-  create?: Prisma.XOR<Prisma.TradeCreateWithoutUserInput, Prisma.TradeUncheckedCreateWithoutUserInput> | Prisma.TradeCreateWithoutUserInput[] | Prisma.TradeUncheckedCreateWithoutUserInput[]
-  connectOrCreate?: Prisma.TradeCreateOrConnectWithoutUserInput | Prisma.TradeCreateOrConnectWithoutUserInput[]
-  upsert?: Prisma.TradeUpsertWithWhereUniqueWithoutUserInput | Prisma.TradeUpsertWithWhereUniqueWithoutUserInput[]
-  createMany?: Prisma.TradeCreateManyUserInputEnvelope
+export type TradeUpdateManyWithoutProfileNestedInput = {
+  create?: Prisma.XOR<Prisma.TradeCreateWithoutProfileInput, Prisma.TradeUncheckedCreateWithoutProfileInput> | Prisma.TradeCreateWithoutProfileInput[] | Prisma.TradeUncheckedCreateWithoutProfileInput[]
+  connectOrCreate?: Prisma.TradeCreateOrConnectWithoutProfileInput | Prisma.TradeCreateOrConnectWithoutProfileInput[]
+  upsert?: Prisma.TradeUpsertWithWhereUniqueWithoutProfileInput | Prisma.TradeUpsertWithWhereUniqueWithoutProfileInput[]
+  createMany?: Prisma.TradeCreateManyProfileInputEnvelope
   set?: Prisma.TradeWhereUniqueInput | Prisma.TradeWhereUniqueInput[]
   disconnect?: Prisma.TradeWhereUniqueInput | Prisma.TradeWhereUniqueInput[]
   delete?: Prisma.TradeWhereUniqueInput | Prisma.TradeWhereUniqueInput[]
   connect?: Prisma.TradeWhereUniqueInput | Prisma.TradeWhereUniqueInput[]
-  update?: Prisma.TradeUpdateWithWhereUniqueWithoutUserInput | Prisma.TradeUpdateWithWhereUniqueWithoutUserInput[]
-  updateMany?: Prisma.TradeUpdateManyWithWhereWithoutUserInput | Prisma.TradeUpdateManyWithWhereWithoutUserInput[]
+  update?: Prisma.TradeUpdateWithWhereUniqueWithoutProfileInput | Prisma.TradeUpdateWithWhereUniqueWithoutProfileInput[]
+  updateMany?: Prisma.TradeUpdateManyWithWhereWithoutProfileInput | Prisma.TradeUpdateManyWithWhereWithoutProfileInput[]
   deleteMany?: Prisma.TradeScalarWhereInput | Prisma.TradeScalarWhereInput[]
 }
 
-export type TradeUncheckedUpdateManyWithoutUserNestedInput = {
-  create?: Prisma.XOR<Prisma.TradeCreateWithoutUserInput, Prisma.TradeUncheckedCreateWithoutUserInput> | Prisma.TradeCreateWithoutUserInput[] | Prisma.TradeUncheckedCreateWithoutUserInput[]
-  connectOrCreate?: Prisma.TradeCreateOrConnectWithoutUserInput | Prisma.TradeCreateOrConnectWithoutUserInput[]
-  upsert?: Prisma.TradeUpsertWithWhereUniqueWithoutUserInput | Prisma.TradeUpsertWithWhereUniqueWithoutUserInput[]
-  createMany?: Prisma.TradeCreateManyUserInputEnvelope
+export type TradeUncheckedUpdateManyWithoutProfileNestedInput = {
+  create?: Prisma.XOR<Prisma.TradeCreateWithoutProfileInput, Prisma.TradeUncheckedCreateWithoutProfileInput> | Prisma.TradeCreateWithoutProfileInput[] | Prisma.TradeUncheckedCreateWithoutProfileInput[]
+  connectOrCreate?: Prisma.TradeCreateOrConnectWithoutProfileInput | Prisma.TradeCreateOrConnectWithoutProfileInput[]
+  upsert?: Prisma.TradeUpsertWithWhereUniqueWithoutProfileInput | Prisma.TradeUpsertWithWhereUniqueWithoutProfileInput[]
+  createMany?: Prisma.TradeCreateManyProfileInputEnvelope
   set?: Prisma.TradeWhereUniqueInput | Prisma.TradeWhereUniqueInput[]
   disconnect?: Prisma.TradeWhereUniqueInput | Prisma.TradeWhereUniqueInput[]
   delete?: Prisma.TradeWhereUniqueInput | Prisma.TradeWhereUniqueInput[]
   connect?: Prisma.TradeWhereUniqueInput | Prisma.TradeWhereUniqueInput[]
-  update?: Prisma.TradeUpdateWithWhereUniqueWithoutUserInput | Prisma.TradeUpdateWithWhereUniqueWithoutUserInput[]
-  updateMany?: Prisma.TradeUpdateManyWithWhereWithoutUserInput | Prisma.TradeUpdateManyWithWhereWithoutUserInput[]
+  update?: Prisma.TradeUpdateWithWhereUniqueWithoutProfileInput | Prisma.TradeUpdateWithWhereUniqueWithoutProfileInput[]
+  updateMany?: Prisma.TradeUpdateManyWithWhereWithoutProfileInput | Prisma.TradeUpdateManyWithWhereWithoutProfileInput[]
   deleteMany?: Prisma.TradeScalarWhereInput | Prisma.TradeScalarWhereInput[]
 }
 
@@ -487,50 +465,48 @@ export type DecimalFieldUpdateOperationsInput = {
   divide?: runtime.Decimal | runtime.DecimalJsLike | number | string
 }
 
-export type TradeCreateWithoutUserInput = {
+export type TradeCreateWithoutProfileInput = {
   id?: string
   tradeType: $Enums.TradeType
   unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   shares: runtime.Decimal | runtime.DecimalJsLike | number | string
   ticker: string
-  date: Date | string
   createdAt?: Date | string
 }
 
-export type TradeUncheckedCreateWithoutUserInput = {
+export type TradeUncheckedCreateWithoutProfileInput = {
   id?: string
   tradeType: $Enums.TradeType
   unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   shares: runtime.Decimal | runtime.DecimalJsLike | number | string
   ticker: string
-  date: Date | string
   createdAt?: Date | string
 }
 
-export type TradeCreateOrConnectWithoutUserInput = {
+export type TradeCreateOrConnectWithoutProfileInput = {
   where: Prisma.TradeWhereUniqueInput
-  create: Prisma.XOR<Prisma.TradeCreateWithoutUserInput, Prisma.TradeUncheckedCreateWithoutUserInput>
+  create: Prisma.XOR<Prisma.TradeCreateWithoutProfileInput, Prisma.TradeUncheckedCreateWithoutProfileInput>
 }
 
-export type TradeCreateManyUserInputEnvelope = {
-  data: Prisma.TradeCreateManyUserInput | Prisma.TradeCreateManyUserInput[]
+export type TradeCreateManyProfileInputEnvelope = {
+  data: Prisma.TradeCreateManyProfileInput | Prisma.TradeCreateManyProfileInput[]
   skipDuplicates?: boolean
 }
 
-export type TradeUpsertWithWhereUniqueWithoutUserInput = {
+export type TradeUpsertWithWhereUniqueWithoutProfileInput = {
   where: Prisma.TradeWhereUniqueInput
-  update: Prisma.XOR<Prisma.TradeUpdateWithoutUserInput, Prisma.TradeUncheckedUpdateWithoutUserInput>
-  create: Prisma.XOR<Prisma.TradeCreateWithoutUserInput, Prisma.TradeUncheckedCreateWithoutUserInput>
+  update: Prisma.XOR<Prisma.TradeUpdateWithoutProfileInput, Prisma.TradeUncheckedUpdateWithoutProfileInput>
+  create: Prisma.XOR<Prisma.TradeCreateWithoutProfileInput, Prisma.TradeUncheckedCreateWithoutProfileInput>
 }
 
-export type TradeUpdateWithWhereUniqueWithoutUserInput = {
+export type TradeUpdateWithWhereUniqueWithoutProfileInput = {
   where: Prisma.TradeWhereUniqueInput
-  data: Prisma.XOR<Prisma.TradeUpdateWithoutUserInput, Prisma.TradeUncheckedUpdateWithoutUserInput>
+  data: Prisma.XOR<Prisma.TradeUpdateWithoutProfileInput, Prisma.TradeUncheckedUpdateWithoutProfileInput>
 }
 
-export type TradeUpdateManyWithWhereWithoutUserInput = {
+export type TradeUpdateManyWithWhereWithoutProfileInput = {
   where: Prisma.TradeScalarWhereInput
-  data: Prisma.XOR<Prisma.TradeUpdateManyMutationInput, Prisma.TradeUncheckedUpdateManyWithoutUserInput>
+  data: Prisma.XOR<Prisma.TradeUpdateManyMutationInput, Prisma.TradeUncheckedUpdateManyWithoutProfileInput>
 }
 
 export type TradeScalarWhereInput = {
@@ -538,52 +514,47 @@ export type TradeScalarWhereInput = {
   OR?: Prisma.TradeScalarWhereInput[]
   NOT?: Prisma.TradeScalarWhereInput | Prisma.TradeScalarWhereInput[]
   id?: Prisma.StringFilter<"Trade"> | string
-  userId?: Prisma.StringFilter<"Trade"> | string
+  profileId?: Prisma.StringFilter<"Trade"> | string
   tradeType?: Prisma.EnumTradeTypeFilter<"Trade"> | $Enums.TradeType
   unitPrice?: Prisma.DecimalFilter<"Trade"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   shares?: Prisma.DecimalFilter<"Trade"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   ticker?: Prisma.StringFilter<"Trade"> | string
-  date?: Prisma.DateTimeFilter<"Trade"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"Trade"> | Date | string
 }
 
-export type TradeCreateManyUserInput = {
+export type TradeCreateManyProfileInput = {
   id?: string
   tradeType: $Enums.TradeType
   unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   shares: runtime.Decimal | runtime.DecimalJsLike | number | string
   ticker: string
-  date: Date | string
   createdAt?: Date | string
 }
 
-export type TradeUpdateWithoutUserInput = {
+export type TradeUpdateWithoutProfileInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tradeType?: Prisma.EnumTradeTypeFieldUpdateOperationsInput | $Enums.TradeType
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   shares?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   ticker?: Prisma.StringFieldUpdateOperationsInput | string
-  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type TradeUncheckedUpdateWithoutUserInput = {
+export type TradeUncheckedUpdateWithoutProfileInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tradeType?: Prisma.EnumTradeTypeFieldUpdateOperationsInput | $Enums.TradeType
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   shares?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   ticker?: Prisma.StringFieldUpdateOperationsInput | string
-  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type TradeUncheckedUpdateManyWithoutUserInput = {
+export type TradeUncheckedUpdateManyWithoutProfileInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tradeType?: Prisma.EnumTradeTypeFieldUpdateOperationsInput | $Enums.TradeType
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   shares?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   ticker?: Prisma.StringFieldUpdateOperationsInput | string
-  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -591,75 +562,70 @@ export type TradeUncheckedUpdateManyWithoutUserInput = {
 
 export type TradeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  userId?: boolean
+  profileId?: boolean
   tradeType?: boolean
   unitPrice?: boolean
   shares?: boolean
   ticker?: boolean
-  date?: boolean
   createdAt?: boolean
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  profile?: boolean | Prisma.ProfileDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["trade"]>
 
 export type TradeSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  userId?: boolean
+  profileId?: boolean
   tradeType?: boolean
   unitPrice?: boolean
   shares?: boolean
   ticker?: boolean
-  date?: boolean
   createdAt?: boolean
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  profile?: boolean | Prisma.ProfileDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["trade"]>
 
 export type TradeSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  userId?: boolean
+  profileId?: boolean
   tradeType?: boolean
   unitPrice?: boolean
   shares?: boolean
   ticker?: boolean
-  date?: boolean
   createdAt?: boolean
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  profile?: boolean | Prisma.ProfileDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["trade"]>
 
 export type TradeSelectScalar = {
   id?: boolean
-  userId?: boolean
+  profileId?: boolean
   tradeType?: boolean
   unitPrice?: boolean
   shares?: boolean
   ticker?: boolean
-  date?: boolean
   createdAt?: boolean
 }
 
-export type TradeOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "tradeType" | "unitPrice" | "shares" | "ticker" | "date" | "createdAt", ExtArgs["result"]["trade"]>
+export type TradeOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "profileId" | "tradeType" | "unitPrice" | "shares" | "ticker" | "createdAt", ExtArgs["result"]["trade"]>
 export type TradeInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  profile?: boolean | Prisma.ProfileDefaultArgs<ExtArgs>
 }
 export type TradeIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  profile?: boolean | Prisma.ProfileDefaultArgs<ExtArgs>
 }
 export type TradeIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  profile?: boolean | Prisma.ProfileDefaultArgs<ExtArgs>
 }
 
 export type $TradePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Trade"
   objects: {
-    user: Prisma.$UserPayload<ExtArgs>
+    profile: Prisma.$ProfilePayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
-    userId: string
+    profileId: string
     tradeType: $Enums.TradeType
     unitPrice: runtime.Decimal
     shares: runtime.Decimal
     ticker: string
-    date: Date
     createdAt: Date
   }, ExtArgs["result"]["trade"]>
   composites: {}
@@ -1055,7 +1021,7 @@ readonly fields: TradeFieldRefs;
  */
 export interface Prisma__TradeClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  profile<T extends Prisma.ProfileDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProfileDefaultArgs<ExtArgs>>): Prisma.Prisma__ProfileClient<runtime.Types.Result.GetResult<Prisma.$ProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1086,12 +1052,11 @@ export interface Prisma__TradeClient<T, Null = never, ExtArgs extends runtime.Ty
  */
 export interface TradeFieldRefs {
   readonly id: Prisma.FieldRef<"Trade", 'String'>
-  readonly userId: Prisma.FieldRef<"Trade", 'String'>
+  readonly profileId: Prisma.FieldRef<"Trade", 'String'>
   readonly tradeType: Prisma.FieldRef<"Trade", 'TradeType'>
   readonly unitPrice: Prisma.FieldRef<"Trade", 'Decimal'>
   readonly shares: Prisma.FieldRef<"Trade", 'Decimal'>
   readonly ticker: Prisma.FieldRef<"Trade", 'String'>
-  readonly date: Prisma.FieldRef<"Trade", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"Trade", 'DateTime'>
 }
     

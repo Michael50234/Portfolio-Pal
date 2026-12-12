@@ -52,6 +52,7 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   User: 'User',
+  Profile: 'Profile',
   Trade: 'Trade',
   WatchListItem: 'WatchListItem',
   Snapshot: 'Snapshot',
@@ -85,14 +86,24 @@ export const UserScalarFieldEnum = {
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
 
 
+export const ProfileScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  userId: 'userId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ProfileScalarFieldEnum = (typeof ProfileScalarFieldEnum)[keyof typeof ProfileScalarFieldEnum]
+
+
 export const TradeScalarFieldEnum = {
   id: 'id',
-  userId: 'userId',
+  profileId: 'profileId',
   tradeType: 'tradeType',
   unitPrice: 'unitPrice',
   shares: 'shares',
   ticker: 'ticker',
-  date: 'date',
   createdAt: 'createdAt'
 } as const
 
@@ -100,7 +111,7 @@ export type TradeScalarFieldEnum = (typeof TradeScalarFieldEnum)[keyof typeof Tr
 
 
 export const WatchListItemScalarFieldEnum = {
-  userId: 'userId',
+  profileId: 'profileId',
   ticker: 'ticker',
   createdAt: 'createdAt'
 } as const
@@ -109,7 +120,7 @@ export type WatchListItemScalarFieldEnum = (typeof WatchListItemScalarFieldEnum)
 
 
 export const SnapshotScalarFieldEnum = {
-  userId: 'userId',
+  profileId: 'profileId',
   date: 'date',
   totalValue: 'totalValue',
   createdAt: 'createdAt'
@@ -120,10 +131,8 @@ export type SnapshotScalarFieldEnum = (typeof SnapshotScalarFieldEnum)[keyof typ
 
 export const CashTransferScalarFieldEnum = {
   id: 'id',
-  transferType: 'transferType',
   amount: 'amount',
-  userId: 'userId',
-  date: 'date',
+  profileId: 'profileId',
   createdAt: 'createdAt'
 } as const
 
