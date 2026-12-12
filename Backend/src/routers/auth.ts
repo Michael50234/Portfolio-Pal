@@ -55,7 +55,7 @@ authRouter.post('/login', async (req, res) => {
     
         return res.sendStatus(204);
     } catch(error) {
-        console.log("Internal server error", error);
+        console.error("Internal server error", error);
         sendError(500, "Internal server error", res);
     }
 })

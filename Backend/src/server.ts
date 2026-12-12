@@ -12,6 +12,7 @@ import { watchListRouter } from "./routers/watchList";
 import redisClient from "./redisClient";
 import { cashRouter } from "./routers/cash";
 import { portfolioRouter } from "./routers/portfolio";
+import { profilesRouter } from "./routers/profiles";
 
 const app = express();
 
@@ -28,6 +29,7 @@ app.use(verifyJWT);
 
 app.use("/stocks", stocksRouter);
 app.use("/user", userRouter);
+app.use("/profiles", profilesRouter);
 
 // Everything below belongs to a single profile, so check it's the user's first
 app.use("/profiles/:profileId", verifyProfile);

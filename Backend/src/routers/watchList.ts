@@ -89,7 +89,7 @@ watchListRouter.route('/:ticker')
                 message: `Successfully added ${ticker} to watchlist`
             });
         } catch(error) {
-            console.log("POST /watch-list/:stock-tracker failed:", error);
+            console.error("POST /watch-list/:stock-tracker failed:", error);
             return sendError(500, "Internal server error", res); 
         }
     })

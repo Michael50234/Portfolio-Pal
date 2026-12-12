@@ -17,12 +17,11 @@ cashRouter.get("/", async (req, res) => {
             balance: Number(cashBalance)
         });
     } catch(error) {
-        console.log("GET /cash failed", error);
+        console.error("GET /cash failed", error);
         sendError(500, "Internal server error", res);
     }
 })
 
-// Deposit cash into profile
 cashRouter.post("/transfer", async (req, res) => {
     const profileId = req.profile!.id;
 
@@ -65,7 +64,7 @@ cashRouter.get("/history", async (req, res) => {
             cashTransfers: cashTransfers
         });
     } catch(error) {
-        console.log("GET /history failed", error);
+        console.error("GET /history failed", error);
         return sendError(500, "Internal server error", res);
     }
 })

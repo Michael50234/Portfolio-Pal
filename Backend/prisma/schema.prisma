@@ -54,7 +54,6 @@ model Trade {
   unitPrice Decimal   @db.Decimal(14, 4)
   shares    Decimal   @db.Decimal(18, 6)
   ticker    String
-  // The time the trade was made, always set by the server
   createdAt DateTime  @default(now())
 
   @@index([profileId, createdAt])

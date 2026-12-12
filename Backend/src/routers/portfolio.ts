@@ -24,7 +24,7 @@ portfolioRouter.get("/holdings", async (req, res) => {
             const snapshot = snapshots[ticker];
 
             if(!snapshot) {
-                console.log("/portfolio/holdings failed")
+                console.error("/portfolio/holdings failed")
                 return sendError(500, "Internal server", res);
             }
 
@@ -42,7 +42,7 @@ portfolioRouter.get("/holdings", async (req, res) => {
             holdings: result
         });
     } catch(error) {
-        console.log("/portfolio/holdings failed", error);
+        console.error("/portfolio/holdings failed", error);
         return sendError(500, "Internal server", res);
     }
 });
@@ -96,7 +96,7 @@ portfolioRouter.get("/summary", async (req, res) => {
             allTimeGainLossPct: allTimeGainLossPct
         });
     } catch(error) {
-        console.log("GET /portfolio/summary failed", error);
+        console.error("GET /portfolio/summary failed", error);
         sendError(500, "Internal server error", res);
     }
 });

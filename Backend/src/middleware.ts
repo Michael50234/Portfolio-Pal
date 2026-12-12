@@ -54,7 +54,7 @@ export const verifyJWT = async (req: Request, res: Response, next: NextFunction)
         }
 
         return sendError(status, message, res)
-    }
+    }   
 }
 
 // Checks that the profile in the URL belongs to the logged in user, then attaches it to the request.

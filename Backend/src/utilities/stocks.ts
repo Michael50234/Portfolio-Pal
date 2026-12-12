@@ -50,7 +50,7 @@ export const getStockAssets = async (): Promise<StockAsset[]> => {
     try {
         stockListJSON = await redisClient.get("stockList");
     } catch (err) {
-        console.log("Failed to read stockList from cache", err);
+        console.error("Failed to read stockList from cache", err);
     }
 
     // Fetch otherwise
@@ -64,7 +64,7 @@ export const getStockAssets = async (): Promise<StockAsset[]> => {
         try {
             await redisClient.setEx("stockList", 60 * 60 * 24, stockListJSON);
         } catch (err) {
-            console.log("Failed to write stockList to cache", err);
+            console.error("Failed to write stockList to cache", err);
         }
     }
 
@@ -92,7 +92,7 @@ export const getStockSnapshots = async (tickers: string[], ) => {
     try {
         cached = await redisClient.mGet(tickers.map((ticker) => `snapshot:${ticker}`));
     } catch (err) {
-        console.log("Failed to read snapshots from cache", err);
+        console.error("Failed to read snapshots from cache", err);
     }
 
     tickers.forEach((ticker, i) => {
@@ -115,7 +115,7 @@ export const getStockSnapshots = async (tickers: string[], ) => {
             try {
                 await redisClient.setEx(`snapshot:${key}`, 60, JSON.stringify(data[key]));
             } catch (err) {
-                console.log(`Failed to write snapshot:${key} to cache`, err);
+                console.error(`Failed to write snapshot:${key} to cache`, err);
             }
        }
     }
@@ -184,7 +184,7 @@ const getOpenDayStart = async (n: number): Promise<string> => {
     const date = lastNOpenDays[0]?.date;
 
     if (!date) {
-        console.log("No market open days found")
+        console.error("No market open days found")
         throw new AppError(500, "No market open days found");
     }
     return date;

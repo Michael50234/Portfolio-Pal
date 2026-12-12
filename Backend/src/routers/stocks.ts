@@ -123,7 +123,6 @@ stocksRouter.get('/top-movers', async (req, res) => {
     }
 })
 
-// Returns whether the US stock market is open right now
 // Cached, so only use this for display. Anything that must be exact should call getIsMarketOpen directly
 stocksRouter.get('/market-status', async (req, res) => {
     try {
@@ -142,7 +141,6 @@ stocksRouter.get('/market-status', async (req, res) => {
         } else {
             isOpen = await getIsMarketOpen();
 
-            // Make data stale after 30 seconds
             try {
                 await redisClient.setEx("market-status", 30, JSON.stringify(isOpen));
             } catch(err) {
