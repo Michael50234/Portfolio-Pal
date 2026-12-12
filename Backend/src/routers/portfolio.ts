@@ -10,10 +10,10 @@ export const portfolioRouter = express.Router();
 
 
 portfolioRouter.get("/holdings", async (req, res) => {
-    const profileId = req.profile!.id;
+    const userId = req.user!.userId;
 
     try {
-        const shares = await getStockShares(profileId);
+        const shares = await getStockShares(userId);
 
         const result: Holding[]  = [];
         const tickers = Object.keys(shares);
@@ -24,7 +24,7 @@ portfolioRouter.get("/holdings", async (req, res) => {
             const snapshot = snapshots[ticker];
 
             if(!snapshot) {
-                console.error("/portfolio/holdings failed")
+                console.log("/portfolio/holdings failed")
                 return sendError(500, "Internal server", res);
             }
 
@@ -42,15 +42,15 @@ portfolioRouter.get("/holdings", async (req, res) => {
             holdings: result
         });
     } catch(error) {
-        console.error("/portfolio/holdings failed", error);
+        console.log("/portfolio/holdings failed", error);
         return sendError(500, "Internal server", res);
     }
 });
 
 // current portfolio value = (stock value + cash on hand)
-// Return list of profile snapshots, portfolio value, all time gain/loss (val and pct), daily gain/loss (val and pct)
+// Return list of user portfolio snapshots, portfolio value, all time gain/loss (val and pct), daily gain/loss (val and pct)
 portfolioRouter.get("/summary", async (req, res) => {
-    const profileId = req.profile!.id;
+    const userId = req.user!.userId;
     const parsed = summaryQuerySchema.safeParse({
         timePeriod: req.query.timePeriod,
     })
@@ -61,31 +61,40 @@ portfolioRouter.get("/summary", async (req, res) => {
 
     const timePeriod = parsed.data.timePeriod;
 
-
     try {
-        const portfolioValue = await getPortfolioValue(profileId);
+        const portfolioValue = await getPortfolioValue(userId);
         const portfolioSnapshots = await prisma.snapshot.findMany({
             where: {
-                profileId
+                userId
+            },
+            orderBy: {
+                createdAt: 
             }
         });
 
-        let totalDeposits = 0;
+        let depositLessWithdrawals = 0;
 
         const cashTransfers = await prisma.cashTransfer.findMany({
             where: {
-                profileId,
+                userId,
             }
         })
 
         for(const cashTransfer of cashTransfers) {
-            totalDeposits += Number(cashTransfer.amount);
+            const amount = Number(cashTransfer.amount);
+            
+            switch(cashTransfer.transferType) {
+                case "DEPOSIT": 
+                    depositLessWithdrawals += amount;
+                case "WITHDRAWAL":
+                    depositLessWithdrawals -= amount;
+            }
         }
 
-        const allTimeGainLoss = portfolioValue - totalDeposits
-        const allTimeGainLossPct = totalDeposits > 0 ? (allTimeGainLoss / totalDeposits) * 100 : null
+        const allTimeGainLoss = portfolioValue - depositLessWithdrawals
+        const allTimeGainLossPct = (allTimeGainLoss / depositLessWithdrawals) * 100
 
-        const dailyGainLoss = await getDailyPortfolioGainLoss(profileId);
+        const dailyGainLoss = await getDailyPortfolioGainLoss(userId);
 
         return res.status(200).json({
             snapshots: portfolioSnapshots,
@@ -96,7 +105,7 @@ portfolioRouter.get("/summary", async (req, res) => {
             allTimeGainLossPct: allTimeGainLossPct
         });
     } catch(error) {
-        console.error("GET /portfolio/summary failed", error);
+        console.log("GET /portfolio/summary failed", error);
         sendError(500, "Internal server error", res);
     }
 });

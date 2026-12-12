@@ -4,8 +4,7 @@ import { tickerSchema } from "./stockSchemas";
 // Used for both buy and sell bodies
 export const tradeSchema = z.object({
     ticker: tickerSchema,
-    unitPrice: z.number().positive(),
-    shares: z.number().positive()
+    shares: z.number().positive().multipleOf(0.0001)
 });
 
 export const getTradeParamsSchema = z.object({

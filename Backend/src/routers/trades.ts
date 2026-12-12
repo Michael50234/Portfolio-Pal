@@ -5,6 +5,7 @@ import sendError from "../utilities/error";
 import prisma from "../prismaClient"
 import { isCashBalanceEnough, isHoldingEnough, lockProfile } from "../utilities/trades";
 import { Prisma } from "../generated/prisma/client";
+import { getAlpacaStockSnapshots, getIsMarketOpen } from "../utilities/alpaca";
 
 
 export const tradesRouter = express.Router();
@@ -18,9 +19,27 @@ const createTradeHandler = (tradeType: "BUY" | "SELL") => async (req: Request, r
         return sendError(400, "Invalid trade data", res);
     }
 
-    const {ticker, unitPrice, shares} = parsed.data;
+    const {ticker, shares} = parsed.data;
 
     try {
+        const isMarketOpen = await getIsMarketOpen();
+
+        if(!isMarketOpen) {
+            return sendError(422, "Trade cannot be created since market is closed", res);
+        }
+
+        // Skip the cache so the trade uses the most recent price
+        const snapshots = await getAlpacaStockSnapshots([ticker]);
+        const unitPrice = snapshots[ticker]?.latestTrade?.p;
+
+        if(!unitPrice) {
+            return sendError(422, `No price available for ${ticker}`, res);
+        }
+
+        if(tradeType === "BUY" && unitPrice * shares < 1) {
+            return sendError(422, "Buys must be at least $1", res);
+        }
+
         const isAllowed = await prisma.$transaction(async (tx) => {
             await lockProfile(tx, profileId);
 
