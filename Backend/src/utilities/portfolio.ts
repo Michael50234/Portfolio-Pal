@@ -106,7 +106,7 @@ export const getDailyPortfolioGainLoss = async (profileId: string) => {
         }
 
         const dailyGainLoss = portfolioValue - prevDayBalance - depositsToday;
-        const dailyGainLossPct = dailyGainLoss / prevDayBalance;
+        const dailyGainLossPct = (dailyGainLoss / prevDayBalance) * 100;
 
         return {
             dailyGainLoss,

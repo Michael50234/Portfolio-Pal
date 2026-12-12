@@ -933,6 +933,7 @@ export const TradeScalarFieldEnum = {
   tradeType: 'tradeType',
   unitPrice: 'unitPrice',
   shares: 'shares',
+  total: 'total',
   ticker: 'ticker',
   createdAt: 'createdAt'
 } as const

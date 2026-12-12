@@ -22,14 +22,12 @@ export const getCashBalance = async (profileId: string, db: Prisma.TransactionCl
         });
 
         for(const trade of trades) {
-            const tradeValue = trade.unitPrice.times(trade.shares);
-
             switch(trade.tradeType) {
                 case "BUY":
-                    cashBalance = cashBalance.minus(tradeValue);
+                    cashBalance = cashBalance.minus(trade.total);
                     break;
                 case "SELL":
-                    cashBalance = cashBalance.plus(tradeValue);
+                    cashBalance = cashBalance.plus(trade.total);
                     break;
             }
         }

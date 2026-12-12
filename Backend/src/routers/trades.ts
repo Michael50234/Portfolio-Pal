@@ -40,12 +40,15 @@ const createTradeHandler = (tradeType: "BUY" | "SELL") => async (req: Request, r
             return sendError(422, "Buys must be at least $1", res);
         }
 
+        // Round once here so cash always adds up to the cent
+        const total = new Prisma.Decimal(unitPrice).times(shares).toDecimalPlaces(2);
+
         const isAllowed = await prisma.$transaction(async (tx) => {
             await lockProfile(tx, profileId);
 
             // Buys need enough cash, sells need enough shares
             const hasEnough = tradeType === "BUY"
-                ? await isCashBalanceEnough(profileId, new Prisma.Decimal(unitPrice).times(shares), tx)
+                ? await isCashBalanceEnough(profileId, total, tx)
                 : await isHoldingEnough(ticker, profileId, shares, tx);
 
             // If the check fails, return false
@@ -59,7 +62,8 @@ const createTradeHandler = (tradeType: "BUY" | "SELL") => async (req: Request, r
                     tradeType: tradeType,
                     ticker: ticker,
                     unitPrice: unitPrice,
-                    shares: shares
+                    shares: shares,
+                    total: total
                 }
             });
 
@@ -144,6 +148,7 @@ tradesRouter.get('/', async (req, res) => {
                 ...trade,
                 unitPrice: Number(trade.unitPrice),
                 shares: Number(trade.shares),
+                total: Number(trade.total),
             })),
             total: total,
         });

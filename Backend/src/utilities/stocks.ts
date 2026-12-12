@@ -197,10 +197,10 @@ const monthsAgo = (months: number): string => {
     return start.toISOString();
 }
 
-// Get the start date for getting stock graph data given the desired timePeriod
+// Get the start date for getting graph data given the desired timePeriod
 // getOpenDayStart returns date string from alpaca while other cases return ISO format date
 // Alpaca accepts both formats for times so its fine here
-const getStartDate = async (timePeriod: TimePeriod): Promise<string> => {
+export const getStartDate = async (timePeriod: TimePeriod): Promise<string> => {
     // Earliest date to request for the "All" time period
     const EARLIEST_START = new Date("2016-01-01T00:00:00Z").toISOString();
 

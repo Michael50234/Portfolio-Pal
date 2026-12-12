@@ -53,6 +53,8 @@ model Trade {
   // price of a single stock at the time
   unitPrice Decimal   @db.Decimal(14, 4)
   shares    Decimal   @db.Decimal(18, 6)
+  // unitPrice * shares, rounded to the cent
+  total     Decimal   @db.Decimal(14, 2)
   ticker    String
   createdAt DateTime  @default(now())
 

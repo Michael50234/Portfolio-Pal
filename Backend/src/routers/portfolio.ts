@@ -1,7 +1,7 @@
 import express from "express";
 import prisma from "../prismaClient";
 import type { Holding } from "../types/portfolio";
-import { getStockSnapshots } from "../utilities/stocks";
+import { getStartDate, getStockSnapshots } from "../utilities/stocks";
 import sendError from "../utilities/error";
 import { getDailyPortfolioGainLoss, getPortfolioValue, getStockShares } from "../utilities/portfolio";
 import { summaryQuerySchema } from "../validation/portfolio";
@@ -10,10 +10,10 @@ export const portfolioRouter = express.Router();
 
 
 portfolioRouter.get("/holdings", async (req, res) => {
-    const userId = req.user!.userId;
+    const profileId = req.profile!.id;
 
     try {
-        const shares = await getStockShares(userId);
+        const shares = await getStockShares(profileId);
 
         const result: Holding[]  = [];
         const tickers = Object.keys(shares);
@@ -24,7 +24,7 @@ portfolioRouter.get("/holdings", async (req, res) => {
             const snapshot = snapshots[ticker];
 
             if(!snapshot) {
-                console.log("/portfolio/holdings failed")
+                console.error("/portfolio/holdings failed")
                 return sendError(500, "Internal server", res);
             }
 
@@ -42,15 +42,15 @@ portfolioRouter.get("/holdings", async (req, res) => {
             holdings: result
         });
     } catch(error) {
-        console.log("/portfolio/holdings failed", error);
+        console.error("/portfolio/holdings failed", error);
         return sendError(500, "Internal server", res);
     }
 });
 
 // current portfolio value = (stock value + cash on hand)
-// Return list of user portfolio snapshots, portfolio value, all time gain/loss (val and pct), daily gain/loss (val and pct)
+// Return list of profile snapshots, portfolio value, all time gain/loss (val and pct), daily gain/loss (val and pct)
 portfolioRouter.get("/summary", async (req, res) => {
-    const userId = req.user!.userId;
+    const profileId = req.profile!.id;
     const parsed = summaryQuerySchema.safeParse({
         timePeriod: req.query.timePeriod,
     })
@@ -59,42 +59,39 @@ portfolioRouter.get("/summary", async (req, res) => {
         return sendError(400, "Bad request", res);
     }
 
-    const timePeriod = parsed.data.timePeriod;
+    const { timePeriod } = parsed.data;
 
     try {
-        const portfolioValue = await getPortfolioValue(userId);
+        const portfolioValue = await getPortfolioValue(profileId);
+        const startDate = await getStartDate(timePeriod);
         const portfolioSnapshots = await prisma.snapshot.findMany({
             where: {
-                userId
+                profileId,
+                date: {
+                    gte: new Date(startDate)
+                }
             },
             orderBy: {
-                createdAt: 
+                date: "asc"
             }
         });
 
-        let depositLessWithdrawals = 0;
+        let totalDeposits = 0;
 
         const cashTransfers = await prisma.cashTransfer.findMany({
             where: {
-                userId,
+                profileId,
             }
         })
 
         for(const cashTransfer of cashTransfers) {
-            const amount = Number(cashTransfer.amount);
-            
-            switch(cashTransfer.transferType) {
-                case "DEPOSIT": 
-                    depositLessWithdrawals += amount;
-                case "WITHDRAWAL":
-                    depositLessWithdrawals -= amount;
-            }
+            totalDeposits += Number(cashTransfer.amount);
         }
 
-        const allTimeGainLoss = portfolioValue - depositLessWithdrawals
-        const allTimeGainLossPct = (allTimeGainLoss / depositLessWithdrawals) * 100
+        const allTimeGainLoss = portfolioValue - totalDeposits
+        const allTimeGainLossPct = totalDeposits > 0 ? (allTimeGainLoss / totalDeposits) * 100 : null
 
-        const dailyGainLoss = await getDailyPortfolioGainLoss(userId);
+        const dailyGainLoss = await getDailyPortfolioGainLoss(profileId);
 
         return res.status(200).json({
             snapshots: portfolioSnapshots,
@@ -105,7 +102,7 @@ portfolioRouter.get("/summary", async (req, res) => {
             allTimeGainLossPct: allTimeGainLossPct
         });
     } catch(error) {
-        console.log("GET /portfolio/summary failed", error);
+        console.error("GET /portfolio/summary failed", error);
         sendError(500, "Internal server error", res);
     }
 });
