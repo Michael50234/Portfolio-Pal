@@ -56,7 +56,7 @@ const createTradeHandler = (tradeType: "BUY" | "SELL") => async (req: Request, r
                 return false;
             }
 
-            await tx.trade.create({
+            const trade = await tx.trade.create({
                 data: {
                     profileId: profileId,
                     tradeType: tradeType,
@@ -67,7 +67,7 @@ const createTradeHandler = (tradeType: "BUY" | "SELL") => async (req: Request, r
                 }
             });
 
-            // On success, return true
+            // On success, return record
             return true;
         });
 
@@ -80,7 +80,9 @@ const createTradeHandler = (tradeType: "BUY" | "SELL") => async (req: Request, r
         }
 
         return res.status(201).json({
-            message: "Saved trade"
+            unitPrice: unitPrice,
+            shares: shares,
+            total: Number(total)
         });
     } catch (err) {
         console.error("Failed to save trade", err);
