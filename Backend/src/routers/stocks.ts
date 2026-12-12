@@ -7,7 +7,7 @@ import type { HistoricalBar, StockAsset, StockSnapshot, TopMovers } from "../typ
 import { getStockGraphQuerySchema, getStockSnapshotsQuerySchema, searchStockQuerySchema, tickerSchema } from "../validation/stockSchemas";
 import { getStockAssets, getStockGraphParams, getStockSnapshots, orderStockAscByScore } from "../utilities/stocks";
 import type { AlpacaHistoricalBar, AlpacaSnapshot } from "../types/alpacaApi";
-import { getAlpacaStockGraph, getAlpacaStockSnapshots, getTopMovers } from "../utilities/alpaca";
+import { getAlpacaStockGraph, getAlpacaStockSnapshots, getIsMarketOpen, getTopMovers } from "../utilities/alpaca";
 
 export const stocksRouter = express.Router();
 
@@ -114,6 +114,45 @@ stocksRouter.get('/top-movers', async (req, res) => {
         return res.status(200).json(topMovers);
     } catch(error) {
         console.error("GET /stocks/top-movers failed:", error);
+
+        if(error instanceof AppError) {
+            return sendError(error.status, error.message, res);
+        } else {
+            return sendError(500, "Internal server error", res);
+        }
+    }
+})
+
+// Returns whether the US stock market is open right now
+// Cached, so only use this for display. Anything that must be exact should call getIsMarketOpen directly
+stocksRouter.get('/market-status', async (req, res) => {
+    try {
+        let cached: string | null = null;
+
+        try {
+            cached = await redisClient.get("market-status");
+        } catch(err) {
+            console.error("Failed to read market-status from cache", err);
+        }
+
+        let isOpen: boolean;
+
+        if(cached !== null) {
+            isOpen = JSON.parse(cached);
+        } else {
+            isOpen = await getIsMarketOpen();
+
+            // Make data stale after 30 seconds
+            try {
+                await redisClient.setEx("market-status", 30, JSON.stringify(isOpen));
+            } catch(err) {
+                console.error("Failed to cache market-status", err);
+            }
+        }
+
+        return res.status(200).json({ isOpen });
+    } catch(error) {
+        console.error("GET /stocks/market-status failed:", error);
 
         if(error instanceof AppError) {
             return sendError(error.status, error.message, res);

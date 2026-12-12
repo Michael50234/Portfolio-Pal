@@ -25,12 +25,14 @@ export const getStockShares = async (userId: string) => {
                     } else {
                         shares[trade.ticker] = tradeShares;
                     }
+                    break;
                 case "SELL":
                     if(shares[ticker]) {
-                        shares[trade.ticker] = tradeShares - shares[ticker];
+                        shares[trade.ticker] = shares[ticker] - tradeShares;
                     } else {
-                        shares[trade.ticker] = -(shares);
-                    }  
+                        shares[trade.ticker] = -tradeShares;
+                    }
+                    break;  
             }
         }
 
@@ -104,8 +106,10 @@ export const getDailyPortfolioGainLoss = async (userId: string) => {
             switch(cashTransfer.transferType) {
                 case "DEPOSIT":
                     netCashTransfersToday += amount;
+                    break;
                 case "WITHDRAWAL":
                     netCashTransfersToday -= amount;
+                    break;
             }
         }
 

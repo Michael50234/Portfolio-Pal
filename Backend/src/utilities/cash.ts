@@ -23,8 +23,10 @@ export const getCashBalance = async (userId: string) => {
             switch(trade.tradeType) {
                 case "BUY":
                     cashBalance -= tradeValue;
+                    break;
                 case "SELL":
                     cashBalance += tradeValue;
+                    break;
             }
         }
 
@@ -34,8 +36,10 @@ export const getCashBalance = async (userId: string) => {
             switch(cashTransfer.transferType) {
                 case "DEPOSIT":
                     cashBalance += amount;
+                    break;
                 case "WITHDRAWAL":
                     cashBalance -= amount;
+                    break;
             }
         }
 

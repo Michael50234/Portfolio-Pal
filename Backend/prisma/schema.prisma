@@ -13,15 +13,30 @@ datasource db {
 }
 
 model User {
-  id             String          @id @default(uuid())
-  username       String          @unique
-  password       String
-  createdAt      DateTime        @default(now())
-  updatedAt      DateTime        @updatedAt
+  id        String   @id @default(uuid())
+  username  String   @unique
+  password  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  profiles Profile[]
+}
+
+model Profile {
+  id     String @id @default(uuid())
+  name   String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
   trades         Trade[]
   cashTransfers  CashTransfer[]
   watchListItems WatchListItem[]
   snapshots      Snapshot[]
+
+  @@unique([userId, name])
 }
 
 enum TradeType {
@@ -32,8 +47,8 @@ enum TradeType {
 // A record for a purchase/sale of a stock
 model Trade {
   id        String    @id @default(uuid())
-  userId    String
-  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  profileId String
+  profile   Profile   @relation(fields: [profileId], references: [id], onDelete: Cascade)
   tradeType TradeType
   // price of a single stock at the time
   unitPrice Decimal   @db.Decimal(14, 4)
@@ -45,29 +60,29 @@ model Trade {
   // When displaying trades, sort by createdAt to display trades on the same day in order
   createdAt DateTime  @default(now())
 
-  @@index([userId, date])
-  @@index([userId, ticker])
+  @@index([profileId, date])
+  @@index([profileId, ticker])
 }
 
-// A stock being watched by a user
+// A stock being watched in a profile
 model WatchListItem {
-  userId    String
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  profileId String
+  profile   Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
   ticker    String
   createdAt DateTime @default(now())
 
-  @@id([userId, ticker])
+  @@id([profileId, ticker])
 }
 
-// A record of the users portfolio net worth at the end of each day
+// A record of the profile's portfolio value at the end of each day
 model Snapshot {
-  userId     String
-  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  profileId  String
+  profile    Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
   date       DateTime @db.Date
   totalValue Decimal  @db.Decimal(14, 2)
   createdAt  DateTime @default(now())
 
-  @@id([userId, date])
+  @@id([profileId, date])
 }
 
 enum CashTransferType {
@@ -80,10 +95,10 @@ model CashTransfer {
   transferType CashTransferType
   amount       Decimal          @db.Decimal(14, 2)
 
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  userId    String
+  profile   Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  profileId String
   date      DateTime @db.Date
   createdAt DateTime @default(now())
 
-  @@index([userId, date])
+  @@index([profileId, date])
 }

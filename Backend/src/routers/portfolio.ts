@@ -4,6 +4,7 @@ import type { Holding } from "../types/portfolio";
 import { getStockSnapshots } from "../utilities/stocks";
 import sendError from "../utilities/error";
 import { getDailyPortfolioGainLoss, getPortfolioValue, getStockShares } from "../utilities/portfolio";
+import { summaryQuerySchema } from "../validation/portfolio";
 
 export const portfolioRouter = express.Router();
 
@@ -50,6 +51,16 @@ portfolioRouter.get("/holdings", async (req, res) => {
 // Return list of user portfolio snapshots, portfolio value, all time gain/loss (val and pct), daily gain/loss (val and pct)
 portfolioRouter.get("/summary", async (req, res) => {
     const userId = req.user!.userId;
+    const parsed = summaryQuerySchema.safeParse({
+        timePeriod: req.query.timePeriod,
+    })
+
+    if(!parsed.success) {
+        return sendError(400, "Bad request", res);
+    }
+
+    const timePeriod = parsed.data.timePeriod;
+
 
     try {
         const portfolioValue = await getPortfolioValue(userId);
@@ -73,8 +84,10 @@ portfolioRouter.get("/summary", async (req, res) => {
             switch(cashTransfer.transferType) {
                 case "DEPOSIT": 
                     depositLessWithdrawals += amount;
+                    break;
                 case "WITHDRAWAL":
                     depositLessWithdrawals -= amount;
+                    break;
             }
         }
 

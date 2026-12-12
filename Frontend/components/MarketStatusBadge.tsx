@@ -1,33 +1,33 @@
 'use client';
 
-import React, { useMemo } from 'react'
+import React from 'react'
 import CircleIcon from '@mui/icons-material/Circle';
 import { Box, Typography } from '@mui/material';
+import { useQuery } from '@tanstack/react-query';
 
-import useCurrentTime from '@/hooks/useCurrentTime';
+const getMarketStatus = async (): Promise<{ isOpen: boolean }> => {
+    const response = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/stocks/market-status`, {
+        method: "GET",
+        credentials: "include"
+    });
+
+    if(!response.ok) {
+        throw new Error("Failed to fetch market status");
+    }
+
+    return response.json();
+}
 
 const MarketStatusBadge = () => {
-    const [currentTime] = useCurrentTime();
+    // Check again every minute
+    const { data } = useQuery({
+        queryKey: ["marketStatus"],
+        queryFn: getMarketStatus,
+        refetchInterval: 1000 * 60
+    });
 
-    const marketStatus = useMemo(() => {
-        // Default to market open if time cannot be found since its safer
-        if(!currentTime) {
-            return false;
-        }
-
-        // In minutes
-        const OPENTIME = 9 * 60 + 30;
-        const CLOSETIME = 16 * 60;
-
-        const hour24 = currentTime.dayPeriod === "PM" ? (currentTime.hour % 12) + 12 : currentTime.hour % 12;
-        const time = hour24 * 60 + currentTime.minute;
-
-        if(OPENTIME <= time && time < CLOSETIME) {
-            return true;
-        }
-        
-        return false;
-    }, [currentTime])
+    // Show closed until we know the market is open
+    const marketStatus = data?.isOpen ?? false;
 
     return (
         <Box sx={{

@@ -40,6 +40,24 @@ export const getUSMarketDays = async (start: Date, end: Date): Promise<MarketDay
     return data;
 }
 
+// Return whether the US stock market is open right now (accounts for weekends, holidays and early closes)
+export const getIsMarketOpen = async (): Promise<boolean> => {
+    const response = await fetch("https://paper-api.alpaca.markets/v2/clock", {
+        method: "GET",
+        headers: {
+            "APCA-API-KEY-ID": process.env.ALPACA_API_KEY!,
+            "APCA-API-SECRET-KEY": process.env.ALPACA_API_SECRET_KEY!,
+        }
+    });
+
+    if(!response.ok) {
+        throw new AppError(500, "Failed to fetch market status from Alpaca");
+    }
+
+    const data: { is_open: boolean } = await response.json();
+    return data.is_open;
+}
+
 // Return a list of stock snapshots
 export const getAlpacaStockSnapshots = async (toFetch: string[]): Promise<Record<string, AlpacaSnapshot>> => {
     // Add searchParams to api address

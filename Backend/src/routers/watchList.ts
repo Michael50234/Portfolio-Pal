@@ -65,11 +65,11 @@ watchListRouter.get('', async (req, res) => {
 })
 
 
-watchListRouter.route('/:stock-ticker')
+watchListRouter.route('/:ticker')
     // Create watchListItem
     .post(async (req, res) => {
         const userId = req.user!.userId;
-        const parsed = tickerSchema.safeParse(req.query?.ticker);
+        const parsed = tickerSchema.safeParse(req.params.ticker);
 
         if(!parsed.success) {
             return sendError(400, "Invalid search params", res);
@@ -96,7 +96,7 @@ watchListRouter.route('/:stock-ticker')
     // Delete watchListItem
     .delete(async (req, res) => {
         const userId = req.user!.userId;
-        const parsed = tickerSchema.safeParse(req.query?.ticker);
+        const parsed = tickerSchema.safeParse(req.params.ticker);
         
         if(!parsed.success) {
             return sendError(400, "Invalid search params", res);

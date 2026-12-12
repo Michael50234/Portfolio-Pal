@@ -15,7 +15,7 @@ const getCurrentTime = (): timeObj | null => {
         timeZone: "America/New_York",
         hour: "numeric",
         minute: "numeric",
-        hour12: false
+        hour12: true
     };
 
     const parts = new Intl.DateTimeFormat("en-US", options).formatToParts(now);
@@ -32,7 +32,7 @@ const getCurrentTime = (): timeObj | null => {
         return part.type === "dayPeriod"
     })?.value;
 
-    if(!(hour && minute && dayPeriod)) {
+    if(!hour || Number.isNaN(minute) || !dayPeriod) {
         return null;
     }
 
@@ -48,7 +48,7 @@ const useCurrentTime = () => {
     
     useEffect(() => {
         const timer = setTimeout(() => {setCurrentTime(getCurrentTime())}, 1000 * 60);
-        return clearTimeout(timer);
+        return () => clearTimeout(timer);
     }, [currentTime])
 
     return [currentTime];
