@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import React, { useState } from 'react'
 
+import { ApiError } from '@/types/api';
+
 const page = () => {
   const [username, setUsername] = useState<string>("");
   const [password, setPassword] = useState<string>("");

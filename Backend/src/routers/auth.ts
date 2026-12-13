@@ -108,4 +108,16 @@ authRouter.post('/signup', async (req, res) => {
     }  
 })
 
+authRouter.post("/logout", async (req, res) => {
+    res.clearCookie('access_token', {
+            httpOnly: true,
+            secure: true,
+            sameSite: 'lax',
+            maxAge: 60 * 1000 * 30,
+            path: '/'
+    })
+
+    return res.sendStatus(200);
+})
+
 export default authRouter;

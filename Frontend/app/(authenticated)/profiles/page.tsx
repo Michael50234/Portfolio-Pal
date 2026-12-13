@@ -1,14 +1,12 @@
 'use client';
 
+import LoadingSpinner from '@/components/Spinners/LoadingSpinner';
 import { Box, Button, TextField, Typography } from '@mui/material';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import Link from 'next/link';
 import React, { useState } from 'react'
 
-type Profile = {
-    id: string,
-    name: string
-};
+import { ApiError, Profile } from '@/types/api';
 
 const getProfiles = async (): Promise<Profile[]> => {
     const response = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/profiles`, {
@@ -68,7 +66,7 @@ const ProfilesPage = () => {
             gap: 2
         }}>
             <Typography sx={{ fontSize: "1.3rem", fontWeight: 500 }}>Choose a profile</Typography>
-            {isLoading && <Typography>Loading...</Typography>}
+            {isLoading && <LoadingSpinner />}
             {isError && <Typography>Failed to load profiles</Typography>}
             {profiles?.length === 0 && <Typography>No profiles yet. Create one to get started.</Typography>}
             {profiles?.map((profile) => (

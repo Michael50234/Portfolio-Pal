@@ -130,7 +130,6 @@ tradesRouter.get('/', async (req, res) => {
     }
 
     try {
-        // Count uses the same filter so the client knows how many pages exist
         const [trades, total] = await Promise.all([
             prisma.trade.findMany({
                 where: where,
@@ -145,7 +144,6 @@ tradesRouter.get('/', async (req, res) => {
         ]);
 
         return res.status(200).json({
-            // Decimal columns serialize to strings in JSON, so send numbers instead
             trades: trades.map((trade) => ({
                 ...trade,
                 unitPrice: Number(trade.unitPrice),

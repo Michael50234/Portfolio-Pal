@@ -40,3 +40,5 @@ next-env.d.ts
 
 #log files
 *.log
+# redis
+dump.rdb

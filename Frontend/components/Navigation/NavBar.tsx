@@ -6,12 +6,36 @@ import React, { useState } from 'react'
 import SearchBar from './SearchBar';
 import MarketStatusBadge from '../MarketStatusBadge';
 import { useParams, useRouter } from 'next/navigation';
+import { useCurrentProfile } from '@/hooks/useCurrentProfile';
+import { useMutation } from '@tanstack/react-query';
+
+const logout = async () => {
+  const response = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/auth/logout`, {
+    method: "POST",
+    credentials: "include"
+  });
+
+  if(!response.ok) {
+    throw new Error("Failed to logout");
+  }
+}
 
 const NavBar = () => {
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
   const router = useRouter();
   // Empty on pages without a profile, like /profiles
   const { profileId } = useParams<{ profileId?: string }>();
+  const { profileName, isLoading } = useCurrentProfile(profileId);
+
+  const {mutate: logoutMutate} = useMutation({
+    mutationFn: logout,
+    onSuccess: () => {
+      router.replace("/");
+    },
+    onError: () => {
+
+    }
+  })
 
   return (
     <AppBar
@@ -41,9 +65,10 @@ const NavBar = () => {
             ml: "auto",
             display: "flex",
             alignItems: "center",
-            gap: 0.5
+            gap: 2
           }}>
-            <MarketStatusBadge />
+            <Typography>Profile: <span style={{ fontWeight: 500 }}>{profileName}</span></Typography>
+            <MarketStatusBadge/>
             <IconButton
               onClick={(e) => {
                   setAnchorEl(e.currentTarget);
@@ -62,7 +87,7 @@ const NavBar = () => {
               <MenuItem onClick={() => setAnchorEl(null)}>Delete Account</MenuItem>
               <MenuItem onClick={() => setAnchorEl(null)}>Update Password</MenuItem>
             </Menu>
-            <Button variant={'outlined'}>Logout</Button>
+            <Button variant={'outlined'} onClick={() => logoutMutate()}>Logout</Button>
           </Box>
         </Toolbar>
     </AppBar>
