@@ -4,6 +4,6 @@ export type Holding = {
     name: string,
     value: number | null,
     shares: number,
-    dayChange: number | null ,
-    dayChangePct: number | null
+    gain: number | null,
+    gainPct: number | null
 }

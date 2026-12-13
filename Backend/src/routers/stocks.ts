@@ -5,9 +5,9 @@ import redisClient from "../redisClient";
 import sendError, { AppError } from "../utilities/error";
 import type { HistoricalBar, StockAsset, StockSnapshot, TopMovers } from "../types/stocks";
 import { getStockGraphQuerySchema, getStockSnapshotsQuerySchema, searchStockQuerySchema, tickerSchema } from "../validation/stockSchemas";
-import { getStockAssets, getStockGraphParams, getStockSnapshots, orderStockAscByScore } from "../utilities/stocks";
+import { getStockAssets, getStockGraphParams, getStockSnapshots, getTopMoversInCAD, orderStockAscByScore } from "../utilities/stocks";
 import type { AlpacaHistoricalBar, AlpacaSnapshot } from "../types/alpacaApi";
-import { getAlpacaStockGraph, getAlpacaStockSnapshots, getIsMarketOpen, getTopMovers } from "../utilities/alpaca";
+import { getAlpacaStockGraph, getAlpacaStockSnapshots, getIsMarketOpen } from "../utilities/alpaca";
 
 export const stocksRouter = express.Router();
 
@@ -98,7 +98,7 @@ stocksRouter.get('/top-movers', async (req, res) => {
         if(cache) {
             alpacaTopMovers = JSON.parse(cache);
         } else {
-            alpacaTopMovers = await getTopMovers();
+            alpacaTopMovers = await getTopMoversInCAD();
             try {
                 await redisClient.setEx("top-movers", 60, JSON.stringify(alpacaTopMovers));
             } catch(err) {

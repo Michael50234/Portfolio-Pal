@@ -29,19 +29,16 @@ export type StockSnapshot = {
     changePct: number | null;       // change / previousClose * 100
 }
 
+export type TopMover = {
+    change: number | null,
+    percent_change: number,
+    price: number | null, 
+    symbol: string,
+}
+
 export type TopMovers = {
-    gainers: {
-        change: number,
-        percent_change: number,
-        price: number, 
-        symbol: string,
-    }[],
-    losers: {
-        change: number,
-        percent_change: number,
-        price: number, 
-        symbol: string,
-    }[]
+    gainers: TopMover[],
+    losers: TopMover[]
 }
 
 export type HistoricalBar = {

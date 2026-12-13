@@ -37,14 +37,71 @@ export const getStockShares = async (profileId: string) => {
         }
 
         for (const [ticker, stockShares] of Object.entries(shares)) {
-            if (stockShares <= 0) {
+            // Shares have at most 4 decimals, so round off floating point error like 0.1 + 0.2 - 0.3
+            const roundedShares = Math.round(stockShares * 10000) / 10000;
+
+            if (roundedShares <= 0) {
                 delete shares[ticker];
+            } else {
+                shares[ticker] = roundedShares;
             }
         }
 
         return shares;
     } catch(error) {
         throw new AppError(500, "Failed to get shares for owned stocks");
+    }
+}
+
+// Returns the average price paid per share for each stock the profile holds
+// Only counts shares the profile still owns, so trades must go from oldest to newest
+export const getAverageCosts = async (profileId: string) => {
+    try {
+        const trades = await prisma.trade.findMany({
+            where: {
+                profileId: profileId
+            },
+            orderBy: {
+                createdAt: "asc"
+            }
+        });
+
+        const shares: Record<string, number> = {};
+        const costs: Record<string, number> = {};
+
+        for(const trade of trades) {
+            const ticker = trade.ticker;
+            const tradeShares = Number(trade.shares);
+            const sharesOwned = shares[ticker] ?? 0;
+            const currentCost = costs[ticker] ?? 0;
+
+            if(trade.tradeType === "BUY") {
+                shares[ticker] = sharesOwned + tradeShares;
+                costs[ticker] = currentCost + Number(trade.total);
+            } else {
+                // Remove what the sold shares cost, not what they sold for
+                const averageCost = currentCost / sharesOwned;
+                const sharesLeft = Math.round((sharesOwned - tradeShares) * 10000) / 10000;
+
+                if(sharesLeft <= 0) {
+                    delete shares[ticker];
+                    delete costs[ticker];
+                } else {
+                    shares[ticker] = sharesLeft;
+                    costs[ticker] = currentCost - averageCost * tradeShares;
+                }
+            }
+        }
+
+        const averageCosts: Record<string, number> = {};
+
+        for(const [ticker, stockShares] of Object.entries(shares)) {
+            averageCosts[ticker] = costs[ticker]! / stockShares;
+        }
+
+        return averageCosts;
+    } catch(error) {
+        throw new AppError(500, "Failed to get average costs for owned stocks");
     }
 }
 
@@ -71,42 +128,48 @@ export const getPortfolioValue = async (profileId: string) => {
     return currentStockValue + Number(cashBalance);
 }
 
+// Compares the portfolio with the last snapshot before today
 export const getDailyPortfolioGainLoss = async (profileId: string) => {
     const portfolioValue = await getPortfolioValue(profileId);
-
-    const yesterday = new Date();
-    yesterday.setDate(yesterday.getDate() - 1);
-    yesterday.setHours(0, 0, 0, 0);
 
     const today = new Date();
     today.setHours(0, 0, 0, 0);
 
     try {
-        const prevDaySnapshot = await prisma.snapshot.findFirst({
+        // Not always yesterday, since there are no snapshots on weekends and holidays
+        const lastSnapshot = await prisma.snapshot.findFirst({
             where: {
                 profileId,
-                date: yesterday
+                date: {
+                    lt: today
+                }
             },
+            orderBy: {
+                date: "desc"
+            }
         });
     
         // 0 is for new profile
-        const prevDayBalance = prevDaySnapshot ? Number(prevDaySnapshot.totalValue) : 0;
+        const lastValue = lastSnapshot ? Number(lastSnapshot.totalValue) : 0;
 
-        const cashTransfersToday = await prisma.cashTransfer.findMany({
+        // Deposits since the snapshot aren't a gain
+        const newCashTransfers = await prisma.cashTransfer.findMany({
             where: {
                 profileId,
-                createdAt: { gte: today }
+                createdAt: {
+                    gt: lastSnapshot?.createdAt ?? new Date(0)
+                }
             }
         })
         
-        let depositsToday = 0;
+        let newDeposits = 0;
 
-        for(const cashTransfer of cashTransfersToday) {
-            depositsToday += Number(cashTransfer.amount);
+        for(const cashTransfer of newCashTransfers) {
+            newDeposits += Number(cashTransfer.amount);
         }
 
-        const dailyGainLoss = portfolioValue - prevDayBalance - depositsToday;
-        const dailyGainLossPct = (dailyGainLoss / prevDayBalance) * 100;
+        const dailyGainLoss = portfolioValue - lastValue - newDeposits;
+        const dailyGainLossPct = lastValue > 0 ? (dailyGainLoss / lastValue) * 100 : null;
 
         return {
             dailyGainLoss,
@@ -115,6 +178,4 @@ export const getDailyPortfolioGainLoss = async (profileId: string) => {
     } catch(error) {
         throw new AppError(500, "Failed to calculate daily portfolio gain/loss")
     }
-
-
 }

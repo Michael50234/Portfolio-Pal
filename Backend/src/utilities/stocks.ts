@@ -1,7 +1,7 @@
 import redisClient from "../redisClient";
 import type { AlpacaAsset, AlpacaSnapshot } from "../types/alpacaApi";
-import type { MarketDay, StockAsset, StockSnapshot, TimePeriod } from "../types/stocks";
-import { getAlpacaStockAssets, getAlpacaStockSnapshots, getUSMarketDays } from "./alpaca";
+import type { MarketDay, StockAsset, StockSnapshot, TimePeriod, TopMover, TopMovers } from "../types/stocks";
+import { getAlpacaStockAssets, getAlpacaStockSnapshots, getTopMovers, getUSMarketDays } from "./alpaca";
 import { AppError } from "./error";
 
 // Extract ticker and company name from stockList items
@@ -158,6 +158,27 @@ export const getStockSnapshots = async (tickers: string[], ) => {
     }
 
     return stockSnapshots;
+}
+
+// Alpaca only gives top movers in USD, so use the CAD prices from their snapshots instead
+export const getTopMoversInCAD = async (): Promise<TopMovers> => {
+    const topMovers = await getTopMovers();
+
+    const tickers = [...topMovers.gainers, ...topMovers.losers].map((stock) => stock.symbol);
+    const snapshots = await getStockSnapshots(tickers);
+
+    const convertToCAD = (stock: TopMover) => {
+        return {
+            ...stock,
+            price: snapshots[stock.symbol]?.price ?? null,
+            change: snapshots[stock.symbol]?.change ?? null
+        };
+    }
+
+    return {
+        gainers: topMovers.gainers.map(convertToCAD),
+        losers: topMovers.losers.map(convertToCAD)
+    };
 }
 
 type GraphParams = { timeframe: string; start: string; end: string };

@@ -19,7 +19,6 @@ const getMarketStatus = async (): Promise<{ isOpen: boolean }> => {
 }
 
 const MarketStatusBadge = () => {
-    // Check again every minute
     const { data } = useQuery({
         queryKey: ["marketStatus"],
         queryFn: getMarketStatus,

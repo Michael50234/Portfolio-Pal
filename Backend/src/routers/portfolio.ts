@@ -3,7 +3,7 @@ import prisma from "../prismaClient";
 import type { Holding } from "../types/portfolio";
 import { getStartDate, getStockSnapshots } from "../utilities/stocks";
 import sendError from "../utilities/error";
-import { getDailyPortfolioGainLoss, getPortfolioValue, getStockShares } from "../utilities/portfolio";
+import { getAverageCosts, getDailyPortfolioGainLoss, getPortfolioValue, getStockShares } from "../utilities/portfolio";
 import { summaryQuerySchema } from "../validation/portfolio";
 
 export const portfolioRouter = express.Router();
@@ -14,6 +14,7 @@ portfolioRouter.get("/holdings", async (req, res) => {
 
     try {
         const shares = await getStockShares(profileId);
+        const averageCosts = await getAverageCosts(profileId);
 
         const result: Holding[]  = [];
         const tickers = Object.keys(shares);
@@ -28,13 +29,23 @@ portfolioRouter.get("/holdings", async (req, res) => {
                 return sendError(500, "Internal server", res);
             }
 
+            const averageCost = averageCosts[ticker] ?? 0;
+            let gain = null;
+            let gainPct = null;
+
+            if(snapshot.price && averageCost) {
+                const gainPerShare = snapshot.price - averageCost;
+                gain = Math.round(gainPerShare * stockShares * 100) / 100;
+                gainPct = Math.round(gainPerShare / averageCost * 10000) / 100;
+            }
+
             result.push({
                 ticker,
                 name: snapshot.name,
                 value: snapshot.price ? snapshot.price * stockShares : null,
                 shares: stockShares,
-                dayChange: snapshot.change ?? null,
-                dayChangePct: snapshot.changePct ?? null
+                gain: gain,
+                gainPct: gainPct
             });
         }
         

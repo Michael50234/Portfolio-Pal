@@ -5,11 +5,13 @@ import React, { useState } from 'react'
 
 import SearchBar from './SearchBar';
 import MarketStatusBadge from '../MarketStatusBadge';
-import { useRouter } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
 
 const NavBar = () => {
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
   const router = useRouter();
+  // Empty on pages without a profile, like /profiles
+  const { profileId } = useParams<{ profileId?: string }>();
 
   return (
     <AppBar
@@ -26,11 +28,17 @@ const NavBar = () => {
           >
               Portfolio Pal
           </Typography>
-          <Button onClick={() => router.push("/dashboard")}>Dashboard</Button>
-          <Button onClick={() => router.push("/portfolio")}>Portfolio</Button>
-          <Button onClick={() => router.push("/watchlist")}>Watchlist</Button>
-          <SearchBar />
+          <Button onClick={() => router.push("/profiles")}>Profiles</Button>
+          {profileId && (
+            <React.Fragment>
+              <Button onClick={() => router.push(`/profiles/${profileId}/dashboard`)}>Dashboard</Button>
+              <Button onClick={() => router.push(`/profiles/${profileId}/portfolio`)}>Portfolio</Button>
+              <Button onClick={() => router.push(`/profiles/${profileId}/watchlist`)}>Watchlist</Button>
+              <SearchBar />
+            </React.Fragment>
+          )}
           <Box sx={{
+            ml: "auto",
             display: "flex",
             alignItems: "center",
             gap: 0.5

@@ -30,7 +30,7 @@ const page = () => {
         throw new Error(errorObject.message)
       }
 
-      router.replace("/dashboard")
+      router.replace("/profiles")
     } catch(error) {
       if(error instanceof Error) {
         console.error(error.message);
