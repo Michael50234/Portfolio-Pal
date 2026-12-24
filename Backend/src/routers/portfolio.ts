@@ -4,13 +4,21 @@ import type { Holding } from "../types/portfolio";
 import { getStartDate, getStockSnapshots } from "../utilities/stocks";
 import sendError from "../utilities/error";
 import { getAverageCosts, getDailyPortfolioGainLoss, getPortfolioValue, getStockShares } from "../utilities/portfolio";
-import { summaryQuerySchema } from "../validation/portfolio";
+import { holdingsQuerySchema, summaryQuerySchema } from "../validation/portfolio";
 
 export const portfolioRouter = express.Router();
 
 
 portfolioRouter.get("/holdings", async (req, res) => {
     const profileId = req.profile!.id;
+
+    const parsed = holdingsQuerySchema.safeParse(req.body.query);
+
+    if(parsed.error) {
+        return sendError(400, "Bad request", res);
+    }
+
+    const { page, rowsPerPage } = parsed.data;
 
     try {
         const shares = await getStockShares(profileId);
@@ -29,7 +37,7 @@ portfolioRouter.get("/holdings", async (req, res) => {
                 return sendError(500, "Internal server", res);
             }
 
-            const averageCost = averageCosts[ticker] ?? 0;
+            const averageCost = averageCosts[ticker] ?? undefined;
             let gain = null;
             let gainPct = null;
 
@@ -49,8 +57,12 @@ portfolioRouter.get("/holdings", async (req, res) => {
             });
         }
         
+        // Sort to ensure consistent order for pagination
+        result.sort((a, b) => a.ticker.localeCompare(b.ticker));
+
         res.status(200).json({
-            holdings: result
+            holdings: result.slice((page - 1) * rowsPerPage, page * rowsPerPage),
+            total: result.length,
         });
     } catch(error) {
         console.error("/portfolio/holdings failed", error);
