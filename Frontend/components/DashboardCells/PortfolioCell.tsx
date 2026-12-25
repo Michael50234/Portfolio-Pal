@@ -13,7 +13,7 @@ const fetchPortfolioSummary = async (profileId: string): Promise<PortfolioSummar
 }
 
 const PortfolioCell = ({ profileId }: {profileId: string}) => {
-    const { data: portfolioSummary, isLoading: isPortfolioSummaryLoading, isPending: isPortfolioSummaryPending, isError, refetch: refetchPortfolioSummary} = useQuery({
+    const { data: portfolioSummary, isPending, isError, refetch: refetchPortfolioSummary} = useQuery({
         queryKey: ["portfolioSummary", profileId],
         queryFn: () => fetchPortfolioSummary(profileId),
         enabled: !!profileId
@@ -23,14 +23,14 @@ const PortfolioCell = ({ profileId }: {profileId: string}) => {
         <Box className={style.dashboardCell} sx={{ gridArea: "chart" }}>
             <DashboardCellWrapper
                 isError={isError} 
-                isPending={isPortfolioSummaryPending} 
+                isPending={isPending} 
                 isEmpty={false} 
                 loadingSkeletion={<Box></Box>}
                 error={{
                     message: "Failed to load portfolio data",
                     action: {
-                        action: () => {},
-                        actionMessage: "Retry"
+                        action: () => refetchPortfolioSummary(),
+                        actionMessage: "Retry loadings the portfolio data"
                     }
                 }}
                 empty={{

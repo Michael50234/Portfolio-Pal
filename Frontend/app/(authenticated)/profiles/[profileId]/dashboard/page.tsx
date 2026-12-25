@@ -11,10 +11,7 @@ import { useParams } from 'next/navigation';
 import { mockCash, mockHoldings, mockPortfolioSummary, mockTopMovers, mockWatchList } from '@/mockData';
 import { CashBalance, Holding, PortfolioSummary, TopMovers, WatchListResponse } from '@/types/dashboard';
 import HoldingsCell from '@/components/DashboardCells/HoldingsCell';
-
-const fetchCashBalance = async (profileId: string): Promise<CashBalance> => {
-  return mockCash;
-}
+import CashCell from '@/components/DashboardCells/CashCell';
 
 const fetchTopMovers = async (profileId: string): Promise<TopMovers> => {
   return mockTopMovers;
@@ -26,12 +23,6 @@ const fetchWatchList = async (profileId: string): Promise<WatchListResponse> => 
 
 const page = () => {
   const { profileId } = useParams<{ profileId: string }>();
-
-  const { data: cashBalance, isLoading: isCashBalanceLoading, isPending: isCashBalancePending, refetch: refetchCashBalance } = useQuery({
-    queryKey: ["cashBalance", profileId],
-    queryFn: () => fetchCashBalance(profileId),
-    enabled: !!profileId
-  });
 
   const { data: topMovers, isLoading: isTopMoversLoading, isPending: isTopMoversPending, refetch: refetchTopMovers} = useQuery({
     queryKey: ["topMovers", profileId], 
@@ -79,7 +70,7 @@ const page = () => {
           <HoldingsCell profileId={profileId}/>
           <Box sx={{ gridArea: "watchlist", backgroundColor: "var(--surface-sunken)", height: "100%", width: "100%"}}>Watchlist</Box>
           <Box sx={{ gridArea: "movers", backgroundColor: "var(--surface-sunken)", height: "100%", width: "100%"}}>Movers</Box>
-          <Box sx={{ gridArea: "cash", backgroundColor: "var(--surface-sunken)", height: "100%", width: "100%"  }}>Cash</Box>
+          <CashCell profileId={profileId}/>
         </Box>
       </Box>
   )

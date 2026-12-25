@@ -1,6 +1,5 @@
 import { Box, Skeleton } from '@mui/material'
 import React from 'react'
-import LoadingSpinner from '../Spinners/LoadingSpinner'
 import ErrorDashboardCell from './ErrorDashboardCell'
 import EmptyDashboardCell from './EmptyDashboardCell'
 
@@ -26,7 +25,7 @@ type DashBoardCellWrapper = {
     children: React.ReactElement
 }
 
-const DashboardCellWrapper = ({isError, isPending, isEmpty, error, empty, children}: DashBoardCellWrapper) => {
+const DashboardCellWrapper = ({isError, isPending, isEmpty, error, empty, children, loadingSkeletion}: DashBoardCellWrapper) => {
     if(isPending) {
         return <Skeleton></Skeleton>
     } else if (isError) {
