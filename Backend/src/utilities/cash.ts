@@ -2,7 +2,7 @@ import prisma from "../prismaClient"
 import { Prisma } from "../generated/prisma/client";
 import { AppError } from "./error";
 
-// Returns cash balance of a profile: deposits - buys + sells
+// Returns cash balance of a profile: deposits - withdrawals - buys + sells
 // Uses Decimal arithmetic so money doesn't pick up floating point error
 // Pass tx to read inside a transaction
 export const getCashBalance = async (profileId: string, db: Prisma.TransactionClient = prisma) => {
@@ -33,7 +33,14 @@ export const getCashBalance = async (profileId: string, db: Prisma.TransactionCl
         }
 
         for(const cashTransfer of cashTransfers) {
-            cashBalance = cashBalance.plus(cashTransfer.amount);
+            switch(cashTransfer.transferType) {
+                case "DEPOSIT":
+                    cashBalance = cashBalance.plus(cashTransfer.amount);
+                    break;
+                case "WITHDRAWAL":
+                    cashBalance = cashBalance.minus(cashTransfer.amount);
+                    break;
+            }
         }
 
         return cashBalance;

@@ -5,8 +5,8 @@ import { useQuery } from '@tanstack/react-query'
 import style from "./dashboard.module.css";
 import { mockPortfolioSummary } from '@/mockData'
 import { PortfolioSummary } from '@/types/dashboard'
-import { formatGainLossCurrency, formatGainLossPercent } from '@/utilities/formatting'
-import DashboardCellWrapper from './DashboardCellWrapper'
+import { formatGainLossCurrency, formatGainLossPercent, formatCurrency } from '@/utilities/formatting'
+import QueryStateWrapper from '../QueryStateWrapper'
 
 const fetchPortfolioSummary = async (profileId: string): Promise<PortfolioSummary> => {
   return mockPortfolioSummary;
@@ -21,7 +21,7 @@ const PortfolioCell = ({ profileId }: {profileId: string}) => {
 
     return (
         <Box className={style.dashboardCell} sx={{ gridArea: "chart" }}>
-            <DashboardCellWrapper
+            <QueryStateWrapper
                 isError={isError} 
                 isPending={isPending} 
                 isEmpty={false} 
@@ -44,7 +44,7 @@ const PortfolioCell = ({ profileId }: {profileId: string}) => {
                         gap: 0.7
                     }}
                 >
-                    <Typography sx={{ fontSize: "1.2rem"}}><span style={{ fontWeight: "700"}}>Portfolio Value:</span> ${500}</Typography>
+                    <Typography sx={{ fontSize: "2rem", fontWeight: "600"}}>{`Portfolio Value: ${formatCurrency(portfolioSummary?.portfolioValue ?? 0)}`}</Typography>
                     <Box sx={{
                         display: "flex",
                         gap: "20px"
@@ -87,7 +87,7 @@ const PortfolioCell = ({ profileId }: {profileId: string}) => {
                         <Button>All</Button>
                     </ButtonGroup>
                 </Stack>
-            </DashboardCellWrapper>
+            </QueryStateWrapper>
         </Box>
     )
 }

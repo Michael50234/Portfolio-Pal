@@ -963,6 +963,7 @@ export type SnapshotScalarFieldEnum = (typeof SnapshotScalarFieldEnum)[keyof typ
 export const CashTransferScalarFieldEnum = {
   id: 'id',
   amount: 'amount',
+  transferType: 'transferType',
   profileId: 'profileId',
   createdAt: 'createdAt'
 } as const
@@ -1045,6 +1046,20 @@ export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel,
  * Reference to a field of type 'Decimal[]'
  */
 export type ListDecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal[]'>
+    
+
+
+/**
+ * Reference to a field of type 'CashTransferType'
+ */
+export type EnumCashTransferTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CashTransferType'>
+    
+
+
+/**
+ * Reference to a field of type 'CashTransferType[]'
+ */
+export type ListEnumCashTransferTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CashTransferType[]'>
     
 
 

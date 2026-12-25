@@ -5,6 +5,6 @@ export const summaryQuerySchema = z.object({
 })
 
 export const holdingsQuerySchema = z.object({
-    page: z.number().int().positive(),
+    page: z.coerce.number().int().positive(),
     rowsPerPage: z.enum(["4"]).transform((n) => Number(n))
 });

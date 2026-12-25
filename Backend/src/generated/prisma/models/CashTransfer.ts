@@ -37,6 +37,7 @@ export type CashTransferSumAggregateOutputType = {
 export type CashTransferMinAggregateOutputType = {
   id: string | null
   amount: runtime.Decimal | null
+  transferType: $Enums.CashTransferType | null
   profileId: string | null
   createdAt: Date | null
 }
@@ -44,6 +45,7 @@ export type CashTransferMinAggregateOutputType = {
 export type CashTransferMaxAggregateOutputType = {
   id: string | null
   amount: runtime.Decimal | null
+  transferType: $Enums.CashTransferType | null
   profileId: string | null
   createdAt: Date | null
 }
@@ -51,6 +53,7 @@ export type CashTransferMaxAggregateOutputType = {
 export type CashTransferCountAggregateOutputType = {
   id: number
   amount: number
+  transferType: number
   profileId: number
   createdAt: number
   _all: number
@@ -68,6 +71,7 @@ export type CashTransferSumAggregateInputType = {
 export type CashTransferMinAggregateInputType = {
   id?: true
   amount?: true
+  transferType?: true
   profileId?: true
   createdAt?: true
 }
@@ -75,6 +79,7 @@ export type CashTransferMinAggregateInputType = {
 export type CashTransferMaxAggregateInputType = {
   id?: true
   amount?: true
+  transferType?: true
   profileId?: true
   createdAt?: true
 }
@@ -82,6 +87,7 @@ export type CashTransferMaxAggregateInputType = {
 export type CashTransferCountAggregateInputType = {
   id?: true
   amount?: true
+  transferType?: true
   profileId?: true
   createdAt?: true
   _all?: true
@@ -176,6 +182,7 @@ export type CashTransferGroupByArgs<ExtArgs extends runtime.Types.Extensions.Int
 export type CashTransferGroupByOutputType = {
   id: string
   amount: runtime.Decimal
+  transferType: $Enums.CashTransferType
   profileId: string
   createdAt: Date
   _count: CashTransferCountAggregateOutputType | null
@@ -206,6 +213,7 @@ export type CashTransferWhereInput = {
   NOT?: Prisma.CashTransferWhereInput | Prisma.CashTransferWhereInput[]
   id?: Prisma.StringFilter<"CashTransfer"> | string
   amount?: Prisma.DecimalFilter<"CashTransfer"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  transferType?: Prisma.EnumCashTransferTypeFilter<"CashTransfer"> | $Enums.CashTransferType
   profileId?: Prisma.StringFilter<"CashTransfer"> | string
   createdAt?: Prisma.DateTimeFilter<"CashTransfer"> | Date | string
   profile?: Prisma.XOR<Prisma.ProfileScalarRelationFilter, Prisma.ProfileWhereInput>
@@ -214,6 +222,7 @@ export type CashTransferWhereInput = {
 export type CashTransferOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   amount?: Prisma.SortOrder
+  transferType?: Prisma.SortOrder
   profileId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   profile?: Prisma.ProfileOrderByWithRelationInput
@@ -225,6 +234,7 @@ export type CashTransferWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.CashTransferWhereInput[]
   NOT?: Prisma.CashTransferWhereInput | Prisma.CashTransferWhereInput[]
   amount?: Prisma.DecimalFilter<"CashTransfer"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  transferType?: Prisma.EnumCashTransferTypeFilter<"CashTransfer"> | $Enums.CashTransferType
   profileId?: Prisma.StringFilter<"CashTransfer"> | string
   createdAt?: Prisma.DateTimeFilter<"CashTransfer"> | Date | string
   profile?: Prisma.XOR<Prisma.ProfileScalarRelationFilter, Prisma.ProfileWhereInput>
@@ -233,6 +243,7 @@ export type CashTransferWhereUniqueInput = Prisma.AtLeast<{
 export type CashTransferOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   amount?: Prisma.SortOrder
+  transferType?: Prisma.SortOrder
   profileId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.CashTransferCountOrderByAggregateInput
@@ -248,6 +259,7 @@ export type CashTransferScalarWhereWithAggregatesInput = {
   NOT?: Prisma.CashTransferScalarWhereWithAggregatesInput | Prisma.CashTransferScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"CashTransfer"> | string
   amount?: Prisma.DecimalWithAggregatesFilter<"CashTransfer"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  transferType?: Prisma.EnumCashTransferTypeWithAggregatesFilter<"CashTransfer"> | $Enums.CashTransferType
   profileId?: Prisma.StringWithAggregatesFilter<"CashTransfer"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"CashTransfer"> | Date | string
 }
@@ -255,6 +267,7 @@ export type CashTransferScalarWhereWithAggregatesInput = {
 export type CashTransferCreateInput = {
   id?: string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  transferType: $Enums.CashTransferType
   createdAt?: Date | string
   profile: Prisma.ProfileCreateNestedOneWithoutCashTransfersInput
 }
@@ -262,6 +275,7 @@ export type CashTransferCreateInput = {
 export type CashTransferUncheckedCreateInput = {
   id?: string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  transferType: $Enums.CashTransferType
   profileId: string
   createdAt?: Date | string
 }
@@ -269,6 +283,7 @@ export type CashTransferUncheckedCreateInput = {
 export type CashTransferUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  transferType?: Prisma.EnumCashTransferTypeFieldUpdateOperationsInput | $Enums.CashTransferType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   profile?: Prisma.ProfileUpdateOneRequiredWithoutCashTransfersNestedInput
 }
@@ -276,6 +291,7 @@ export type CashTransferUpdateInput = {
 export type CashTransferUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  transferType?: Prisma.EnumCashTransferTypeFieldUpdateOperationsInput | $Enums.CashTransferType
   profileId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -283,6 +299,7 @@ export type CashTransferUncheckedUpdateInput = {
 export type CashTransferCreateManyInput = {
   id?: string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  transferType: $Enums.CashTransferType
   profileId: string
   createdAt?: Date | string
 }
@@ -290,12 +307,14 @@ export type CashTransferCreateManyInput = {
 export type CashTransferUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  transferType?: Prisma.EnumCashTransferTypeFieldUpdateOperationsInput | $Enums.CashTransferType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type CashTransferUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  transferType?: Prisma.EnumCashTransferTypeFieldUpdateOperationsInput | $Enums.CashTransferType
   profileId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -313,6 +332,7 @@ export type CashTransferOrderByRelationAggregateInput = {
 export type CashTransferCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   amount?: Prisma.SortOrder
+  transferType?: Prisma.SortOrder
   profileId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
@@ -324,6 +344,7 @@ export type CashTransferAvgOrderByAggregateInput = {
 export type CashTransferMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   amount?: Prisma.SortOrder
+  transferType?: Prisma.SortOrder
   profileId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
@@ -331,6 +352,7 @@ export type CashTransferMaxOrderByAggregateInput = {
 export type CashTransferMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   amount?: Prisma.SortOrder
+  transferType?: Prisma.SortOrder
   profileId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
@@ -381,15 +403,21 @@ export type CashTransferUncheckedUpdateManyWithoutProfileNestedInput = {
   deleteMany?: Prisma.CashTransferScalarWhereInput | Prisma.CashTransferScalarWhereInput[]
 }
 
+export type EnumCashTransferTypeFieldUpdateOperationsInput = {
+  set?: $Enums.CashTransferType
+}
+
 export type CashTransferCreateWithoutProfileInput = {
   id?: string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  transferType: $Enums.CashTransferType
   createdAt?: Date | string
 }
 
 export type CashTransferUncheckedCreateWithoutProfileInput = {
   id?: string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  transferType: $Enums.CashTransferType
   createdAt?: Date | string
 }
 
@@ -425,6 +453,7 @@ export type CashTransferScalarWhereInput = {
   NOT?: Prisma.CashTransferScalarWhereInput | Prisma.CashTransferScalarWhereInput[]
   id?: Prisma.StringFilter<"CashTransfer"> | string
   amount?: Prisma.DecimalFilter<"CashTransfer"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  transferType?: Prisma.EnumCashTransferTypeFilter<"CashTransfer"> | $Enums.CashTransferType
   profileId?: Prisma.StringFilter<"CashTransfer"> | string
   createdAt?: Prisma.DateTimeFilter<"CashTransfer"> | Date | string
 }
@@ -432,24 +461,28 @@ export type CashTransferScalarWhereInput = {
 export type CashTransferCreateManyProfileInput = {
   id?: string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  transferType: $Enums.CashTransferType
   createdAt?: Date | string
 }
 
 export type CashTransferUpdateWithoutProfileInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  transferType?: Prisma.EnumCashTransferTypeFieldUpdateOperationsInput | $Enums.CashTransferType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type CashTransferUncheckedUpdateWithoutProfileInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  transferType?: Prisma.EnumCashTransferTypeFieldUpdateOperationsInput | $Enums.CashTransferType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type CashTransferUncheckedUpdateManyWithoutProfileInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  transferType?: Prisma.EnumCashTransferTypeFieldUpdateOperationsInput | $Enums.CashTransferType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -458,6 +491,7 @@ export type CashTransferUncheckedUpdateManyWithoutProfileInput = {
 export type CashTransferSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   amount?: boolean
+  transferType?: boolean
   profileId?: boolean
   createdAt?: boolean
   profile?: boolean | Prisma.ProfileDefaultArgs<ExtArgs>
@@ -466,6 +500,7 @@ export type CashTransferSelect<ExtArgs extends runtime.Types.Extensions.Internal
 export type CashTransferSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   amount?: boolean
+  transferType?: boolean
   profileId?: boolean
   createdAt?: boolean
   profile?: boolean | Prisma.ProfileDefaultArgs<ExtArgs>
@@ -474,6 +509,7 @@ export type CashTransferSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
 export type CashTransferSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   amount?: boolean
+  transferType?: boolean
   profileId?: boolean
   createdAt?: boolean
   profile?: boolean | Prisma.ProfileDefaultArgs<ExtArgs>
@@ -482,11 +518,12 @@ export type CashTransferSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
 export type CashTransferSelectScalar = {
   id?: boolean
   amount?: boolean
+  transferType?: boolean
   profileId?: boolean
   createdAt?: boolean
 }
 
-export type CashTransferOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "amount" | "profileId" | "createdAt", ExtArgs["result"]["cashTransfer"]>
+export type CashTransferOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "amount" | "transferType" | "profileId" | "createdAt", ExtArgs["result"]["cashTransfer"]>
 export type CashTransferInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   profile?: boolean | Prisma.ProfileDefaultArgs<ExtArgs>
 }
@@ -505,6 +542,7 @@ export type $CashTransferPayload<ExtArgs extends runtime.Types.Extensions.Intern
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     amount: runtime.Decimal
+    transferType: $Enums.CashTransferType
     profileId: string
     createdAt: Date
   }, ExtArgs["result"]["cashTransfer"]>
@@ -933,6 +971,7 @@ export interface Prisma__CashTransferClient<T, Null = never, ExtArgs extends run
 export interface CashTransferFieldRefs {
   readonly id: Prisma.FieldRef<"CashTransfer", 'String'>
   readonly amount: Prisma.FieldRef<"CashTransfer", 'Decimal'>
+  readonly transferType: Prisma.FieldRef<"CashTransfer", 'CashTransferType'>
   readonly profileId: Prisma.FieldRef<"CashTransfer", 'String'>
   readonly createdAt: Prisma.FieldRef<"CashTransfer", 'DateTime'>
 }

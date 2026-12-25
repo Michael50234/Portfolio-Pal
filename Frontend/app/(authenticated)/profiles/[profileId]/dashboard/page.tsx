@@ -5,13 +5,13 @@ import React, { useState } from 'react'
 import { useQuery } from "@tanstack/react-query"
 
 import LoadingSpinner from '@/components/Spinners/LoadingSpinner';
-import DashboardCell from '@/components/DashboardCells/DashboardCellWrapper';
-import PortfolioCell from '@/components/DashboardCells/PortfolioCell';
+import DashboardCell from '@/components/Dashboard/QueryStateWrapper';
+import PortfolioCell from '@/components/Dashboard/DashboardCells/PortfolioCell';
 import { useParams } from 'next/navigation';
 import { mockCash, mockHoldings, mockPortfolioSummary, mockTopMovers, mockWatchList } from '@/mockData';
 import { CashBalance, Holding, PortfolioSummary, TopMovers, WatchListResponse } from '@/types/dashboard';
-import HoldingsCell from '@/components/DashboardCells/HoldingsCell';
-import CashCell from '@/components/DashboardCells/CashCell';
+import HoldingsCell from '@/components/Dashboard/DashboardCells/HoldingsCell';
+import CashCell from '@/components/Dashboard/DashboardCells/CashCell';
 
 const fetchTopMovers = async (profileId: string): Promise<TopMovers> => {
   return mockTopMovers;

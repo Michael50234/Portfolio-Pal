@@ -133,6 +133,7 @@ export type SnapshotScalarFieldEnum = (typeof SnapshotScalarFieldEnum)[keyof typ
 export const CashTransferScalarFieldEnum = {
   id: 'id',
   amount: 'amount',
+  transferType: 'transferType',
   profileId: 'profileId',
   createdAt: 'createdAt'
 } as const

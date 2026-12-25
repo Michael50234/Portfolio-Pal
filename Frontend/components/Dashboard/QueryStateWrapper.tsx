@@ -1,9 +1,9 @@
 import { Box, Skeleton } from '@mui/material'
 import React from 'react'
-import ErrorDashboardCell from './ErrorDashboardCell'
-import EmptyDashboardCell from './EmptyDashboardCell'
+import ErrorDashboardCell from './DashboardCells/ErrorDashboardCell'
+import EmptyDashboardCell from './DashboardCells/EmptyDashboardCell'
 
-type DashBoardCellWrapper = { 
+type QueryStateWrapper = { 
     isError: boolean, 
     isPending: boolean, 
     isEmpty: boolean, 
@@ -25,7 +25,7 @@ type DashBoardCellWrapper = {
     children: React.ReactElement
 }
 
-const DashboardCellWrapper = ({isError, isPending, isEmpty, error, empty, children, loadingSkeletion}: DashBoardCellWrapper) => {
+const QueryStateWrapper = ({isError, isPending, isEmpty, error, empty, children, loadingSkeletion}: QueryStateWrapper) => {
     if(isPending) {
         return <Skeleton></Skeleton>
     } else if (isError) {
@@ -37,4 +37,4 @@ const DashboardCellWrapper = ({isError, isPending, isEmpty, error, empty, childr
     }
 }
 
-export default DashboardCellWrapper;
+export default QueryStateWrapper;

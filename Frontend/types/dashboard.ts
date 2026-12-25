@@ -15,7 +15,7 @@ export type HoldingsResponse = {
 export type PortfolioSnapshot = {
     profileId: string,
     date: string,
-    totalValue: string,
+    totalValue: number,
     createdAt: string
 };
 
@@ -64,3 +64,11 @@ export type TopMovers = {
     gainers: TopMover[],
     losers: TopMover[]
 };
+
+export type CashTransfer = {
+    id: string,
+    amount: number,
+    transferType: "DEPOSIT" | "WITHDRAWAL",
+    profileId: string,
+    createdAt: string
+}

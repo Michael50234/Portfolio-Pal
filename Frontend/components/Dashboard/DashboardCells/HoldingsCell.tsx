@@ -5,7 +5,7 @@ import style from "./dashboard.module.css";
 import { Holding } from '@/types/dashboard';
 import { mockHoldings } from '@/mockData';
 import { useQuery } from '@tanstack/react-query';
-import DashboardCellWrapper from './DashboardCellWrapper';
+import QueryStateWrapper from '../QueryStateWrapper';
 
 
 const HoldingsCell = ({profileId}: {profileId: string}) => {
@@ -26,7 +26,7 @@ const HoldingsCell = ({profileId}: {profileId: string}) => {
                 gridArea: "holdings", 
             }}
         >
-            <DashboardCellWrapper
+            <QueryStateWrapper
                 isError={isError}
                 isPending={isPending}
                 isEmpty={false}
@@ -48,7 +48,7 @@ const HoldingsCell = ({profileId}: {profileId: string}) => {
                         display: "flex",
                         flexDirection: "column",
                         alignItems: "center",
-                        gap: "10px"
+                        gap: "15px"
                     }}
                 >
                     <Typography sx={{ fontWeight: 600, fontSize: "1.2rem"}}>Holdings</Typography>
@@ -84,7 +84,7 @@ const HoldingsCell = ({profileId}: {profileId: string}) => {
                     <Pagination sx={{alignSelf: "center"}} page={holdingsPage} onChange={(_, newPage) => {setHoldingsPage(newPage)}} count={Math.ceil((holdingsData?.total ?? 0) / rowsPerPage)} variant="outlined" shape="rounded" />
                     </Stack>
                 </Box>
-            </DashboardCellWrapper>
+            </QueryStateWrapper>
         </Box>
     )
 }

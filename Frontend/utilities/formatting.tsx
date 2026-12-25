@@ -13,3 +13,7 @@ export const formatGainLossPercent = (percent: number) => {
         return `-${Math.abs(percent)}%`;
     }
 }
+
+export const formatCurrency = (amount: number) => {
+    return `$${amount}`
+}

@@ -152,7 +152,7 @@ export const getDailyPortfolioGainLoss = async (profileId: string) => {
         // 0 is for new profile
         const lastValue = lastSnapshot ? Number(lastSnapshot.totalValue) : 0;
 
-        // Deposits since the snapshot aren't a gain
+        // Deposits since the snapshot aren't a gain, and withdrawals aren't a loss
         const newCashTransfers = await prisma.cashTransfer.findMany({
             where: {
                 profileId,
@@ -165,7 +165,11 @@ export const getDailyPortfolioGainLoss = async (profileId: string) => {
         let newDeposits = 0;
 
         for(const cashTransfer of newCashTransfers) {
-            newDeposits += Number(cashTransfer.amount);
+            if(cashTransfer.transferType === "DEPOSIT") {
+                newDeposits += Number(cashTransfer.amount);
+            } else {
+                newDeposits -= Number(cashTransfer.amount);
+            }
         }
 
         const dailyGainLoss = portfolioValue - lastValue - newDeposits;

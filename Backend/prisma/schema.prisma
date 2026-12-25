@@ -83,10 +83,17 @@ model Snapshot {
   @@id([profileId, date])
 }
 
-// A deposit of virtual cash into a profile
+enum CashTransferType {
+  DEPOSIT
+  WITHDRAWAL
+}
+
+// A deposit or withdrawal of virtual cash in a profile
 model CashTransfer {
   id     String  @id @default(uuid())
   amount Decimal @db.Decimal(14, 2)
+  // amount is always positive, this says which way the cash moved
+  transferType CashTransferType
 
   profile   Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
   profileId String

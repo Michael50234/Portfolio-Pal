@@ -108,7 +108,11 @@ portfolioRouter.get("/summary", async (req, res) => {
         })
 
         for(const cashTransfer of cashTransfers) {
-            totalDeposits += Number(cashTransfer.amount);
+            if(cashTransfer.transferType === "DEPOSIT") {
+                totalDeposits += Number(cashTransfer.amount);
+            } else {
+                totalDeposits -= Number(cashTransfer.amount);
+            }
         }
 
         const allTimeGainLoss = portfolioValue - totalDeposits
