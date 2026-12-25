@@ -35,23 +35,24 @@ export const mockHoldings = {
             gain: -74.55,
             gainPct: -3.21
         },
-        {
-            ticker: "TSLA",
-            name: "Tesla, Inc.",
-            value: 1496.0,
-            shares: 2.5,
-            gain: -141.5,
-            gainPct: -8.64
-        },
-        {
-            ticker: "BRK.B",
-            name: "Berkshire Hathaway Inc. Class B Common Stock",
-            value: null,
-            shares: 0.5,
-            gain: null,
-            gainPct: null
-        }
-    ]
+        // {
+        //     ticker: "TSLA",
+        //     name: "Tesla, Inc.",
+        //     value: 1496.0,
+        //     shares: 2.5,
+        //     gain: -141.5,
+        //     gainPct: -8.64
+        // },
+        // {
+        //     ticker: "BRK.B",
+        //     name: "Berkshire Hathaway Inc. Class B Common Stock",
+        //     value: null,
+        //     shares: 0.5,
+        //     gain: null,
+        //     gainPct: null
+        // }
+    ],
+    total: 6
 };
 
 // GET /profiles/:profileId/portfolio/summary

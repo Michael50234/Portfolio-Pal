@@ -9,8 +9,9 @@
 
   --accent: hsl(36, 51%, 48%);
   --gains: hsl(143, 35%, 36%);
-  --gains-bright: hsl(143, 45%, 40%);
   --losses: hsl(7, 45%, 44%);
+  --market-open: hsl(143, 45%, 40%);
+  --market-closed: hsl(192, 7%, 29%);
 
   --border: hsl(47, 19%, 82%);
   --border-strong: hsl(47, 19%, 70%);

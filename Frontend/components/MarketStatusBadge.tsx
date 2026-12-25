@@ -35,7 +35,7 @@ const MarketStatusBadge = () => {
             gap: 0.5,
             ml: "5px",
         }}>
-            <CircleIcon sx={{ fontSize: 10, color: marketStatus ? "var(--gains-bright)" : "var(--text-muted)"}}/>
+            <CircleIcon sx={{ fontSize: 10, color: marketStatus ? "var(--market-open)" : "var(--market-closed)"}}/>
             <Typography sx={{color: marketStatus ? "var(--gains)" : "var(--text-muted)", fontWeight: 500}}>{marketStatus ? "Market Open" : "Market Closed"}</Typography>
         </Box>
     )

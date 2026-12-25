@@ -1,13 +1,12 @@
-import { Box } from '@mui/material'
+import { Box, Skeleton } from '@mui/material'
 import React from 'react'
 import LoadingSpinner from '../Spinners/LoadingSpinner'
 import ErrorDashboardCell from './ErrorDashboardCell'
-import LoadingSpinner2 from '../Spinners/LoadingSpinner2'
 import EmptyDashboardCell from './EmptyDashboardCell'
 
-type DashBoardCell = { 
+type DashBoardCellWrapper = { 
     isError: boolean, 
-    isLoading: boolean, 
+    isPending: boolean, 
     isEmpty: boolean, 
     error: { 
         message: string,
@@ -23,12 +22,13 @@ type DashBoardCell = {
             action: () => void
         }
     },
+    loadingSkeletion: React.ReactElement,
     children: React.ReactElement
 }
 
-const DashboardCell = ({isError, isLoading, isEmpty, error, empty, children}: DashBoardCell) => {
-    if(isLoading) {
-        return <LoadingSpinner2 />
+const DashboardCellWrapper = ({isError, isPending, isEmpty, error, empty, children}: DashBoardCellWrapper) => {
+    if(isPending) {
+        return <Skeleton></Skeleton>
     } else if (isError) {
         return <ErrorDashboardCell message={error.message} action={error.action}/>
     } else if (isEmpty) {
@@ -38,4 +38,4 @@ const DashboardCell = ({isError, isLoading, isEmpty, error, empty, children}: Da
     }
 }
 
-export default DashboardCell
+export default DashboardCellWrapper;
