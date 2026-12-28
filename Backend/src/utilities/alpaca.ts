@@ -1,4 +1,4 @@
-import type { AlpacaAsset, AlpacaHistoricalBar, AlpacaSnapshot } from "../types/alpacaApi";
+import type { AlpacaAsset, AlpacaHistoricalBar, AlpacaMover, AlpacaSnapshot } from "../types/alpacaApi";
 import type { MarketDay, StockSnapshot, TimePeriod, TopMovers } from "../types/stocks";
 import type z from "zod";
 import { AppError } from "./error";
@@ -96,7 +96,25 @@ export const getTopMovers = async (): Promise<TopMovers> => {
     }
 
     const data = await response.json();
-    return data
+
+    const gainers = data.gainers.map((gainer: AlpacaMover) => {
+        return {
+            ...gainer,
+            ticker: gainer.symbol,
+        }
+    });
+
+    const losers = data.losers.map((loser: AlpacaMover) => {
+        return {
+            ...loser,
+            ticker: loser.symbol,
+        }
+    });
+
+    return {
+        gainers,
+        losers
+    }
 }
 
 export const getAlpacaStockGraph = async (ticker: string, start: string, end: string, timeframe: string): Promise<AlpacaHistoricalBar[] | undefined> => {

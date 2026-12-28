@@ -6,6 +6,8 @@ import { Holding } from '@/types/dashboard';
 import { mockHoldings } from '@/mockData';
 import { useQuery } from '@tanstack/react-query';
 import QueryStateWrapper from '../QueryStateWrapper';
+import GainLossTypography from '@/components/GainLossTypography';
+import { formatGainLossCurrency, formatGainLossPercent } from '@/utilities/formatting';
 
 
 const HoldingsCell = ({profileId}: {profileId: string}) => {
@@ -43,45 +45,51 @@ const HoldingsCell = ({profileId}: {profileId: string}) => {
                 loadingSkeletion={<Box></Box>}
             >
                 <Box 
-                    className="dashboardCell"
                     sx={{
                         display: "flex",
                         flexDirection: "column",
                         alignItems: "center",
-                        gap: "15px"
+                        gap: "15px",
+                        px: "10px"
                     }}
                 >
                     <Typography sx={{ fontWeight: 600, fontSize: "1.2rem"}}>Holdings</Typography>
                     <Stack spacing={2}> 
-                    { (holdingsData ? holdingsData.holdings : []).map((holding) => {
-                        return (
-                        <Box key={holding.ticker}
-                            sx={{ 
-                            backgroundColor: "var(--stock-card)", 
-                            borderRadius: "3px",
-                            padding: "10px", 
-                            display: "grid", 
-                            gridTemplateColumns: "repeat(2, minmax(20px, 1fr))",
-                            gridAutoRows: "minmax(10px, 1fr)",
-                            gridTemplateAreas: `
-                                "name value"
-                                "shares gain"
-                            `,
-                            rowGap: "5px",
-                            columnGap: "20px"
-                            }}
-                        >
-                            <Typography sx={{gridArea: "name", display: "flex", fontSize: "1.1rem"}}>
-                                <span style={{ fontWeight: 600, marginRight: "3px" }}>{holding.ticker}</span> 
-                                (<span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap"}}>{holding.name}</span>)
-                            </Typography>
-                            <Typography sx={{gridArea: "shares", fontSize: "0.9rem", color: "var(--text-muted)"}}>{holding.shares} shares</Typography>
-                            <Typography sx={{gridArea: "value"}}>{holding.value ? `$${holding.value}` : "Value Not Available"}</Typography>
-                            <Typography sx={{gridArea: "gain", fontSize: "0.9rem", color: "var(--text-muted)"}}>{holding.gain ? `$${holding.gain} (${holding.gainPct}%)` : "No gain available"}</Typography>
-                        </Box>
-                        )
-                    })}
-                    <Pagination sx={{alignSelf: "center"}} page={holdingsPage} onChange={(_, newPage) => {setHoldingsPage(newPage)}} count={Math.ceil((holdingsData?.total ?? 0) / rowsPerPage)} variant="outlined" shape="rounded" />
+                        {(holdingsData ? holdingsData.holdings : []).map((holding) => {
+                            return (
+                            <Box key={holding.ticker}
+                                sx={{ 
+                                backgroundColor: "var(--stock-card)", 
+                                borderRadius: "3px",
+                                padding: "10px", 
+                                display: "grid", 
+                                gridTemplateColumns: "repeat(2, minmax(20px, 1fr))",
+                                gridAutoRows: "minmax(10px, 1fr)",
+                                gridTemplateAreas: `
+                                    "name value"
+                                    "shares gain"
+                                `,
+                                rowGap: "5px",
+                                columnGap: "20px"
+                                }}
+                            >
+                                <Typography sx={{gridArea: "name", display: "flex", fontSize: "1.1rem"}}>
+                                    <span style={{ fontWeight: 600, marginRight: "3px" }}>{holding.ticker}</span> 
+                                    (<span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap"}}>{holding.name}</span>)
+                                </Typography>
+                                <Typography sx={{gridArea: "shares", fontSize: "0.9rem", color: "var(--text-muted)"}}>{holding.shares} shares</Typography>
+                                <Typography sx={{gridArea: "value"}}>{holding.value ? `$${holding.value}` : "Value Not Available"}</Typography>
+                                {holding.gain ? (
+                                    <GainLossTypography value={holding.gain} sx={{gridArea: "gain", fontSize: "0.9rem"}}>
+                                        {`${formatGainLossCurrency(holding.gain)} (${formatGainLossPercent(holding.gainPct ?? 0)})`}
+                                    </GainLossTypography>
+                                ) : (
+                                    <Typography sx={{gridArea: "gain", fontSize: "0.9rem", color: "var(--text-muted)"}}>No gain available</Typography>
+                                )}
+                            </Box>
+                            )
+                        })}
+                        <Pagination sx={{alignSelf: "center"}} page={holdingsPage} onChange={(_, newPage) => {setHoldingsPage(newPage)}} count={Math.ceil((holdingsData?.total ?? 0) / rowsPerPage)} variant="outlined" shape="rounded" />
                     </Stack>
                 </Box>
             </QueryStateWrapper>

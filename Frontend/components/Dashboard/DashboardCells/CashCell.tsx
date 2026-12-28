@@ -53,7 +53,7 @@ const CashCell = ({profileId}: {profileId: string}) => {
                 }}
                 loadingSkeletion={<Box></Box>}
             >
-                <Box sx={{ display: "flex", flexDirection: "column", alignContent: "center", justifyContent: "center", gap: "15px"}}>
+                <Box sx={{ display: "flex", flexDirection: "column", alignContent: "center", justifyContent: "center", gap: "10px"}}>
                     <Typography sx={{ textAlign: "center", fontWeight: "500", fontSize: "1.2rem"}}>Balance of</Typography>
                     <Typography sx={{ textAlign: "center", fontSize: "1.8rem", fontWeight: 600}}>{formatCurrency(cashBalance?.balance ?? 0)}</Typography>
                     <Box sx={{ display: "flex", justifyContent: "center", width: "100%", gap: "10px"}}>
@@ -65,7 +65,7 @@ const CashCell = ({profileId}: {profileId: string}) => {
                             textAlign: "center",
                             cursor: "pointer",
                             transition:"textDecoration 0.2s linear", 
-                            "&:hover": {textDecoration: "underline solid black 1px"}
+                            "&:hover": {textDecoration: "underline solid black 1px"},
                         }}
                         onClick={() => onDialogOpen()}
                     >
@@ -91,7 +91,7 @@ const CashCell = ({profileId}: {profileId: string}) => {
                             <>
                                 <DialogTitle>
                                     <Box sx={{ display: "flex"}}>
-                                        <Typography sx={{ pt: "5px", fontSize: "1.2rem", fotnWeight: 500}}>
+                                        <Typography sx={{ pt: "5px", fontSize: "1.2rem", fontWeight: 500}}>
                                             Cash Transfer History
                                         </Typography>
                                         <IconButton sx={{ ml: "auto"}} onClick={() => onDialogClose()}>

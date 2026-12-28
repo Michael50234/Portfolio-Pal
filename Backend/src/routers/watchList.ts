@@ -51,7 +51,8 @@ watchListRouter.get('', async (req, res) => {
         const sortedStockSnapshots = paginatedStockList.map((asset) => stockSnapshots[asset.ticker]);
 
         res.status(200).json({
-            stockSnapshots: sortedStockSnapshots
+            stockSnapshots: sortedStockSnapshots,
+            total: sortedAssetList.length
         });
     } catch(error) {
         console.error("GET /watch-list failed:", error);

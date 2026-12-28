@@ -33,7 +33,7 @@ export type TopMover = {
     change: number | null,
     percent_change: number,
     price: number | null, 
-    symbol: string,
+    ticker: string,
 }
 
 export type TopMovers = {

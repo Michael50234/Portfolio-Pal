@@ -35,3 +35,10 @@ export type AlpacaHistoricalBar = {
     // Closing price for the period
     c: number
 }
+
+export type AlpacaMover = {
+    change: number,
+    percent_change: number,
+    price: number,
+    symbol: string
+}

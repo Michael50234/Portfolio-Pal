@@ -7,6 +7,7 @@ import { mockPortfolioSummary } from '@/mockData'
 import { PortfolioSummary } from '@/types/dashboard'
 import { formatGainLossCurrency, formatGainLossPercent, formatCurrency } from '@/utilities/formatting'
 import QueryStateWrapper from '../QueryStateWrapper'
+import GainLossTypography from '@/components/GainLossTypography';
 
 const fetchPortfolioSummary = async (profileId: string): Promise<PortfolioSummary> => {
   return mockPortfolioSummary;
@@ -50,21 +51,15 @@ const PortfolioCell = ({ profileId }: {profileId: string}) => {
                         gap: "20px"
                     }}>
                         <Box sx={{ display: "flex"}}>
-                            <Typography sx={{
-                                color: (portfolioSummary?.allTimeGainLoss ?? 0) >= 0 ? "var(--gains)" : "var(--losses)",
-                                fontWeight: 500,
-                            }}>
+                            <GainLossTypography value={portfolioSummary?.allTimeGainLoss ?? 0}>
                                 {`${formatGainLossCurrency(portfolioSummary?.allTimeGainLoss ?? 0)} (${formatGainLossPercent(portfolioSummary?.allTimeGainLossPct ?? 0)})`}
-                            </Typography>
+                            </GainLossTypography>
                             <Typography sx={{fontWeight: 500, ml: "5px"}}>All Time</Typography>
                         </Box>
                         <Box sx={{ display: "flex"}}>
-                            <Typography sx={{
-                                color: (portfolioSummary?.allTimeGainLoss ?? 0) >= 0 ? "var(--gains)" : "var(--losses)",
-                                fontWeight: 500
-                            }}>
+                            <GainLossTypography value={portfolioSummary?.dailyGainLoss ?? 0}>
                                 {`${formatGainLossCurrency(portfolioSummary?.dailyGainLoss ?? 0)} (${formatGainLossPercent(portfolioSummary?.dailyGainLossPct ?? 0)})`}
-                            </Typography>
+                            </GainLossTypography>
                             <Typography sx={{fontWeight: 500, ml: "5px"}}>Today</Typography>
                         </Box>
                     </Box>
@@ -72,7 +67,7 @@ const PortfolioCell = ({ profileId }: {profileId: string}) => {
                         component={"img"} 
                         src="https://fastpng.com/images/file/minion-4s-5s-cartoon-plus-iphone-transparent-clipart-minion-cartoon-png-png-download-v8mnybbrnsgtuhq9.png"
                         sx={{
-                            height: "350px",
+                            height: "330px",
                             width: "600px", 
                             objectFit: "cover"
                         }}

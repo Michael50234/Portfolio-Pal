@@ -54,7 +54,7 @@ export type WatchListResponse = {
 
 // Top movers
 export type TopMover = {
-    symbol: string,
+    ticker: string,
     price: number | null,
     change: number | null,
     percent_change: number

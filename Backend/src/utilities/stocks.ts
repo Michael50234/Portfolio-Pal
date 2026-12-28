@@ -164,14 +164,14 @@ export const getStockSnapshots = async (tickers: string[], ) => {
 export const getTopMoversInCAD = async (): Promise<TopMovers> => {
     const topMovers = await getTopMovers();
 
-    const tickers = [...topMovers.gainers, ...topMovers.losers].map((stock) => stock.symbol);
+    const tickers = [...topMovers.gainers, ...topMovers.losers].map((stock) => stock.ticker);
     const snapshots = await getStockSnapshots(tickers);
 
     const convertToCAD = (stock: TopMover) => {
         return {
             ...stock,
-            price: snapshots[stock.symbol]?.price ?? null,
-            change: snapshots[stock.symbol]?.change ?? null
+            price: snapshots[stock.ticker]?.price ?? null,
+            change: snapshots[stock.ticker]?.change ?? null
         };
     }
 
