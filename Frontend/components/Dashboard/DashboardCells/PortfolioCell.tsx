@@ -8,6 +8,7 @@ import { PortfolioSummary } from '@/types/dashboard'
 import { formatGainLossCurrency, formatGainLossPercent, formatCurrency } from '@/utilities/formatting'
 import QueryStateWrapper from '../QueryStateWrapper'
 import GainLossTypography from '@/components/GainLossTypography';
+import PortfolioValueChart from './PortfolioValueChart';
 
 const fetchPortfolioSummary = async (profileId: string): Promise<PortfolioSummary> => {
   return mockPortfolioSummary;
@@ -64,15 +65,26 @@ const PortfolioCell = ({ profileId }: {profileId: string}) => {
                         </Box>
                     </Box>
                     <Box 
-                        component={"img"} 
-                        src="https://fastpng.com/images/file/minion-4s-5s-cartoon-plus-iphone-transparent-clipart-minion-cartoon-png-png-download-v8mnybbrnsgtuhq9.png"
                         sx={{
                             height: "330px",
                             width: "600px", 
-                            objectFit: "cover"
                         }}
-                    />
-                    <ButtonGroup variant="text" sx={{p: "10px"}}>
+                    >
+                        {portfolioSummary ? <PortfolioValueChart portfolioSummary={portfolioSummary}/> : <Box />}
+                    </Box>
+                    <ButtonGroup 
+                        variant="text" 
+                        sx={{
+                            p: "10px",
+                            "& .MuiButton-root": {
+                                color: "var(--text-muted)",
+                                border: 0,
+                                "&:hover": {
+                                    backgroundColor: "var(--stock-card)"
+                                }
+                            }
+                        }}
+                    >
                         <Button>5D</Button>
                         <Button>1M</Button>
                         <Button>6M</Button>

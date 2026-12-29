@@ -99,6 +99,14 @@ portfolioRouter.get("/summary", async (req, res) => {
             }
         });
 
+        // Get rid of time from date, leaving only the day, month, year
+        const cleanedPortfolioSnapshots = portfolioSnapshots.map((snapshot) => {
+            return {
+                ...snapshot,
+                date: new Date(snapshot.date).toISOString().slice(0, 10)
+            }
+        })
+
         let totalDeposits = 0;
 
         const cashTransfers = await prisma.cashTransfer.findMany({
@@ -121,7 +129,7 @@ portfolioRouter.get("/summary", async (req, res) => {
         const dailyGainLoss = await getDailyPortfolioGainLoss(profileId);
 
         return res.status(200).json({
-            snapshots: portfolioSnapshots,
+            snapshots: cleanedPortfolioSnapshots,
             portfolioValue: portfolioValue,
             dailyGainLoss: dailyGainLoss.dailyGainLoss,
             dailyGainLossPct: dailyGainLoss.dailyGainLossPct,

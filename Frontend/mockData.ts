@@ -60,121 +60,121 @@ export const mockPortfolioSummary = {
     snapshots: [
         {
             profileId: "mock-profile",
-            date: "2026-11-12T00:00:00.000Z",
+            date: "2026-11-12",
             totalValue: 15000,
             createdAt: "2026-11-12T21:30:00.000Z"
         },
         {
             profileId: "mock-profile",
-            date: "2026-11-13T00:00:00.000Z",
+            date: "2026-11-13",
             totalValue: 14962.4,
             createdAt: "2026-11-13T21:30:00.000Z"
         },
         {
             profileId: "mock-profile",
-            date: "2026-11-16T00:00:00.000Z",
+            date: "2026-11-16",
             totalValue: 15048.15,
             createdAt: "2026-11-16T21:30:00.000Z"
         },
         {
             profileId: "mock-profile",
-            date: "2026-11-17T00:00:00.000Z",
+            date: "2026-11-17",
             totalValue: 15121.7,
             createdAt: "2026-11-17T21:30:00.000Z"
         },
         {
             profileId: "mock-profile",
-            date: "2026-11-18T00:00:00.000Z",
+            date: "2026-11-18",
             totalValue: 15080.33,
             createdAt: "2026-11-18T21:30:00.000Z"
         },
         {
             profileId: "mock-profile",
-            date: "2026-11-19T00:00:00.000Z",
+            date: "2026-11-19",
             totalValue: 14895.6,
             createdAt: "2026-11-19T21:30:00.000Z"
         },
         {
             profileId: "mock-profile",
-            date: "2026-11-20T00:00:00.000Z",
+            date: "2026-11-20",
             totalValue: 14810.25,
             createdAt: "2026-11-20T21:30:00.000Z"
         },
         {
             profileId: "mock-profile",
-            date: "2026-11-23T00:00:00.000Z",
+            date: "2026-11-23",
             totalValue: 14902.8,
             createdAt: "2026-11-23T21:30:00.000Z"
         },
         {
             profileId: "mock-profile",
-            date: "2026-11-24T00:00:00.000Z",
+            date: "2026-11-24",
             totalValue: 15010.45,
             createdAt: "2026-11-24T21:30:00.000Z"
         },
         {
             profileId: "mock-profile",
-            date: "2026-11-25T00:00:00.000Z",
+            date: "2026-11-25",
             totalValue: 15095.1,
             createdAt: "2026-11-25T21:30:00.000Z"
         },
         {
             profileId: "mock-profile",
-            date: "2026-11-27T00:00:00.000Z",
+            date: "2026-11-27",
             totalValue: 15140.75,
             createdAt: "2026-11-27T21:30:00.000Z"
         },
         {
             profileId: "mock-profile",
-            date: "2026-11-30T00:00:00.000Z",
+            date: "2026-11-30",
             totalValue: 15060.2,
             createdAt: "2026-11-30T21:30:00.000Z"
         },
         {
             profileId: "mock-profile",
-            date: "2026-12-01T00:00:00.000Z",
+            date: "2026-12-01",
             totalValue: 14985.9,
             createdAt: "2026-12-01T21:30:00.000Z"
         },
         {
             profileId: "mock-profile",
-            date: "2026-12-02T00:00:00.000Z",
+            date: "2026-12-02",
             totalValue: 15102.35,
             createdAt: "2026-12-02T21:30:00.000Z"
         },
         {
             profileId: "mock-profile",
-            date: "2026-12-03T00:00:00.000Z",
+            date: "2026-12-03",
             totalValue: 15215.8,
             createdAt: "2026-12-03T21:30:00.000Z"
         },
         {
             profileId: "mock-profile",
-            date: "2026-12-04T00:00:00.000Z",
+            date: "2026-12-04",
             totalValue: 15290.4,
             createdAt: "2026-12-04T21:30:00.000Z"
         },
         {
             profileId: "mock-profile",
-            date: "2026-12-07T00:00:00.000Z",
+            date: "2026-12-07",
             totalValue: 15245.65,
             createdAt: "2026-12-07T21:30:00.000Z"
         },
         {
             profileId: "mock-profile",
-            date: "2026-12-08T00:00:00.000Z",
+            date: "2026-12-08",
             totalValue: 15330.2,
             createdAt: "2026-12-08T21:30:00.000Z"
         },
         {
             profileId: "mock-profile",
-            date: "2026-12-09T00:00:00.000Z",
+            date: "2026-12-09",
             totalValue: 15468.55,
             createdAt: "2026-12-09T21:30:00.000Z"
         },
         {
             profileId: "mock-profile",
-            date: "2026-12-10T00:00:00.000Z",
+            date: "2026-12-10",
             totalValue: 15418.9,
             createdAt: "2026-12-10T21:30:00.000Z"
         }
