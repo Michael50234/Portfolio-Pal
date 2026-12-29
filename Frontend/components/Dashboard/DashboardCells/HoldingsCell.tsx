@@ -78,7 +78,7 @@ const HoldingsCell = ({profileId}: {profileId: string}) => {
                                     (<span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap"}}>{holding.name}</span>)
                                 </Typography>
                                 <Typography sx={{gridArea: "shares", fontSize: "0.9rem", color: "var(--text-muted)"}}>{holding.shares} shares</Typography>
-                                <Typography sx={{gridArea: "value"}}>{holding.value ? `$${holding.value}` : "Value Not Available"}</Typography>
+                                <Typography sx={{gridArea: "value"}}>{holding.value ? `${formatGainLossCurrency(holding.value)}` : "Value Not Available"}</Typography>
                                 {holding.gain ? (
                                     <GainLossTypography value={holding.gain} sx={{gridArea: "gain", fontSize: "0.9rem"}}>
                                         {`${formatGainLossCurrency(holding.gain)} (${formatGainLossPercent(holding.gainPct ?? 0)})`}

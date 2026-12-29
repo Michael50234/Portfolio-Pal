@@ -21,9 +21,11 @@ const PortfolioValueChart = ({portfolioSummary}: {portfolioSummary: PortfolioSum
         <ResponsiveContainer width="100%" height="100%">
             <AreaChart
                 data={portfolioSummary.snapshots}
+                margin={{left: 20, right: 20}}
             >
                 <XAxis 
                     dataKey="date" 
+                    ticks={portfolioSummary.snapshots.slice(1, -1).map((snapshot) => snapshot.date)}
                     tickLine={false}
                     minTickGap={30}
                     tick={{ fontFamily: "var(--font-geist-sans)", fill: "var(--text-muted)" }}
@@ -33,6 +35,7 @@ const PortfolioValueChart = ({portfolioSummary}: {portfolioSummary: PortfolioSum
                     domain={["auto", "auto"]}
                     tickLine={false}
                     tick={{ fontFamily: "var(--font-geist-sans)", fill: "var(--text-muted)" }}
+                    tickFormatter={(value) => `$${value}`}
                 />
                 <Tooltip content={PortfolioToolTip}/>
                 <CartesianGrid strokeDasharray="3 3" vertical={false}/>

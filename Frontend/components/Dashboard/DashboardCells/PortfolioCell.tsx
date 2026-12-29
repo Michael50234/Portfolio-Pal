@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { Box, Button, ButtonGroup, Stack, Typography } from '@mui/material'
 import { useQuery } from '@tanstack/react-query'
 
@@ -10,14 +10,14 @@ import QueryStateWrapper from '../QueryStateWrapper'
 import GainLossTypography from '@/components/GainLossTypography';
 import PortfolioValueChart from './PortfolioValueChart';
 
-const fetchPortfolioSummary = async (profileId: string): Promise<PortfolioSummary> => {
-  return mockPortfolioSummary;
-}
+type TimePeriod = "5D" | "1M" | "6M" | "YTD" | "1Y" | "5Y" | "All"
 
 const PortfolioCell = ({ profileId }: {profileId: string}) => {
+    const [timePeriod, setTimePeriod] = useState<TimePeriod>("All");
+
     const { data: portfolioSummary, isPending, isError, refetch: refetchPortfolioSummary} = useQuery({
         queryKey: ["portfolioSummary", profileId],
-        queryFn: () => fetchPortfolioSummary(profileId),
+        queryFn: () => fetchPortfolioSummary(profileId, timePeriod),
         enabled: !!profileId
     });
 
@@ -67,7 +67,7 @@ const PortfolioCell = ({ profileId }: {profileId: string}) => {
                     <Box 
                         sx={{
                             height: "330px",
-                            width: "600px", 
+                            width: "700px", 
                         }}
                     >
                         {portfolioSummary ? <PortfolioValueChart portfolioSummary={portfolioSummary}/> : <Box />}
@@ -85,13 +85,13 @@ const PortfolioCell = ({ profileId }: {profileId: string}) => {
                             }
                         }}
                     >
-                        <Button>5D</Button>
-                        <Button>1M</Button>
-                        <Button>6M</Button>
-                        <Button>YTD</Button>
-                        <Button>1Y</Button>
-                        <Button>5Y</Button>
-                        <Button>All</Button>
+                        <Button onClick={() => setTimePeriod("5D")}>5D</Button>
+                        <Button onClick={() => setTimePeriod("1M")}>1M</Button>
+                        <Button onClick={() => setTimePeriod("6M")}>6M</Button>
+                        <Button onClick={() => setTimePeriod("YTD")}>YTD</Button>
+                        <Button onClick={() => setTimePeriod("1Y")}>1Y</Button>
+                        <Button onClick={() => setTimePeriod("5Y")}>5Y</Button>
+                        <Button onClick={() => setTimePeriod("All")}>All</Button>
                     </ButtonGroup>
                 </Stack>
             </QueryStateWrapper>
@@ -99,6 +99,19 @@ const PortfolioCell = ({ profileId }: {profileId: string}) => {
     )
 }
 
+const fetchPortfolioSummary = async (profileId: string, timePeriod): Promise<PortfolioSummary> => {
+  const response = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/profiles/${profileId}/portfolio/summary?timePeriod=${timePeriod}`, {
+    method: "GET",
+    credentials: "include"
+  });
 
+  if(!response.ok) {
+    throw new Error("Failed to fetch portfolio summary");
+  }
+
+  const data = await response.json();
+
+  return data;
+}
 
 export default PortfolioCell;
