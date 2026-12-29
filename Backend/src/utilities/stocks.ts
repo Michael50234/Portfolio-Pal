@@ -135,9 +135,8 @@ export const getStockSnapshots = async (tickers: string[], ) => {
         let change = null;
         let changePct = null;
         if (alpacaSnapshots[key]?.prevDailyBar?.c && alpacaSnapshots[key]?.latestTrade?.p) {
-            const rawChange = alpacaSnapshots[key].latestTrade.p - alpacaSnapshots[key].prevDailyBar.c;
-            change = Math.round(rawChange * 100) / 100;
-            changePct = Math.round(rawChange / alpacaSnapshots[key].prevDailyBar.c * 10000) / 100;
+            const change = alpacaSnapshots[key].latestTrade.p - alpacaSnapshots[key].prevDailyBar.c;
+            changePct = change / alpacaSnapshots[key].prevDailyBar.c * 100;
         }
 
         stockSnapshots[key] = {

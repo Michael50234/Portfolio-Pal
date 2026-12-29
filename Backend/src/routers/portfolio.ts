@@ -43,8 +43,8 @@ portfolioRouter.get("/holdings", async (req, res) => {
 
             if(snapshot.price && averageCost) {
                 const gainPerShare = snapshot.price - averageCost;
-                gain = Math.round(gainPerShare * stockShares * 100) / 100;
-                gainPct = Math.round(gainPerShare / averageCost * 10000) / 100;
+                gain = gainPerShare * stockShares;
+                gainPct = gainPerShare / averageCost * 100;
             }
 
             result.push({

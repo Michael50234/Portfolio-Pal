@@ -99,7 +99,7 @@ const PortfolioCell = ({ profileId }: {profileId: string}) => {
     )
 }
 
-const fetchPortfolioSummary = async (profileId: string, timePeriod): Promise<PortfolioSummary> => {
+const fetchPortfolioSummary = async (profileId: string, timePeriod: TimePeriod): Promise<PortfolioSummary> => {
   const response = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/profiles/${profileId}/portfolio/summary?timePeriod=${timePeriod}`, {
     method: "GET",
     credentials: "include"
