@@ -8,7 +8,7 @@ import { isCashBalanceEnough, lockProfile } from "../utilities/trades";
 export const cashRouter = express.Router();
 
 // Get profile's cash balance
-cashRouter.get("/", async (req, res) => {
+cashRouter.get("", async (req, res) => {
     const profileId = req.profile!.id;
 
     try {
@@ -23,7 +23,7 @@ cashRouter.get("/", async (req, res) => {
     }
 })
 
-cashRouter.post("/transfer", async (req, res) => {
+cashRouter.post("/transfers", async (req, res) => {
     const profileId = req.profile!.id;
 
     const parsed = createCashTransferSchema.safeParse(req.body);
@@ -67,7 +67,7 @@ cashRouter.post("/transfer", async (req, res) => {
 })
 
 // Gets all cash transfers for profile
-cashRouter.get("/history", async (req, res) => {
+cashRouter.get("/transfers", async (req, res) => {
     const profileId = req.profile!.id;
     const parsed = getTransferHistoryQuerySchema.safeParse(req.query);
 
@@ -82,7 +82,7 @@ cashRouter.get("/history", async (req, res) => {
             where: {
                 profileId: profileId
             },
-            take: page,
+            take: rowsPerPage,
             skip: (page - 1) * rowsPerPage,
             orderBy: { createdAt: "desc" }
         });

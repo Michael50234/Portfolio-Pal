@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { Box, Button, ButtonGroup, Stack, Typography } from '@mui/material'
-import { useQuery } from '@tanstack/react-query'
+import { keepPreviousData, useQuery } from '@tanstack/react-query'
 
 import style from "./dashboard.module.css";
 import { mockPortfolioSummary } from '@/mockData'
@@ -16,9 +16,10 @@ const PortfolioCell = ({ profileId }: {profileId: string}) => {
     const [timePeriod, setTimePeriod] = useState<TimePeriod>("All");
 
     const { data: portfolioSummary, isPending, isError, refetch: refetchPortfolioSummary} = useQuery({
-        queryKey: ["portfolioSummary", profileId],
+        queryKey: ["portfolioSummary", profileId, timePeriod],
         queryFn: () => fetchPortfolioSummary(profileId, timePeriod),
-        enabled: !!profileId
+        enabled: !!profileId,
+        placeholderData: keepPreviousData
     });
 
     return (
@@ -43,7 +44,8 @@ const PortfolioCell = ({ profileId }: {profileId: string}) => {
                     sx={{
                         justifyContent: "center",
                         alignItems: "center",
-                        gap: 0.7
+                        gap: 0.7,
+                        px: "40px"
                     }}
                 >
                     <Typography sx={{ fontSize: "2rem", fontWeight: "600"}}>{`Portfolio Value: ${formatCurrency(portfolioSummary?.portfolioValue ?? 0)}`}</Typography>
@@ -67,7 +69,7 @@ const PortfolioCell = ({ profileId }: {profileId: string}) => {
                     <Box 
                         sx={{
                             height: "330px",
-                            width: "700px", 
+                            width: "100%", 
                         }}
                     >
                         {portfolioSummary ? <PortfolioValueChart portfolioSummary={portfolioSummary}/> : <Box />}

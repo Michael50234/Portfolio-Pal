@@ -12,7 +12,7 @@ export const portfolioRouter = express.Router();
 portfolioRouter.get("/holdings", async (req, res) => {
     const profileId = req.profile!.id;
 
-    const parsed = holdingsQuerySchema.safeParse(req.body.query);
+    const parsed = holdingsQuerySchema.safeParse(req.query);
 
     if(parsed.error) {
         return sendError(400, "Bad request", res);

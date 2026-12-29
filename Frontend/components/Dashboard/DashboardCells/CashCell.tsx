@@ -22,8 +22,8 @@ const CashCell = ({profileId}: {profileId: string}) => {
     });
 
     const { data: cashTransfers, isPending: isTransfersPending, isError: isTransfersError, refetch: refetchCashTransfers} = useQuery({
-        queryKey: ["cashTransfers", profileId],
-        queryFn: () => fetchCashTransfers(profileId),
+        queryKey: ["cashTransfers", profileId, rowsPerPage],
+        queryFn: () => fetchCashTransfers(profileId, rowsPerPage, page),
         enabled: !!profileId
     });
 
@@ -135,16 +135,38 @@ const CashCell = ({profileId}: {profileId: string}) => {
 }
 
 const fetchCashBalance = async (profileId: string): Promise<CashBalance> => {
-    return mockCash;
+    const response = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/profiles/${profileId}/cash`, {
+        method: "GET",
+        credentials: "include"
+    });
+
+    if(!response.ok) {
+        throw new Error("Failed to fetch cash balance");
+    }
+
+    const data = await response.json();
+
+    return data;
 }
 
-const fetchCashTransfers = async (profileId: string): Promise<{cashTransfers: CashTransfer[], total: number}> => {
-    return mockCashTransfers;
+const fetchCashTransfers = async (profileId: string, rowsPerPage: number, page: number): Promise<{cashTransfers: CashTransfer[], total: number}> => {
+    const response = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/profiles/${profileId}/cash/transfers?rowsPerPage=${rowsPerPage}&page=${page}`, {
+        method: "GET",
+        credentials: "include"
+    });
+
+    if(!response.ok) {
+        throw new Error("Failed to fetch cash balance");
+    }
+
+    const data = await response.json();
+
+    return data;
 }
 
 
 const transferCash = (type: CashTransfer["transferType"], amount: number) => {
-    // TODO(human): return an error message if this transfer shouldn't be sent, otherwise null
+
 }
 
-export default CashCell
+export default CashCell;

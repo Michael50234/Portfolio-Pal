@@ -31,7 +31,7 @@ app.use("/stocks", stocksRouter);
 app.use("/user", userRouter);
 app.use("/profiles", profilesRouter);
 
-// Everything below belongs to a single profile, so check it's the user's first
+// The routes below are for profiles, so check that a profile belongs to the user first
 app.use("/profiles/:profileId", verifyProfile);
 
 app.use("/profiles/:profileId/trades", tradesRouter);

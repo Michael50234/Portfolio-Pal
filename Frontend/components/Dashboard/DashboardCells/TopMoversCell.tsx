@@ -11,8 +11,8 @@ import { formatCurrency, formatGainLossCurrency, formatGainLossPercent } from '@
 
 const TopMoversCell = ({profileId}: {profileId: string}) => {
     const { data: topMovers, isLoading, isPending, isError, refetch: refetchTopMovers} = useQuery({
-        queryKey: ["topMovers", profileId], 
-        queryFn: () => fetchTopMovers(profileId),
+        queryKey: ["topMovers"], 
+        queryFn: () => fetchTopMovers(),
         enabled: !!profileId
     });
 
@@ -88,8 +88,19 @@ const TopMoversCell = ({profileId}: {profileId: string}) => {
     )
 }
 
-const fetchTopMovers = async (profileId: string): Promise<TopMovers> => {
-  return mockTopMovers;
+const fetchTopMovers = async (): Promise<TopMovers> => {
+  const response = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/stocks/top-movers`, {
+    method: "GET",
+    credentials: "include"
+  });
+
+  if(!response.ok) {
+    throw new Error("Failed to fetch top movers");
+  }
+
+  const data = await response.json();
+
+  return data;
 }
 
 export default TopMoversCell

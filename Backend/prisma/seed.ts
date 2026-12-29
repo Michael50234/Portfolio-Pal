@@ -98,6 +98,18 @@ const seed = async () => {
         ]
     });
 
+    // Create watchlist items for Mixed Stocks Profile
+    await prisma.watchListItem.createMany({
+        data: [
+            { ticker: "COST", profileId: mixedStocksProfile.id },
+            { ticker: "DIS", profileId: mixedStocksProfile.id },
+            { ticker: "V", profileId: mixedStocksProfile.id },
+            { ticker: "PG", profileId: mixedStocksProfile.id },
+            { ticker: "HD", profileId: mixedStocksProfile.id },
+            { ticker: "MCD", profileId: mixedStocksProfile.id },
+        ]
+    });
+
     // Fetch the Tech Stocks Profile
     const techStocksProfile = await prisma.profile.findFirst({
         where: {
@@ -163,6 +175,18 @@ const seed = async () => {
         ]
     });
 
+    // Create watchlist items for Tech Stocks Profile
+    await prisma.watchListItem.createMany({
+        data: [
+            { ticker: "AAPL", profileId: techStocksProfile.id },
+            { ticker: "AVGO", profileId: techStocksProfile.id },
+            { ticker: "TSLA", profileId: techStocksProfile.id },
+            { ticker: "CRM", profileId: techStocksProfile.id },
+            { ticker: "ORCL", profileId: techStocksProfile.id },
+            { ticker: "NFLX", profileId: techStocksProfile.id },
+        ]
+    });
+
     // Fetch the Mining Stocks Profile
     const miningStocksProfile = await prisma.profile.findFirst({
         where: {
@@ -222,6 +246,15 @@ const seed = async () => {
             { date: new Date("2026-12-23"), totalValue: 7561.9, profileId: miningStocksProfile.id },
             { date: new Date("2026-12-24"), totalValue: 7527.4, profileId: miningStocksProfile.id },
             { date: new Date("2026-12-28"), totalValue: 7583.25, profileId: miningStocksProfile.id },
+        ]
+    });
+
+    // Create watchlist items for Mining Stocks Profile
+    await prisma.watchListItem.createMany({
+        data: [
+            { ticker: "VALE", profileId: miningStocksProfile.id },
+            { ticker: "AEM", profileId: miningStocksProfile.id },
+            { ticker: "HL", profileId: miningStocksProfile.id },
         ]
     });
 }

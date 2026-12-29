@@ -11,9 +11,6 @@ import { formatCurrency, formatGainLossCurrency, formatGainLossPercent } from '@
 
 
 const WatchlistCell = ({profileId}: {profileId: string}) => {
-    const [page, setPage] = useState(1);
-    const [rowsPerPage, setRowsPerPage] = useState(4);
-
     const { data: watchList, isPending, isError, refetch: refetchWatchList} = useQuery({
         queryKey: ["watchList", profileId],
         queryFn: () => fetchWatchList(profileId),
@@ -108,5 +105,16 @@ const WatchlistCell = ({profileId}: {profileId: string}) => {
 export default WatchlistCell;
 
 const fetchWatchList = async (profileId: string): Promise<WatchListResponse> => {
-  return mockWatchList;
+    const response = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/profiles/${profileId}/watch-list?rowsPerPage=${4}`, {
+        method: "GET",
+        credentials: "include", 
+    });
+
+    if(!response.ok) {
+        throw new Error("Failed to fetch watchlist stocks");
+    }
+
+    const data = await response.json();
+
+    return data;
 }

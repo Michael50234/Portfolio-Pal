@@ -5,6 +5,7 @@ import sendError, { AppError } from "../utilities/error";
 import { startsWith } from "zod";
 import { getStockAssets, getStockSnapshots, orderStockAscByScore } from "../utilities/stocks";
 import { tickerSchema } from "../validation/stockSchemas";
+import type { StockSnapshot } from "../types/stocks";
 
 export const watchListRouter = express.Router();
 
@@ -19,7 +20,7 @@ watchListRouter.get('', async (req, res) => {
         return;
     }
 
-    const { searchText, page, limit: take } = parsed.data;
+    const { searchText, page, rowsPerPage: take } = parsed.data;
 
     try {
         // Get list of all stock assets
@@ -45,10 +46,14 @@ watchListRouter.get('', async (req, res) => {
         const paginatedStockList = sortedAssetList.slice(offset, offset + take);
 
         // Get snapshots
-        const stockSnapshots = await getStockSnapshots(paginatedStockList.map((asset) => asset.ticker));
-
-        // We do this since getStockSnapshots(...) doesn't guarantee sorted
-        const sortedStockSnapshots = paginatedStockList.map((asset) => stockSnapshots[asset.ticker]);
+        let sortedStockSnapshots: (StockSnapshot | undefined)[];
+        if(paginatedStockList.length > 0) {
+            const stockSnapshots = await getStockSnapshots(paginatedStockList.map((asset) => asset.ticker));
+            // We do this since getStockSnapshots(...) doesn't guarantee sorted
+            sortedStockSnapshots = paginatedStockList.map((asset) => stockSnapshots[asset.ticker]);
+        } else {
+            sortedStockSnapshots = [];
+        }
 
         res.status(200).json({
             stockSnapshots: sortedStockSnapshots,
